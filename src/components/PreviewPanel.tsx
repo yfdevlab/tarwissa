@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { Region } from "../data/education";
-import { LAYOUTS, type HeaderState } from "../lib/header-config";
-import { drawHeader, ensureHeaderFonts, type BrandImages } from "../lib/header-canvas";
+import { getBoard, type HeaderState } from "../lib/header-config";
+import {
+  drawHeader,
+  ensureHeaderFonts,
+  getActiveFontKey,
+  type BrandImages,
+} from "../lib/header-canvas";
 import { AlertIcon, CopyIcon, DownloadIcon, RotateIcon, ShieldIcon, SpinnerIcon } from "./Icons";
 
 export type ExportKind = "png" | "jpg" | "copy";
@@ -10,24 +15,24 @@ interface PreviewPanelProps {
   state: HeaderState;
   region: Region;
   images: BrandImages | null;
-  brandError: boolean;
-  logoBusy: boolean;
+  errorMessage: string | null;
+  loadingMessage: string;
   busy: ExportKind | null;
   onExport: (format: "png" | "jpg") => void;
   onCopy: () => void;
-  onRetryBrand: () => void;
+  onRetry: () => void;
 }
 
 export function PreviewPanel({
   state,
   region,
   images,
-  brandError,
-  logoBusy,
+  errorMessage,
+  loadingMessage,
   busy,
   onExport,
   onCopy,
-  onRetryBrand,
+  onRetry,
 }: PreviewPanelProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -44,7 +49,7 @@ export function PreviewPanel({
     const observer = new ResizeObserver(center);
     observer.observe(scroller);
     return () => observer.disconnect();
-  }, [state.width, state.height, state.layout]);
+  }, [state.width, state.height, state.layout, state.officialShape]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -53,7 +58,7 @@ export function PreviewPanel({
 
     const paint = async () => {
       try {
-        await ensureHeaderFonts(state.fontKey);
+        await ensureHeaderFonts(getActiveFontKey(state));
         if (cancelled) return;
         const ctx = canvas.getContext("2d");
         if (!ctx) throw new Error("متصفحك لا يدعم الرسم بالـ Canvas.");
@@ -75,16 +80,16 @@ export function PreviewPanel({
   }, [state, images]);
 
   const exporting = busy !== null;
-  const controlsDisabled = exporting || logoBusy || !images || brandError || Boolean(drawError);
-  const overlayMessage = brandError
-    ? "تعذّر تحميل الهوية البصرية."
+  const overlayMessage = errorMessage
+    ? errorMessage
     : drawError
       ? drawError
       : !images
-        ? "جارٍ تحميل الهوية البصرية…"
-        : logoBusy
-          ? "جارٍ تحميل الشعار…"
-          : null;
+        ? loadingMessage
+        : null;
+  const overlayIsError = Boolean(errorMessage || drawError);
+  const controlsDisabled = exporting || !images || Boolean(errorMessage) || Boolean(drawError);
+  const board = getBoard(state);
 
   return (
     <section className="preview-panel" aria-label="معاينة الترويسة والتصدير">
@@ -100,7 +105,7 @@ export function PreviewPanel({
           <span className="meta-chip" dir="ltr">
             {state.width} × {state.height} px
           </span>
-          <span className="meta-chip meta-chip--accent">{LAYOUTS[state.layout].label}</span>
+          <span className="meta-chip meta-chip--accent">{board.shortLabel}</span>
         </div>
       </div>
 
@@ -119,12 +124,12 @@ export function PreviewPanel({
 
         {overlayMessage ? (
           <div className="canvas-overlay" role="status">
-            {brandError || drawError ? (
+            {overlayIsError ? (
               <>
                 <AlertIcon size={22} />
                 <span>{overlayMessage}</span>
-                {brandError ? (
-                  <button type="button" className="btn btn-soft btn-small" onClick={onRetryBrand}>
+                {errorMessage ? (
+                  <button type="button" className="btn btn-soft btn-small" onClick={onRetry}>
                     <RotateIcon size={15} />
                     إعادة المحاولة
                   </button>

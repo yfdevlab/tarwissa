@@ -1,54 +1,33 @@
-import emblemUrl from "../assets/brand/emblem.webp";
-import lockupUrl from "../assets/brand/lockup.webp";
-import { MINISTRY, TIFINAGH_FONT, getHeaderFont } from "../data/ministry";
-import { computeGeometry, type HeaderState, type LayoutMode } from "./header-config";
+import { getLogoLanguage, type BrandLang } from "../brand/languages";
+import { MINISTRY, TIFINAGH_FONT, getHeaderFont, type FontKey } from "../data/ministry";
+import { BOARDS, computeGeometry, getBoardKey, type HeaderState } from "./header-config";
 
 const INK = "#17231c";
 const INK_SOFT = "#3a463f";
-const GREEN = "#0e4a31";
 const GREEN_DEEP = "#0b3d29";
-const GOLD = "#b48a45";
+const GOLD = "#ad854d";
 const PAPER = "#ffffff";
+const REGIONAL_INK = "#0b0b0b";
+const REGIONAL_SUB_INK = "#262626";
 
-const OFFICIAL_WIDTH = 1700;
-const CLASSIC_WIDTH = 1700;
+const OFFICIAL_CANVAS_WIDTH = 1700;
+const CLASSIC_CANVAS_WIDTH = 1700;
 
 export interface BrandImages {
-  lockup: HTMLImageElement;
+  officialLockup: HTMLImageElement;
   emblem: HTMLImageElement;
   custom: HTMLImageElement | null;
 }
 
-export const BRAND_SOURCES = {
-  lockup: lockupUrl,
-  emblem: emblemUrl,
-} as const;
-
-export function loadImage(src: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    image.decoding = "async";
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error("تعذّر تحميل الصورة."));
-    image.src = src;
-  });
-}
-
-export async function loadBrandImages(): Promise<{
-  lockup: HTMLImageElement;
-  emblem: HTMLImageElement;
-}> {
-  const [lockup, emblem] = await Promise.all([
-    loadImage(BRAND_SOURCES.lockup),
-    loadImage(BRAND_SOURCES.emblem),
-  ]);
-  return { lockup, emblem };
+/** The official layout always uses the typeface closest to the ministry identity. */
+export function getActiveFontKey(state: Pick<HeaderState, "layout" | "fontKey">): FontKey {
+  return state.layout === "official" ? "cairo" : state.fontKey;
 }
 
 const loadedFonts = new Map<string, Promise<void>>();
 
 /** Canvas silently falls back to a system font if a face is not ready yet. */
-export function ensureHeaderFonts(fontKey: HeaderState["fontKey"]): Promise<void> {
+export function ensureHeaderFonts(fontKey: FontKey): Promise<void> {
   const cached = loadedFonts.get(fontKey);
   if (cached) return cached;
 
@@ -59,6 +38,7 @@ export function ensureHeaderFonts(fontKey: HeaderState["fontKey"]): Promise<void
     const tifinaghSample = "ⵜⴰⴳⵍⴷⵉⵜ ⵏ ⵍⵎⵖⵔⵉⴱ";
     await Promise.all([
       document.fonts.load(`500 32px "${font.family}"`, arabicSample),
+      document.fonts.load(`600 32px "${font.family}"`, arabicSample),
       document.fonts.load(`700 32px "${font.family}"`, arabicSample),
       document.fonts.load(`400 24px "${TIFINAGH_FONT.family}"`, tifinaghSample),
     ]);
@@ -99,7 +79,6 @@ interface TextBlock extends TextSpec {
   kind: "text";
   align: TextAlign;
   x: number;
-  maxWidth: number;
   gapAfter: number;
 }
 
@@ -111,14 +90,12 @@ interface RuleBlock {
   align: TextAlign;
   x: number;
   gapAfter: number;
-  maxHeight?: number;
 }
 
 interface SpacerBlock {
   kind: "spacer";
   height: number;
   gapAfter: number;
-  maxHeight?: number;
 }
 
 type StackBlock = TextBlock | RuleBlock | SpacerBlock;
@@ -150,6 +127,21 @@ type LaidOutBlock = LaidOutText | LaidOutRule | LaidOutSpacer;
 interface StackLayout {
   items: LaidOutBlock[];
   height: number;
+}
+
+interface LineOptions {
+  text: string;
+  size: number;
+  weight: number;
+  stack: string;
+  direction: Direction;
+  color: string;
+  align: TextAlign;
+  x: number;
+  maxWidth: number;
+  maxLines?: number;
+  lineHeight?: number;
+  minScale?: number;
 }
 
 function normalizeText(text: string): string {
@@ -255,7 +247,6 @@ function fitText(
     lineHeight *= factor;
     setFont(ctx, spec.weight, size, spec.stack);
     lines = wrapText(ctx, normalized, spec.maxWidth);
-    // Keep the height guarantee even if re-wrapping added a line.
     while (lines.length * lineHeight > spec.maxHeight && size > 8) {
       size *= 0.94;
       lineHeight *= 0.94;
@@ -305,12 +296,7 @@ function scaleBlocks(blocks: StackBlock[], factor: number): StackBlock[] {
   const gapFactor = 0.5 + 0.5 * factor;
   return blocks.map((block) => {
     if (block.kind === "text") {
-      return {
-        ...block,
-        size: block.size * factor,
-        gapAfter: block.gapAfter * gapFactor,
-        maxHeight: block.maxHeight ? block.maxHeight * factor : undefined,
-      };
+      return { ...block, size: block.size * factor, gapAfter: block.gapAfter * gapFactor };
     }
     if (block.kind === "rule") {
       return {
@@ -330,13 +316,13 @@ function paintLine(
   centerY: number,
   align: TextAlign,
   direction: Direction,
-  family: string,
+  stack: string,
   weight: number,
   size: number,
   color: string,
 ): void {
   ctx.save();
-  ctx.font = `${weight} ${size}px ${family}`;
+  ctx.font = `${weight} ${size}px ${stack}`;
   ctx.direction = direction;
   ctx.textAlign = align;
   ctx.textBaseline = "middle";
@@ -380,6 +366,43 @@ function paintStack(ctx: CanvasRenderingContext2D, layout: StackLayout): void {
   for (const item of layout.items) paintBlock(ctx, item);
 }
 
+function fitLineItem(
+  ctx: CanvasRenderingContext2D,
+  options: LineOptions,
+  textScale: number,
+): LaidOutText | null {
+  const text = normalizeText(options.text);
+  if (!text) return null;
+  const spec: TextSpec = {
+    text,
+    size: options.size,
+    weight: options.weight,
+    family: options.stack,
+    stack: options.stack,
+    direction: options.direction,
+    color: options.color,
+    maxWidth: options.maxWidth,
+    maxLines: options.maxLines ?? 1,
+    lineHeight: options.lineHeight ?? 1.32,
+    minScale: options.minScale ?? 0.5,
+  };
+  const fitted = fitText(ctx, spec, textScale);
+  if (!fitted) return null;
+  return {
+    kind: "text",
+    block: {
+      ...spec,
+      kind: "text",
+      align: options.align,
+      x: options.x,
+      gapAfter: 0,
+    },
+    fitted,
+    top: 0,
+    height: fitted.height,
+  };
+}
+
 function containSize(
   naturalWidth: number,
   naturalHeight: number,
@@ -398,7 +421,7 @@ function resolveLogo(state: HeaderState, images: BrandImages, kind: "emblem" | "
       height: images.custom.naturalHeight,
     };
   }
-  const image = kind === "lockup" ? images.lockup : images.emblem;
+  const image = kind === "lockup" ? images.officialLockup : images.emblem;
   return { image, width: image.naturalWidth, height: image.naturalHeight };
 }
 
@@ -421,168 +444,318 @@ function addDiamond(
   ctx.restore();
 }
 
+function drawGoldDivider(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  centerY: number,
+  halfSpan = 160,
+): void {
+  ctx.save();
+  ctx.fillStyle = GOLD;
+  ctx.fillRect(cx - halfSpan - 40, centerY - 0.75, 140, 1.5);
+  ctx.fillRect(cx + halfSpan - 100, centerY - 0.75, 140, 1.5);
+  ctx.restore();
+  addDiamond(ctx, cx, centerY, 5, GOLD);
+}
+
+/* ------------------------------------------------------------------ */
+/* Official layout: vector lockup + integrated regional/school lines   */
+/* ------------------------------------------------------------------ */
+
+function regionalTexts(
+  state: HeaderState,
+  lang: BrandLang,
+): { academy: string; directorate: string } {
+  if (lang === "ar") return { academy: state.academyAr, directorate: state.directorateAr };
+  if (lang === "fr") return { academy: state.academyFr, directorate: state.directorateFr };
+  return { academy: state.academyTif, directorate: state.directorateTif };
+}
+
+interface RegionalStyle {
+  academySize: number;
+  directorateSize: number;
+  stack: string;
+  direction: Direction;
+  weights: readonly [number, number];
+}
+
+function regionalStyle(lang: BrandLang, fontStack: string): RegionalStyle {
+  if (lang === "ar")
+    return {
+      academySize: 30,
+      directorateSize: 25.5,
+      stack: fontStack,
+      direction: "rtl",
+      weights: [700, 600],
+    };
+  if (lang === "fr")
+    return {
+      academySize: 28.5,
+      directorateSize: 24,
+      stack: fontStack,
+      direction: "ltr",
+      weights: [700, 600],
+    };
+  return {
+    academySize: 26.5,
+    directorateSize: 23.5,
+    stack: TIFINAGH_FONT.stack,
+    direction: "ltr",
+    weights: [400, 400],
+  };
+}
+
+interface OfficialAdminLayout {
+  items: LaidOutText[];
+  height: number;
+}
+
+function buildOfficialAdminLayout(
+  ctx: CanvasRenderingContext2D,
+  state: HeaderState,
+  fontStack: string,
+): OfficialAdminLayout {
+  const languages = getLogoLanguage(state.logoLanguage).languages;
+  const gap = 9;
+
+  const twoLanguages = languages.length === 2;
+  const stackForLanguage = (
+    lang: BrandLang,
+    x: number,
+    maxWidth: number,
+    align: TextAlign,
+  ): { items: LaidOutText[]; height: number } => {
+    const style = regionalStyle(lang, fontStack);
+    const texts = regionalTexts(state, lang);
+    const items: LaidOutText[] = [];
+    let cursor = 0;
+    const maxLines = twoLanguages ? 2 : 1;
+
+    if (state.showAcademy) {
+      const academy = fitLineItem(
+        ctx,
+        {
+          text: texts.academy,
+          size: style.academySize,
+          weight: style.weights[0],
+          stack: style.stack,
+          direction: style.direction,
+          color: REGIONAL_INK,
+          align,
+          x,
+          maxWidth,
+          maxLines,
+        },
+        state.textScale,
+      );
+      if (academy) {
+        items.push({ ...academy, top: cursor });
+        cursor += academy.height + gap;
+      }
+    }
+
+    if (state.showDirectorate) {
+      const directorate = fitLineItem(
+        ctx,
+        {
+          text: texts.directorate,
+          size: style.directorateSize,
+          weight: style.weights[1],
+          stack: style.stack,
+          direction: style.direction,
+          color: REGIONAL_SUB_INK,
+          align,
+          x,
+          maxWidth,
+          maxLines,
+        },
+        state.textScale,
+      );
+      if (directorate) {
+        items.push({ ...directorate, top: cursor });
+        cursor += directorate.height;
+      }
+    }
+
+    return { items, height: cursor };
+  };
+
+  if (twoLanguages) {
+    const [primary, secondary] = languages;
+    const right = stackForLanguage(primary, 1630, 740, "right");
+    const left = stackForLanguage(secondary, 70, 740, "left");
+    const height = Math.max(right.height, left.height);
+    return { items: [...right.items, ...left.items], height };
+  }
+
+  const single = stackForLanguage(languages[0], OFFICIAL_CANVAS_WIDTH / 2, 1540, "center");
+  return single;
+}
+
+interface SchoolLine {
+  text: string;
+  lang: BrandLang;
+}
+
+function getSchoolLines(state: HeaderState): SchoolLine[] {
+  if (!state.showSchool) return [];
+  if (state.layout === "classic") {
+    return state.school.trim() ? [{ text: state.school, lang: "ar" }] : [];
+  }
+
+  const languages = getLogoLanguage(state.logoLanguage).languages;
+  const lines: SchoolLine[] = [];
+  const primary = languages[0];
+
+  if (primary === "ar") {
+    if (state.school.trim()) lines.push({ text: state.school, lang: "ar" });
+    const secondary = languages[1];
+    if (secondary === "fr" && state.schoolFr.trim())
+      lines.push({ text: state.schoolFr, lang: "fr" });
+    if (secondary === "am" && state.schoolTif.trim())
+      lines.push({ text: state.schoolTif, lang: "am" });
+    return lines;
+  }
+
+  if (primary === "fr") {
+    const text = state.schoolFr.trim() || state.school.trim();
+    if (text) lines.push({ text, lang: "fr" });
+    return lines;
+  }
+
+  const text = state.schoolTif.trim() || state.school.trim();
+  if (text) lines.push({ text, lang: "am" });
+  return lines;
+}
+
+interface OfficialSchoolLayout {
+  items: LaidOutText[];
+  height: number;
+  primaryHeight: number;
+}
+
+function buildOfficialSchoolLayout(
+  ctx: CanvasRenderingContext2D,
+  state: HeaderState,
+  fontStack: string,
+): OfficialSchoolLayout {
+  const lines = getSchoolLines(state);
+  if (lines.length === 0) return { items: [], height: 0, primaryHeight: 0 };
+
+  const items: LaidOutText[] = [];
+  let cursor = 0;
+  let primaryHeight = 0;
+
+  lines.forEach((line, index) => {
+    const isPrimary = index === 0;
+    const isTif = line.lang === "am";
+    const stack = isTif ? TIFINAGH_FONT.stack : fontStack;
+    const fittedItem = fitLineItem(
+      ctx,
+      {
+        text: line.text,
+        size: isPrimary ? 37 : 26,
+        weight: isTif ? 400 : isPrimary ? 700 : 600,
+        stack,
+        direction: line.lang === "ar" ? "rtl" : "ltr",
+        color: isPrimary ? GREEN_DEEP : "#405046",
+        align: "center",
+        x: OFFICIAL_CANVAS_WIDTH / 2,
+        maxWidth: isPrimary ? 1480 : 1320,
+        lineHeight: 1.28,
+        minScale: 0.42,
+      },
+      state.textScale,
+    );
+    if (!fittedItem) return;
+    items.push({ ...fittedItem, top: cursor });
+    if (isPrimary) primaryHeight = fittedItem.height;
+    cursor += fittedItem.height + (isPrimary && lines.length > 1 ? 2 : 0);
+  });
+
+  return { items, height: cursor, primaryHeight };
+}
+
 function drawOfficial(
   ctx: CanvasRenderingContext2D,
   state: HeaderState,
   images: BrandImages,
 ): void {
-  const font = getHeaderFont(state.fontKey);
-  const typeScale = font.visualScale;
-  const cx = OFFICIAL_WIDTH / 2;
+  const font = getHeaderFont("cairo");
+  const board = BOARDS[getBoardKey(state)];
+  const height = board.baseHeight;
+  const cx = OFFICIAL_CANVAS_WIDTH / 2;
+  const isSquare = state.officialShape === "square";
 
-  // 1. Brand lockup (official artwork by default, user upload when custom).
   const logo = resolveLogo(state, images, "lockup");
-  const isCustom = state.logoMode === "custom" && Boolean(images.custom);
-  const maxW = Math.min((isCustom ? 1000 : 1040) * state.logoScale, 1420);
-  const maxH = Math.min((isCustom ? 200 : 226) * state.logoScale, 254);
-  const fittedLogo = containSize(logo.width, logo.height, maxW, maxH);
-  const logoTop = Math.max(8, 134 - fittedLogo.height / 2);
+  const maxW = Math.min((isSquare ? 560 : 1160) * state.logoScale, isSquare ? 680 : 1320);
+  const maxH = Math.min((isSquare ? 400 : 252) * state.logoScale, isSquare ? 420 : 280);
+  const fitted = containSize(logo.width, logo.height, maxW, maxH);
+  let logoW = fitted.width;
+  let logoH = fitted.height;
+
+  const admin = buildOfficialAdminLayout(ctx, state, font.stack);
+  const school = buildOfficialSchoolLayout(ctx, state, font.stack);
+  const hasAdmin = admin.items.length > 0;
+  const hasSchool = school.items.length > 0;
+
+  const GAP_LOGO_ADMIN = 22;
+  const GAP_ADMIN_SCHOOL = 34;
+
+  let total = logoH;
+  if (hasAdmin) total += GAP_LOGO_ADMIN + admin.height;
+  if (hasSchool) total += (hasAdmin ? GAP_ADMIN_SCHOOL : 26) + school.height;
+
+  const maxTotal = height - 28;
+  if (total > maxTotal && logoH > 120) {
+    const cut = Math.min(total - maxTotal, logoH - 120);
+    logoH -= cut;
+    logoW = logoH * (fitted.width / fitted.height);
+    total = maxTotal;
+  }
+
+  let y = Math.max(14, (height - total) / 2);
+
   ctx.save();
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(
-    logo.image,
-    cx - fittedLogo.width / 2,
-    logoTop,
-    fittedLogo.width,
-    fittedLogo.height,
-  );
+  ctx.drawImage(logo.image, cx - logoW / 2, y, logoW, logoH);
   ctx.restore();
+  y += logoH;
 
-  // 2. Academy + directorate, Arabic on the right and Tifinagh on the left.
-  const tifLines = [state.academyTif, state.directorateTif];
-  const hasTif = tifLines.some((line) => normalizeText(line).length > 0);
-  const columnWidth = 680;
-  const arSpecs = [
-    {
-      text: state.academyAr,
-      size: 26 * typeScale,
-      weight: 700,
-      color: INK,
-      gapAfter: 8,
-      maxLines: 1,
-    },
-    {
-      text: state.directorateAr,
-      size: 23 * typeScale,
-      weight: 500,
-      color: INK_SOFT,
-      gapAfter: 0,
-      maxLines: 1,
-    },
-  ];
-  const tifSpecs = [
-    {
-      text: state.academyTif,
-      size: 22.5,
-      weight: 400,
-      color: GREEN_DEEP,
-      gapAfter: 7,
-      maxLines: 1,
-    },
-    {
-      text: state.directorateTif,
-      size: 21.5,
-      weight: 400,
-      color: "#2c3831",
-      gapAfter: 0,
-      maxLines: 1,
-    },
-  ];
-
-  const buildColumn = (
-    specs: typeof arSpecs,
-    align: "left" | "right" | "center",
-    x: number,
-    width: number,
-    direction: Direction,
-    stack: string,
-  ): TextBlock[] =>
-    specs.map((spec) => ({
-      kind: "text" as const,
-      ...spec,
-      family: stack,
-      stack,
-      direction,
-      maxWidth: width,
-      maxHeight: 46,
-      lineHeight: 1.32,
-      minScale: 0.55,
-      align,
-      x,
-    }));
-
-  const rowTop = 270;
-  const rowHeight = 92;
-
-  if (hasTif) {
-    const arBlocks = buildColumn(arSpecs, "right", 1622, columnWidth, "rtl", font.stack);
-    const tifBlocks = buildColumn(tifSpecs, "left", 78, columnWidth, "ltr", TIFINAGH_FONT.stack);
-    const arLayout = layoutStack(ctx, arBlocks, 0, state.textScale);
-    const tifLayout = layoutStack(ctx, tifBlocks, 0, state.textScale);
-    const shiftAr = rowTop + Math.max(0, (rowHeight - arLayout.height) / 2);
-    const shiftTif = rowTop + Math.max(0, (rowHeight - tifLayout.height) / 2);
-    const arShifted = layoutStack(ctx, arBlocks, shiftAr, state.textScale);
-    const tifShifted = layoutStack(ctx, tifBlocks, shiftTif, state.textScale);
-    paintStack(ctx, arShifted);
-    paintStack(ctx, tifShifted);
-  } else {
-    const centered = buildColumn(arSpecs, "center", cx, 1480, "rtl", font.stack);
-    const probe = layoutStack(ctx, centered, 0, state.textScale);
-    const startY = rowTop + Math.max(0, (rowHeight - probe.height) / 2);
-    paintStack(ctx, layoutStack(ctx, centered, startY, state.textScale));
+  if (hasAdmin) {
+    y += GAP_LOGO_ADMIN;
+    ctx.save();
+    ctx.translate(0, y);
+    paintStack(ctx, { items: admin.items, height: admin.height });
+    ctx.restore();
+    y += admin.height;
   }
 
-  // 3. Ornamental rule + school name.
-  if (!state.showSchool || !normalizeText(state.school)) return;
-
-  const ruleY = 372;
-  ctx.save();
-  ctx.fillStyle = GOLD;
-  ctx.fillRect(600, ruleY - 0.75, 218, 1.5);
-  ctx.fillRect(882, ruleY - 0.75, 218, 1.5);
-  ctx.restore();
-  addDiamond(ctx, cx, ruleY, 5, GOLD);
-
-  const schoolSpec: TextSpec = {
-    text: state.school,
-    size: 36 * typeScale,
-    weight: 700,
-    family: font.stack,
-    stack: font.stack,
-    direction: "rtl",
-    color: GREEN,
-    maxWidth: 1420,
-    maxLines: 1,
-    lineHeight: 1.28,
-    minScale: 0.45,
-  };
-  const fitted = fitText(ctx, schoolSpec, state.textScale);
-  if (!fitted) return;
-  const centerTop = 376;
-  const centerHeight = 52;
-  const top = centerTop + (centerHeight - fitted.height) / 2;
-  paintBlock(ctx, {
-    kind: "text",
-    block: {
-      kind: "text",
-      ...schoolSpec,
-      align: "center",
-      x: cx,
-      gapAfter: 0,
-    },
-    fitted,
-    top,
-    height: fitted.height,
-  });
+  if (hasSchool) {
+    if (hasAdmin) {
+      drawGoldDivider(ctx, cx, y + 16 + 4);
+      y += GAP_ADMIN_SCHOOL;
+    } else {
+      y += 26;
+    }
+    ctx.save();
+    ctx.translate(0, y);
+    paintStack(ctx, { items: school.items, height: school.height });
+    ctx.restore();
+  }
 }
+
+/* ------------------------------------------------------------------ */
+/* Classic layout: centred emblem with Arabic + Tifinagh columns      */
+/* ------------------------------------------------------------------ */
 
 function drawClassic(ctx: CanvasRenderingContext2D, state: HeaderState, images: BrandImages): void {
   const font = getHeaderFont(state.fontKey);
   const typeScale = font.visualScale;
-  const cx = CLASSIC_WIDTH / 2;
+  const cx = CLASSIC_CANVAS_WIDTH / 2;
 
-  // 1. Central emblem (or uploaded logo).
+  // 1. Central emblem (vector by default, or uploaded logo).
   const logo = resolveLogo(state, images, "emblem");
   const isCustom = state.logoMode === "custom" && Boolean(images.custom);
   const maxW = Math.min((isCustom ? 250 : 176) * state.logoScale, 330);
@@ -601,7 +774,7 @@ function drawClassic(ctx: CanvasRenderingContext2D, state: HeaderState, images: 
   );
   ctx.restore();
 
-  // 2. Two bilingual columns.
+  // 2. Two bilingual columns (Arabic right, Tifinagh left).
   const columnWidth = 590;
   const rightX = 1614;
   const leftX = 86;
@@ -625,8 +798,6 @@ function drawClassic(ctx: CanvasRenderingContext2D, state: HeaderState, images: 
       x: rightX,
       gapAfter: 6,
     },
-  ];
-  rightBlocks.push(
     {
       kind: "rule",
       width: 250,
@@ -652,7 +823,9 @@ function drawClassic(ctx: CanvasRenderingContext2D, state: HeaderState, images: 
       x: rightX,
       gapAfter: 7,
     },
-    {
+  ];
+  if (state.showAcademy) {
+    rightBlocks.push({
       kind: "text",
       text: state.academyAr,
       size: 21 * typeScale,
@@ -667,8 +840,10 @@ function drawClassic(ctx: CanvasRenderingContext2D, state: HeaderState, images: 
       align: "right",
       x: rightX,
       gapAfter: 3,
-    },
-    {
+    });
+  }
+  if (state.showDirectorate) {
+    rightBlocks.push({
       kind: "text",
       text: state.directorateAr,
       size: 19 * typeScale,
@@ -683,8 +858,8 @@ function drawClassic(ctx: CanvasRenderingContext2D, state: HeaderState, images: 
       align: "right",
       x: rightX,
       gapAfter: 0,
-    },
-  );
+    });
+  }
 
   const leftBlocks: StackBlock[] = [
     {
@@ -703,8 +878,6 @@ function drawClassic(ctx: CanvasRenderingContext2D, state: HeaderState, images: 
       x: leftX,
       gapAfter: 6,
     },
-  ];
-  leftBlocks.push(
     {
       kind: "rule",
       width: 255,
@@ -730,8 +903,8 @@ function drawClassic(ctx: CanvasRenderingContext2D, state: HeaderState, images: 
       x: leftX,
       gapAfter: 7,
     },
-  );
-  if (normalizeText(state.academyTif)) {
+  ];
+  if (state.showAcademy && normalizeText(state.academyTif)) {
     leftBlocks.push({
       kind: "text",
       text: state.academyTif,
@@ -749,7 +922,7 @@ function drawClassic(ctx: CanvasRenderingContext2D, state: HeaderState, images: 
       gapAfter: 3,
     });
   }
-  if (normalizeText(state.directorateTif)) {
+  if (state.showDirectorate && normalizeText(state.directorateTif)) {
     leftBlocks.push({
       kind: "text",
       text: state.directorateTif,
@@ -780,37 +953,33 @@ function drawClassic(ctx: CanvasRenderingContext2D, state: HeaderState, images: 
   paintStack(ctx, leftLayout);
 
   // 3. School name, centred under the emblem.
-  if (!state.showSchool) return;
-  const schoolSpec: TextSpec = {
-    text: state.school,
-    size: 34 * typeScale,
-    weight: 700,
-    family: font.stack,
-    stack: font.stack,
-    direction: "rtl",
-    color: GREEN_DEEP,
-    maxWidth: 1450,
-    maxLines: 1,
-    lineHeight: 1.25,
-    minScale: 0.45,
-  };
-  const fitted = fitText(ctx, schoolSpec, state.textScale);
-  if (!fitted) return;
-  const top = 242 + Math.max(0, (44 - fitted.height) / 2);
-  paintBlock(ctx, {
-    kind: "text",
-    block: {
-      kind: "text",
-      ...schoolSpec,
+  const schoolLines = getSchoolLines(state);
+  if (schoolLines.length === 0) return;
+  const schoolItem = fitLineItem(
+    ctx,
+    {
+      text: schoolLines[0].text,
+      size: 34 * typeScale,
+      weight: 700,
+      stack: font.stack,
+      direction: "rtl",
+      color: GREEN_DEEP,
       align: "center",
       x: cx,
-      gapAfter: 0,
+      maxWidth: 1450,
+      lineHeight: 1.25,
+      minScale: 0.45,
     },
-    fitted,
-    top,
-    height: fitted.height,
-  });
+    state.textScale,
+  );
+  if (!schoolItem) return;
+  const top = 242 + Math.max(0, (44 - schoolItem.height) / 2);
+  paintBlock(ctx, { ...schoolItem, top });
 }
+
+/* ------------------------------------------------------------------ */
+/* Public drawing + export API                                        */
+/* ------------------------------------------------------------------ */
 
 export interface DrawOptions {
   /** JPEG cannot carry alpha, so export forces a white sheet. */
@@ -834,7 +1003,7 @@ export function drawHeader(
     ctx.fillRect(0, 0, width, height);
   }
 
-  const geometry = computeGeometry(width, height, state.layout);
+  const geometry = computeGeometry(width, height, getBoardKey(state));
   ctx.save();
   ctx.translate(geometry.offsetX, geometry.offsetY);
   ctx.scale(geometry.scale, geometry.scale);
@@ -867,7 +1036,7 @@ export async function renderHeaderBlob(
   images: BrandImages,
   format: "png" | "jpg",
 ): Promise<Blob> {
-  await ensureHeaderFonts(state.fontKey);
+  await ensureHeaderFonts(getActiveFontKey(state));
   const canvas = document.createElement("canvas");
   canvas.width = state.width;
   canvas.height = state.height;
@@ -910,5 +1079,3 @@ export async function copyPngToClipboard(blob: Blob): Promise<void> {
   }
   await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
 }
-
-export type CanvasLayoutMode = LayoutMode;

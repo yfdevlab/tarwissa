@@ -1,67 +1,77 @@
 # ترويسة · Tarwissa
 
-A small, privacy-first web app that generates administrative letterhead headers (ترويسات) for Moroccan schools as PNG/JPG images.
+A privacy-first web app that generates administrative letterhead headers (ترويسات) for Moroccan schools as PNG/JPG images. Built with **Vite+** (React 19 + TypeScript + Vitest/Oxlint/Oxfmt) and packaged for **Cloudflare Workers Static Assets** with the Cloudflare Vite plugin and `cf` CLI.
 
-Built with **Vite+** (React 19 + TypeScript + Vitest/Oxlint/Oxfmt) and packaged for **Cloudflare Workers Static Assets** using the Cloudflare Vite plugin and the `cf` CLI.
+![Official wide lockup on a school header](docs/samples/header-official-wide.png)
 
-![Official 2026 layout](docs/samples/header-official.png)
+![Official square lockup, Arabic + French](docs/samples/header-official-square.png)
 
 ![Classic layout](docs/samples/header-classic.png)
 
 ## What it does
 
-- **Two header layouts**
-  - **رسمي 2026** — keeps the official Ministry visual identity (Arabic + Tifinagh lockup, v19Oct2026) intact, with the regional academy, provincial directorate and school name underneath.
-  - **كلاسيكي** — inspired by the reference tool: emblem in the centre, Arabic hierarchy on the right, Tifinagh on the left, school name below the emblem.
-- **Driven by the real administrative hierarchy** — 12 regional academies (AREF) and 82 provincial directorates; choosing a region refreshes its directorate list and the generated academy/directorate lines. All four lines remain editable, with one click to restore the automatic wording.
-- **Custom branding** — use the bundled official emblem/lockup or upload a school logo (PNG, JPG, WebP, SVG, up to 4 MB), then scale it.
-- **Bilingual Arabic + Tifinagh** — self-hosted fonts (Noto Naskh Arabic, Noto Kufi Arabic, Cairo, Amiri, Reem Kufi for the interface, Noto Sans Tifinagh). No font installation needed.
-- **Print-ready export** — 1700 × 440 / 1700 × 300 artboards, A4 print preset (2480 px wide), web preset (1200 px wide), arbitrary dimensions, white or transparent background, PNG + JPG + copy-to-clipboard.
-- **Private by design** — there is no backend, no analytics, and no upload. Images are drawn on a `<canvas>` in the browser. State is persisted in `localStorage`; nothing leaves the device.
-- **Arabic RTL interface** — responsive down to 320 px, keyboard-focusable controls, semantic labels, reduced-motion support, and a horizontally pannable preview on phones.
+### Vector-first brand system
 
-## Why / research
+- The ministry emblem and typography are **real vector paths**, split from the official `men.gov.ma` theme SVGs (`ar`, `fr`, `amz`) into reusable fragments. There are no raster brand assets in the bundle.
+- **Two shapes:** wide horizontal lockup (emblem centred between two language columns; single-language versions follow the official left/right placement) and square vertical lockup (country lines → emblem → ministry text(s) with gold divider).
+- **Five language sets:** Arabic + Amazigh (Tifinagh), Arabic + French, Arabic only, French only, Amazigh only.
+- **Kingdom line toggle:** hide/show «المملكة المغربية» / «Royaume du Maroc» / Tifinagh equivalent; the lockup recomputes its layout without it.
+- **Custom logo upload:** PNG/JPG/WebP/SVG up to 4 MB replaces the official logo in either layout; the official variant controls are disabled while a custom logo is active.
+- **No brand image files wasted:** the selected lockup SVG is composed from fragments and cached per variant; 20 shape × language × country variants are available without storing 20 copies of the emblem.
 
-The product brief, domain findings, alternatives and implementation rationale are in [`docs/research.md`](docs/research.md).
+### Regional content, integrated into the identity
 
-Key findings:
+- **12 regional academies and 82 provincial directorates** with Arabic, French and (where attested) Tifinagh names. French names cover all 12 regions and all 82 directorates; Tifinagh directorate names are provided for the six Souss-Massa directorates and the major cities where an attested form was available.
+- Selecting a region updates its directorate list and generates the academy/directorate lines in every active language; every line stays editable, with one click to restore automatic wording.
+- **Academy, directorate and school lines are styled as a continuation of the official lockup**: Cairo (the closest freely available match to the official Arabic/Latin typography) at 700/600 weights for Arabic and French, Noto Sans Tifinagh for Tifinagh, black text and gold accent rule, green school name. With the default vector lockup this reads as one official block, as in the reference layout.
+- **Simple visibility switches:** «إظهار سطر الأكاديمية» and «إظهار سطر المديرية» sit right under the region/directorate selects; «إظهار اسم المؤسسة» sits under the school input. Hiding a line also removes its text fields so the panel stays short and approachable.
+- **Optional bilingual school name:** French school name in Arabic+French mode, Tifinagh school name in Arabic+Amazigh mode. Language-only modes reuse the primary school input in that language.
 
-- The current official ministry name (2026–2027 identity package `v19Oct2026`) is **وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل**. Older headers circulating online still use previous names, so the header text must be current and editable.
-- The school header is a hierarchy: Kingdom → Ministry → Regional Academy (AREF) → Provincial Directorate (المديرية الإقليمية) → School.
-- Official brand guidance says the ministry lockup must not be altered when adding academy, directorate or school names. That is why the default layout keeps the full lockup untouched, while the classic layout is offered as a separate style.
-- Moroccan schools routinely need consistent headers for letters, reports, minutes and certificates; the existing demand is visible in recurring Word-template downloads and the reference Windows utility. A no-install, no-upload browser tool is the simplest fit.
+### Layout, export and privacy
+
+- **Two styles in one grouped «الهوية البصرية والنمط» section:** official 2026 identity or classic centred emblem with Arabic/Tifinagh columns. Classic keeps the four-font picker (Noto Naskh Arabic, Noto Kufi Arabic, Cairo, Amiri); official automatically uses the identity-matching Cairo + Tifinagh fonts.
+- **Artboards:** official wide 1700 × 520, official square 1700 × 640, classic 1700 × 300, each with A4 print (2480 px wide) and web (1200 px wide) presets, plus free width/height inputs. Anything is rendered by uniform scale + centring, so non-preset dimensions never clip.
+- **Exports:** PNG (white or transparent), JPG (white forced, quality 0.94), and copy-PNG-to-clipboard, all generated at exact target pixels in the browser.
+- **Arabic RTL interface**, responsive from 320 px, keyboard-focusable controls, semantic labels, reduced-motion support and a horizontally pannable preview on phones.
+- **No backend, no uploads, no analytics.** State is saved in `localStorage` with a 180 ms debounce; oversized custom logos (over 1.5 M characters) work for the session but are intentionally not persisted, with a visible warning.
+
+## Research
+
+The need, domain findings, alternatives, sources and engineering rationale are in [`docs/research.md`](docs/research.md).
+
+Key points:
+
+- The current official name is **وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل** (2026–2027 identity `v19Oct2026`). Older headers keep circulating with previous names, so wording must be current and editable.
+- Hierarchy: Kingdom → Ministry → Regional Academy (AREF) → Provincial Directorate (المديرية الإقليمية) → School. Official guidance says the ministry lockup must stay intact when academy, directorate or school names are added — hence the official layout keeps vector lockup pieces untouched while the classic layout is a separate style.
+- Official SVGs already include standalone Arabic, French and Amazigh lockups; bilingual and square versions are composed from their official vector fragments rather than invented lettering. See [`brand-src/README.md`](brand-src/README.md) for provenance and checksums.
 
 ## Quick start
 
-Requirements: Node.js 22.18+ (or 24+/26+) and pnpm 12 (Vite+ manages its own toolchain if needed).
+Requirements: Node.js 22.18+ (24/26 supported) and pnpm 12. Vite+ manages its own toolchain when needed.
 
 ```bash
 pnpm install
-pnpm dev        # local dev server with the Cloudflare plugin
-pnpm check      # formatting, linting and type checking (Vite+)
-pnpm test       # unit tests (15)
+pnpm dev        # Vite dev server with the Cloudflare plugin
+pnpm check      # Oxfmt + Oxlint (type-aware) + TypeScript
+pnpm test       # 22 unit tests
 pnpm build      # type-check + production Build Output
-pnpm preview    # run the built site locally in the Workers runtime
+pnpm preview    # serve the built site in the Workers runtime
 ```
 
 ## Deploying to Cloudflare
 
-This project uses the current Cloudflare toolchain: `@cloudflare/vite-plugin` 2.x + `cloudflare.config.ts` + the `cf` CLI. Wrangler configuration is no longer needed by the plugin.
+The project uses the current Cloudflare toolchain: `@cloudflare/vite-plugin` 2.x + `cloudflare.config.ts` + the `cf` CLI. Wrangler config is not needed.
 
 ```bash
-pnpm exec cf auth login     # one-time browser/device login
+pnpm exec cf auth login     # one-time login
 pnpm deploy                 # pnpm build && cf deploy --prebuilt --mode production
+pnpm deploy:dry-run         # build + validate Build Output without uploading
 ```
 
-Validate the build without uploading anything:
-
-```bash
-pnpm deploy:dry-run         # pnpm build && cf deploy --prebuilt --mode production --dry-run
-```
-
-`cloudflare.config.ts`:
+`pnpm build` writes the deployable output to `.cloudflare/output/v1/`. The site is static assets only; no Worker script is needed.
 
 ```ts
+// cloudflare.config.ts
 import { defineConfig } from "cf/config";
 
 export default defineConfig({
@@ -73,81 +83,94 @@ export default defineConfig({
 });
 ```
 
-`pnpm build` writes the deployable output to `.cloudflare/output/v1/` (client assets + `config.json`). The site is a pure static-assets app; there is no Worker script to maintain. After deploying, `https://tarwissa.<your-subdomain>.workers.dev` is the default URL; add a custom domain from the Cloudflare dashboard if wanted.
-
-> Note: the project is deployment-ready and the dry run succeeds. Publishing to a real Cloudflare account requires a `cf auth login` (or `CLOUDFLARE_API_TOKEN`).
+> Change `worker.name` in `cloudflare.config.ts` if `tarwissa` is already taken in your account. Publishing requires a Cloudflare login or `CLOUDFLARE_API_TOKEN`; the repository itself is deployment-ready and the dry run succeeds.
 
 ## Scripts
 
-| Script                | What it does                                                                 |
-| --------------------- | ---------------------------------------------------------------------------- |
-| `pnpm dev`            | Start Vite+ dev server inside the Cloudflare plugin runtime                  |
-| `pnpm build`          | `tsc -b && vp build` → `.cloudflare/output/v1/`                              |
-| `pnpm preview`        | Preview the production build locally via Workers runtime (Miniflare/workerd) |
-| `pnpm check`          | Vite+ check: Oxfmt formatting, Oxlint + type-aware lint, TypeScript          |
-| `pnpm test`           | Run unit tests with Vitest through `vite-plus/test`                          |
-| `pnpm deploy`         | Build, then `cf deploy --prebuilt --mode production`                         |
-| `pnpm deploy:dry-run` | Build + validate the upload without credentials                              |
+| Script                | What it does                                                  |
+| --------------------- | ------------------------------------------------------------- |
+| `pnpm dev`            | Vite dev server through `vp dev` with the Cloudflare plugin   |
+| `pnpm build`          | `tsc -b && vp build` → `.cloudflare/output/v1/`               |
+| `pnpm preview`        | Preview the production Build Output locally in workerd        |
+| `pnpm check`          | Vite+ check: formatting, Oxlint + type-aware lint, TypeScript |
+| `pnpm test`           | Unit tests via Vitest (`vite-plus/test`)                      |
+| `pnpm deploy`         | Build, then `cf deploy --prebuilt --mode production`          |
+| `pnpm deploy:dry-run` | Build + validate the upload without credentials               |
+
+Regenerating the vector fragments from `brand-src/` (only needed if upstream files change):
+
+```bash
+python3 scripts/build_brand_fragments.py   # requires lxml + svgpathtools
+```
 
 ## Project structure
 
 ```text
 .
-├── cloudflare.config.ts        # Cloudflare Worker + static assets config
-├── vite.config.ts              # Vite+ / React / Cloudflare plugin / test config
+├── cloudflare.config.ts        # Worker name + static assets SPA fallback
+├── vite.config.ts              # Vite+ / React / Cloudflare plugin / tests
 ├── pnpm-workspace.yaml         # Vite+ catalog + approved native builds
+├── brand-src/
+│   ├── README.md               # provenance, checksums, what is official vs composed
+│   └── official/               # official men.gov.ma ar / fr / amz SVGs
+├── scripts/
+│   └── build_brand_fragments.py
 ├── public/
 │   ├── favicon.svg
 │   └── zellige.svg             # subtle page background tile
 ├── src/
-│   ├── App.tsx                 # state, uploads, export handlers, page shell
+│   ├── App.tsx                 # state, asset loading, exports, page shell
 │   ├── index.css               # design system + responsive RTL layout
 │   ├── main.tsx                # font imports + React root
-│   ├── assets/brand/           # cropped official lockup + emblem (WebP)
+│   ├── brand/
+│   │   ├── fragments.json      # generated vector fragments (emblem + text blocks)
+│   │   ├── languages.ts        # 5 language sets + labels/badges
+│   │   ├── lockups.ts          # official SVG lockup composer + asset cache
+│   │   └── lockups.test.ts     # 20-variant matrix tests
 │   ├── components/
 │   │   ├── ControlPanel.tsx    # 5-step settings panel
-│   │   ├── PreviewPanel.tsx    # live canvas, centring, export buttons
+│   │   ├── PreviewPanel.tsx    # live canvas, mobile centring, export buttons
 │   │   └── Icons.tsx           # inline SVG icons + brand mark
 │   ├── data/
 │   │   ├── ministry.ts         # ministry strings, Tifinagh text, export fonts
-│   │   └── education.ts        # 12 regions, 82 directorates, line builders
+│   │   └── education.ts        # 12 regions, 82 directorates, AR/FR/TIF line builders
 │   └── lib/
-│       ├── header-config.ts    # state shape, sanitising, persistence, geometry
-│       ├── header-canvas.ts    # Canvas 2D layout, rendering, export, clipboard
+│       ├── header-config.ts    # state, sanitising, persistence, boards, geometry
+│       ├── header-canvas.ts    # unified official layout + classic layout + export
+│       ├── image.ts            # image loader
 │       └── header-config.test.ts
 └── docs/
     ├── research.md
     └── samples/                # example exports and UI screenshots
 ```
 
-## How the generator works
+## How it renders
 
-1. **Artboard + uniform scaling** — each layout has a fixed 1700 px artboard (440 px tall for official, 300 px for classic). Any requested size is rendered by computing `scale = min(width / 1700, height / baseHeight)` and centring the artboard, so arbitrary dimensions never distort or clip the design. Text sizes are in artboard pixels and stay tuned to the artboard proportions.
-2. **Fonts before drawing** — `ensureHeaderFonts()` awaits `document.fonts.load()` for the selected Arabic family (weights 500 + 700) and Noto Sans Tifinagh before a canvas frame is painted. The preview refetches after each change; exports build a fresh offscreen canvas so the downloaded file always equals the current state.
-3. **Bidi text on Canvas** — Arabic blocks set `ctx.direction = "rtl"`, Tifinagh blocks use `"ltr"`; blocks are measured and wrapped with `fitText` (binary search for the largest size that respects the line budget, with safe shrinking so long names never clip). Alignment is per-block (`right` for Arabic, `left` for Tifinagh, `center` for the school line).
-4. **Persistence** — sanitised state is stored under `tarwissa:header:v1` with a 180 ms debounce. Uploaded logos above 1.5 M characters still work for the session but are intentionally left out of persisted state to avoid quota failures; the UI says so.
-5. **Export** — PNG uses `canvas.toBlob("image/png")`; JPG re-renders with a forced white background at quality 0.94 (JPG cannot carry alpha). Clipboard uses `ClipboardItem({ "image/png": blob })` with a clear fallback message when unsupported.
-6. **No server rendering** — the PNG is produced at exact pixel dimensions locally. This avoids Cloudflare cold starts, per-image compute and any privacy question around uploaded school data.
+1. **Vector lockup composer** (`src/brand/lockups.ts`) places normalized fragments from official SVGs into a self-contained SVG for the chosen `{shape, language, showCountry}`. The SVG is turned into a cached Blob URL/image; Canvas draws it at the destination pixel scale, so even 2480 px exports use vector source geometry.
+2. **Unified official header** (artboard 1700 × 520 wide or 1700 × 640 square): the lockup sits at the top; below it, academy/directorate lines are laid out in matching typography and colours (right column primary, left column secondary for bilingual sets; centred for single-language sets). Long bilingual lines wrap to at most two lines rather than shrinking unevenly. A gold diamond divider and one or two school-name lines follow.
+3. **Classic header** (artboard 1700 × 300): vector emblem centred, Arabic column on the right and Tifinagh column on the left using the chosen classic font, school name below.
+4. **Fonts before drawing:** `ensureHeaderFonts` awaits `document.fonts.load()` for weights 500/600/700 of the active Arabic family plus Noto Sans Tifinagh before painting. Official always uses Cairo, which is loaded alongside all UI/classic fonts.
+5. **Exports** always re-render a fresh offscreen canvas from current state (never grab a stale preview). PNG preserves alpha; JPG forces white. Clipboard writes PNG via `ClipboardItem`; unsupported browsers get an actionable message.
+6. **Asset loading** is keyed by lockup variant so switching shape/language/country never shows a stale image; failed uploaded logos fall back to the official logo with a toast.
 
-## Data accuracy notes
+## Data and accuracy notes
 
-- Regions and directorates follow the 12-region / 82-directorate structure (Decree 2.16.112 and later updates; current listings from 2025–2026 education directories). Names are editable in case a local directorate uses a variant spelling.
-- Arabic line formulas match the prevailing administrative style: `الأكاديمية الجهوية للتربية والتكوين لجهة …` and `المديرية الإقليمية بـ…`.
-- Tifinagh region names are supplied for all 12 regions; directorate Tifinagh names are only prefilled where an attested form was available (notably the Souss-Massa directorates). For the rest the field is left empty with an explanation instead of inventing an official translation — type the locally used form once and it exports immediately.
-- Names are configurable in the UI, including the ministry identity embedded in the bundled official logo. If the ministry changes again, upload the new official lockup or update the strings in `src/data/education.ts` / `ministry.ts` and regenerate the brand WebPs.
+- Region and directorate names are editable everywhere. French forms follow standard Moroccan administrative usage (`Direction Provinciale de…` / `d’…`, `Académie Régionale d’Éducation et de Formation de la Région de…`). A local directorate may use a slightly different spelling — edit the field once.
+- French line labels in the UI remain Arabic because the interface is Arabic; selecting French-only switches the selects and text fields to French content.
+- Tifinagh toponyms are not standardised in one accessible source for all 82 directorates. Rather than invent them, the app prefills country/ministry (inside the official vectors), all 12 region names, and attested directorate names; the rest are editable fields with a clear note. An Arabic-only fallback is never auto-translated into Tifinagh.
 
 ## Independence, branding and licences
 
-This is an independent tool and is **not affiliated with or endorsed by** the Ministry of National Education, Preschool, Vocational Training and Qualification. It helps prepare a header; it does not replace the model officially adopted by a school or directorate. Always verify the wording and respect the official logo usage guide before sending an official document.
+This is an independent tool and is **not affiliated with or endorsed by** the Ministry of National Education, Preschool, Vocational Training and Qualification. It helps prepare a header; it does not replace the model officially adopted by a school or directorate. Verify wording and respect the official logo usage guide before sending an official document.
 
-- Official logo lockup and emblem: derived from the public identity package `Logo Ministère Education Nationale v19Oct2026` (Division de la Communication – Charte Graphique), republished by [e-tice](https://www.e-tice.com/logo-ministere-education-nationale-2026/) and [Minhaj Jadid](https://www.minhaj-jadid.com/logo-ministere-education-nationale-17763.html). The mark remains the property of its respective rights holder and should be used in accordance with the ministry's usage guidance (do not recolour, stretch or redraw it).
-- Fonts: [Fontsource](https://fontsource.org/) packages under SIL OFL 1.1 — Noto Naskh Arabic, Noto Kufi Arabic, Cairo, Amiri, Reem Kufi, Noto Sans Tifinagh, IBM Plex Sans Arabic.
-- Code: no licence file has been added yet; add one before distributing publicly.
+- Official vector files: `men.gov.ma` public theme SVGs (`logo-ar.svg`, `logo-fr.svg`, `logo-amz.svg`), corresponding to the `v19Oct2026` identity package. Usage guidance referenced from [e-tice](https://www.e-tice.com/logo-ministere-education-nationale-2026/) and [Minhaj Jadid](https://www.minhaj-jadid.com/logo-ministere-education-nationale-17763.html). The marks remain the property of their rights holder.
+- Fonts: Fontsource packages under SIL OFL 1.1 — Noto Naskh Arabic, Noto Kufi Arabic, Cairo, Amiri, Reem Kufi, Noto Sans Tifinagh, IBM Plex Sans Arabic.
+- Code: no licence file has been added yet; add one before public distribution.
 
-## Verification performed
+## Verification
 
-- `pnpm check` — formatting, Oxlint (type-aware) and TypeScript pass.
-- `pnpm test` — 15 unit tests covering the 12 regions / 82 directorates, line builders, state sanitising, persistence rules, geometry, presets and filenames.
-- End-to-end in Chromium: region/directorate switching, manual line restore, Tifinagh editing, layout/font switching, custom logo upload/reject/remove, custom dimensions, transparent PNG and JPG downloads, clipboard copy, reload persistence, reset, console-error free. Run against both the dev server and the production `pnpm preview` Workers runtime.
-- `pnpm build` + `cf deploy --prebuilt --mode production --dry-run` — build output validates (41 assets, no bindings).
-- Visual checks at 1440, 1024, 820, 390 and 320 px widths with no horizontal page overflow.
+- `pnpm check` — formatting, type-aware lint and TypeScript pass with zero warnings.
+- `pnpm test` — 22 unit tests covering the 12/82 dataset, Arabic/French/Tifinagh line builders, the 20-lockup variant matrix, fragment counts, state sanitising, persistence rules, boards, geometry and export names.
+- Playwright (Chromium) end-to-end exercised on dev and production preview: all five language sets and both shapes, country toggle, academy/directorate/school switches, fields appearing/disappearing by language, custom logo upload/disabled states/removal, classic layout + font picker, dimensions/presets, transparent PNG + white JPG downloads, clipboard copy, reload persistence, invalid uploads and reset. No console errors.
+- Visual checks at 1440, 1024, 820, 390 and 320 px; all layouts keep page width and export proper margins. Stress checks with the longest Casablanca names and 120 % text scale pass.
+- `pnpm deploy:dry-run` validates 39 Build Output assets.

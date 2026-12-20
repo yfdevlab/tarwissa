@@ -31,5 +31,9 @@ export default defineConfig({
     environment: "node",
     include: ["src/**/*.test.ts"],
   },
+  build: {
+    // Vector fragments for the official lockup add ~380 kB raw (~80 kB gzip) to the main chunk.
+    chunkSizeWarningLimit: 800,
+  },
   plugins: lazyPlugins(() => [react(), cloudflare()]),
 });
