@@ -41,6 +41,7 @@ A privacy-first web app that generates administrative letterhead headers (ترو
   - **Logo-only crop:** hiding all three sections (academy, directorate, school) crops the canvas around the official lockup at its own aspect ratio and fills the chosen width. In square mode this produces a clean square logo image (for example 1200 × 1200) instead of a wide white header.
 - **Artboards:** square 1700 × 640, centered 1700 × 520 and wide 1700 × 520, each with standard, A4 print (2480 px wide) and web (1200 px wide) presets, plus a width slider (800–3200 px) whose height updates automatically. Anything is rendered by uniform scale + centring, so non-preset dimensions never clip.
 - **Exports:** PNG (white or transparent), JPG (white forced, quality 0.94), and copy-PNG-to-clipboard, all generated at exact target pixels in the browser. The preview's dashed border marks the exact bounds of the image that will be downloaded and is never included in the export.
+- **Preview height is capped** (300 px on desktop, 240 px on mobile) while width follows the image aspect ratio, so tall/square exports and the download buttons stay visible without scrolling. «الهوية البصرية والنمط» is the first settings section.
 - **Arabic RTL interface**, responsive from 320 px, keyboard-focusable controls, semantic labels, reduced-motion support and a horizontally pannable preview on phones.
 - **No backend, no uploads, no analytics.** State is saved in `localStorage` with a 180 ms debounce.
 

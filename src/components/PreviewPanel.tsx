@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Region } from "../data/education";
 import { getBoard, getCanvasSize, type HeaderState } from "../lib/header-config";
 import { drawHeader, ensureHeaderFonts, type BrandImages } from "../lib/header-canvas";
@@ -33,6 +33,7 @@ export function PreviewPanel({
   const scrollRef = useRef<HTMLDivElement>(null);
   const [drawError, setDrawError] = useState<string | null>(null);
   const canvasSize = getCanvasSize(state);
+  const previewRatio = canvasSize.width / canvasSize.height;
 
   useEffect(() => {
     const scroller = scrollRef.current;
@@ -111,8 +112,13 @@ export function PreviewPanel({
       <div className={`canvas-stage ${state.transparent ? "is-transparent" : ""}`}>
         <div className="canvas-scroll" ref={scrollRef}>
           <div
-            className="canvas-paper"
-            style={{ aspectRatio: `${canvasSize.width} / ${canvasSize.height}` }}
+            className={`canvas-paper ${previewRatio >= 1.5 ? "is-wide" : "is-tall"}`}
+            style={
+              {
+                aspectRatio: `${canvasSize.width} / ${canvasSize.height}`,
+                "--preview-ratio": previewRatio,
+              } as CSSProperties
+            }
           >
             <canvas
               ref={canvasRef}

@@ -588,97 +588,7 @@ export function ControlPanel({
         <p>عدّل ما تشاء؛ تتحدّث المعاينة فورًا.</p>
       </div>
 
-      <SectionCard step="01" title="الجهة الإدارية" icon={<BuildingIcon size={18} />}>
-        <div className="feature-block">
-          <SwitchRow
-            title="إظهار سطر الأكاديمية"
-            description="الأكاديمية الجهوية للتربية والتكوين — تظهر تحت الشعار مباشرة."
-            checked={state.showAcademy}
-            onChange={handleAcademyToggle}
-          />
-          {state.showAcademy ? (
-            <div className="feature-body">
-              <Field label="الجهة / الأكاديمية" htmlFor="region-select">
-                {regionSelect}
-              </Field>
-              {editTrigger(
-                "academy",
-                "تعديل نص الأكاديمية",
-                "إغلاق محرر نص الأكاديمية",
-                academyIsCustom,
-              )}
-              {openEditors.academy ? renderLineEditor("academy") : null}
-            </div>
-          ) : null}
-        </div>
-
-        <div className="feature-block">
-          <SwitchRow
-            title="إظهار سطر المديرية"
-            description="المديرية الإقليمية — تظهر تحت سطر الأكاديمية."
-            checked={state.showDirectorate}
-            onChange={handleDirectorateToggle}
-          />
-          {state.showDirectorate ? (
-            <div className="feature-body">
-              {!state.showAcademy ? (
-                <Field label="الجهة" htmlFor="region-select">
-                  {regionSelect}
-                </Field>
-              ) : null}
-              <Field label="الإقليم / المديرية" htmlFor="directorate-select">
-                {directorateSelect}
-              </Field>
-              {editTrigger(
-                "directorate",
-                "تعديل نص المديرية",
-                "إغلاق محرر نص المديرية",
-                directorateIsCustom,
-              )}
-              {openEditors.directorate ? renderLineEditor("directorate") : null}
-            </div>
-          ) : null}
-        </div>
-
-        {!state.showAcademy && !state.showDirectorate ? (
-          <p className="field-hint">
-            {!state.showSchool
-              ? "تم إخفاء كل السطور؛ ستُصدَّر صورة الشعار الرسمي فقط بحجم يناسب شكله."
-              : "تم إخفاء سطري الأكاديمية والمديرية من الترويسة. يمكنك إعادة إظهار أي منهما من المفتاحين أعلاه."}
-          </p>
-        ) : null}
-      </SectionCard>
-
-      <SectionCard step="02" title="المؤسسة" icon={<SchoolIcon size={18} />}>
-        <div className="feature-block">
-          <SwitchRow
-            title="إظهار اسم المؤسسة"
-            description="يظهر في الوسط أسفل الشعار وسطور الجهة."
-            checked={state.showSchool}
-            onChange={handleSchoolToggle}
-          />
-          {state.showSchool ? (
-            <div className="feature-body">
-              {primarySchoolField}
-              {secondarySchoolLanguage ? (
-                <>
-                  {editTrigger(
-                    "school",
-                    secondarySchoolIsSet
-                      ? `تعديل اسم المؤسسة ${secondarySchoolLabel}`
-                      : `إضافة اسم المؤسسة ${secondarySchoolLabel} — اختياري`,
-                    "إغلاق خيارات اسم المؤسسة",
-                    false,
-                  )}
-                  {secondarySchoolEditor}
-                </>
-              ) : null}
-            </div>
-          ) : null}
-        </div>
-      </SectionCard>
-
-      <SectionCard step="03" title="الهوية البصرية والنمط" icon={<ImageIcon size={18} />}>
+      <SectionCard step="01" title="الهوية البصرية والنمط" icon={<ImageIcon size={18} />}>
         <div className="layout-options" role="group" aria-label="نمط الترويسة">
           {MODE_ORDER.map((mode) => {
             const selected = state.mode === mode;
@@ -792,11 +702,101 @@ export function ControlPanel({
         </div>
         <p className="field-hint">
           {logoOnly
-            ? "كل السطور مخفية، لذا تُقصّ الصورة حول الشعار الرسمي فقط بنسبة شكله. أعد إظهار أي سطر من القسمين 01 أو 02 للعودة إلى مقاس الترويسة الكامل."
+            ? "كل السطور مخفية، لذا تُقصّ الصورة حول الشعار الرسمي فقط بنسبة شكله. أعد إظهار أي سطر من القسمين 02 أو 03 للعودة إلى مقاس الترويسة الكامل."
             : "اسحب مؤشر العرض أو اختر مقاسًا جاهزًا؛ يُحسب الارتفاع تلقائيًا للحفاظ على نسبة الترويسة."}{" "}
           الشعار الرسمي مبني من مسارات SVG أصلية، لذلك يبقى حادًا في كل المقاسات؛ أبقه كما هو دون
           إعادة تلوين أو تشويه.
         </p>
+      </SectionCard>
+
+      <SectionCard step="02" title="الجهة الإدارية" icon={<BuildingIcon size={18} />}>
+        <div className="feature-block">
+          <SwitchRow
+            title="إظهار سطر الأكاديمية"
+            description="الأكاديمية الجهوية للتربية والتكوين — تظهر تحت الشعار مباشرة."
+            checked={state.showAcademy}
+            onChange={handleAcademyToggle}
+          />
+          {state.showAcademy ? (
+            <div className="feature-body">
+              <Field label="الجهة / الأكاديمية" htmlFor="region-select">
+                {regionSelect}
+              </Field>
+              {editTrigger(
+                "academy",
+                "تعديل نص الأكاديمية",
+                "إغلاق محرر نص الأكاديمية",
+                academyIsCustom,
+              )}
+              {openEditors.academy ? renderLineEditor("academy") : null}
+            </div>
+          ) : null}
+        </div>
+
+        <div className="feature-block">
+          <SwitchRow
+            title="إظهار سطر المديرية"
+            description="المديرية الإقليمية — تظهر تحت سطر الأكاديمية."
+            checked={state.showDirectorate}
+            onChange={handleDirectorateToggle}
+          />
+          {state.showDirectorate ? (
+            <div className="feature-body">
+              {!state.showAcademy ? (
+                <Field label="الجهة" htmlFor="region-select">
+                  {regionSelect}
+                </Field>
+              ) : null}
+              <Field label="الإقليم / المديرية" htmlFor="directorate-select">
+                {directorateSelect}
+              </Field>
+              {editTrigger(
+                "directorate",
+                "تعديل نص المديرية",
+                "إغلاق محرر نص المديرية",
+                directorateIsCustom,
+              )}
+              {openEditors.directorate ? renderLineEditor("directorate") : null}
+            </div>
+          ) : null}
+        </div>
+
+        {!state.showAcademy && !state.showDirectorate ? (
+          <p className="field-hint">
+            {!state.showSchool
+              ? "تم إخفاء كل السطور؛ ستُصدَّر صورة الشعار الرسمي فقط بحجم يناسب شكله."
+              : "تم إخفاء سطري الأكاديمية والمديرية من الترويسة. يمكنك إعادة إظهار أي منهما من المفتاحين أعلاه."}
+          </p>
+        ) : null}
+      </SectionCard>
+
+      <SectionCard step="03" title="المؤسسة" icon={<SchoolIcon size={18} />}>
+        <div className="feature-block">
+          <SwitchRow
+            title="إظهار اسم المؤسسة"
+            description="يظهر في الوسط أسفل الشعار وسطور الجهة."
+            checked={state.showSchool}
+            onChange={handleSchoolToggle}
+          />
+          {state.showSchool ? (
+            <div className="feature-body">
+              {primarySchoolField}
+              {secondarySchoolLanguage ? (
+                <>
+                  {editTrigger(
+                    "school",
+                    secondarySchoolIsSet
+                      ? `تعديل اسم المؤسسة ${secondarySchoolLabel}`
+                      : `إضافة اسم المؤسسة ${secondarySchoolLabel} — اختياري`,
+                    "إغلاق خيارات اسم المؤسسة",
+                    false,
+                  )}
+                  {secondarySchoolEditor}
+                </>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
       </SectionCard>
 
       <SectionCard step="04" title="الخط والحجم" icon={<PaletteIcon size={18} />}>

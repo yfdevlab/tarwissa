@@ -588,8 +588,10 @@ main {
 }
 
 .canvas-paper {
+  --preview-max-height: 300px;
   position: relative;
-  width: 100%;
+  width: min(100%, calc(var(--preview-max-height) * var(--preview-ratio, 3.27)));
+  margin-inline: auto;
   overflow: hidden;
   border-radius: 6px;
   background: transparent;
@@ -1768,6 +1770,11 @@ main {
   }
 
   .canvas-paper {
+    --preview-max-height: 240px;
+    min-width: 0;
+  }
+
+  .canvas-paper.is-wide {
     min-width: 680px;
   }
 
