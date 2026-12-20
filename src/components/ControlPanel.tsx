@@ -23,6 +23,7 @@ import {
   ChevronIcon,
   ImageIcon,
   PaletteIcon,
+  PencilIcon,
   RotateIcon,
   RulerIcon,
   SchoolIcon,
@@ -36,7 +37,6 @@ interface ControlPanelProps {
   onPatch: (patch: Partial<HeaderState>) => void;
   onRegionChange: (regionId: string) => void;
   onDirectorateChange: (directorateId: string) => void;
-  onRestoreLines: () => void;
   onLayoutChange: (layout: LayoutMode) => void;
   onOfficialShapeChange: (shape: OfficialShape) => void;
   onLanguageChange: (language: LogoLanguage) => void;
@@ -46,17 +46,18 @@ interface ControlPanelProps {
   logoBusy: boolean;
 }
 
+type EditorKey = "academy" | "directorate" | "school";
+type LineKind = "academy" | "directorate";
+
 function SectionCard({
   step,
   title,
   icon,
-  action,
   children,
 }: {
   step: string;
   title: string;
   icon: ReactNode;
-  action?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -69,7 +70,6 @@ function SectionCard({
           {icon}
         </span>
         <h2 id={`section-title-${step}`}>{title}</h2>
-        {action ? <div className="section-action">{action}</div> : null}
       </header>
       <div className="panel-section-body">{children}</div>
     </section>
@@ -290,7 +290,6 @@ export function ControlPanel({
   onPatch,
   onRegionChange,
   onDirectorateChange,
-  onRestoreLines,
   onLayoutChange,
   onOfficialShapeChange,
   onLanguageChange,
@@ -301,13 +300,11 @@ export function ControlPanel({
 }: ControlPanelProps) {
   const directorate = getDirectorate(region, state.directorateId);
   const autoLines = linesFor(region, directorate);
-  const linesAreAuto =
-    state.academyAr === autoLines.academyAr &&
-    state.directorateAr === autoLines.directorateAr &&
-    state.academyFr === autoLines.academyFr &&
-    state.directorateFr === autoLines.directorateFr &&
-    state.academyTif === autoLines.academyTif &&
-    state.directorateTif === autoLines.directorateTif;
+  const [openEditors, setOpenEditors] = useState<Record<EditorKey, boolean>>({
+    academy: false,
+    directorate: false,
+    school: false,
+  });
 
   const board = getBoard(state);
   const activePreset = getActivePreset(state);
@@ -322,8 +319,6 @@ export function ControlPanel({
   const showArFields = languages.includes("ar");
   const showFrFields = languages.includes("fr");
   const showTifFields = languages.includes("am");
-  const hasRegionalFields = state.showAcademy || state.showDirectorate;
-  const tifIsCollapsible = showTifFields && primaryLanguage !== "am";
   const secondarySchoolLanguage: BrandLang | null =
     isOfficialLayout && languageOption.languages.length === 2 ? languageOption.languages[1] : null;
 
@@ -340,47 +335,207 @@ export function ControlPanel({
     : "الرمز المتجهي · عربية + تيفيناغ";
   const hasAutoDirectorateTif = Boolean(autoLines.directorateTif);
 
-  const tifFields = (
-    <>
-      {state.showAcademy ? (
-        <Field label="نص الأكاديمية بتيفيناغ" htmlFor="academy-tif">
-          <input
-            id="academy-tif"
-            className="input tif-input"
-            type="text"
-            dir="ltr"
-            lang="zgh"
-            value={state.academyTif}
-            maxLength={180}
-            onChange={(event) => onPatch({ academyTif: event.target.value })}
-            placeholder="ⵜⴰⵙⴷⴰⵡⵉⵜ ⵜⴰⵎⵏⴰⴹⵜ…"
-          />
-        </Field>
-      ) : null}
-      {state.showDirectorate ? (
-        <Field
-          label="نص المديرية بتيفيناغ"
-          htmlFor="directorate-tif"
-          hint={
-            hasAutoDirectorateTif
-              ? undefined
-              : "لم نعثر على التسمية الأمازيغية المضبوطة لهذه المديرية بعد؛ يمكنك كتابتها هنا أو ترك الحقل فارغًا."
-          }
-        >
-          <input
-            id="directorate-tif"
-            className="input tif-input"
-            type="text"
-            dir="ltr"
-            lang="zgh"
-            value={state.directorateTif}
-            maxLength={180}
-            onChange={(event) => onPatch({ directorateTif: event.target.value })}
-            placeholder="ⵜⴰⵎⵏⴰⴹⵜ ⵜⴰⵙⴳⴰⵡⴰⵏⵜ…"
-          />
-        </Field>
-      ) : null}
-    </>
+  const academyIsCustom =
+    (showArFields && state.academyAr !== autoLines.academyAr) ||
+    (showFrFields && state.academyFr !== autoLines.academyFr) ||
+    (showTifFields && state.academyTif !== autoLines.academyTif);
+  const directorateIsCustom =
+    (showArFields && state.directorateAr !== autoLines.directorateAr) ||
+    (showFrFields && state.directorateFr !== autoLines.directorateFr) ||
+    (showTifFields && state.directorateTif !== autoLines.directorateTif);
+  const secondarySchoolValue =
+    secondarySchoolLanguage === "fr"
+      ? state.schoolFr
+      : secondarySchoolLanguage === "am"
+        ? state.schoolTif
+        : "";
+  const secondarySchoolIsSet = secondarySchoolValue.trim() !== "";
+  const secondarySchoolLabel = secondarySchoolLanguage === "fr" ? "بالفرنسية" : "بتيفيناغ";
+
+  const toggleEditor = (key: EditorKey) => {
+    setOpenEditors((previous) => ({ ...previous, [key]: !previous[key] }));
+  };
+
+  const closeEditor = (key: EditorKey) => {
+    setOpenEditors((previous) => (previous[key] ? { ...previous, [key]: false } : previous));
+  };
+
+  const handleAcademyToggle = (checked: boolean) => {
+    if (!checked) closeEditor("academy");
+    onPatch({ showAcademy: checked });
+  };
+
+  const handleDirectorateToggle = (checked: boolean) => {
+    if (!checked) closeEditor("directorate");
+    onPatch({ showDirectorate: checked });
+  };
+
+  const handleSchoolToggle = (checked: boolean) => {
+    if (!checked) closeEditor("school");
+    onPatch({ showSchool: checked });
+  };
+
+  const restoreLine = (kind: LineKind) => {
+    if (kind === "academy") {
+      onPatch({
+        academyAr: autoLines.academyAr,
+        academyFr: autoLines.academyFr,
+        academyTif: autoLines.academyTif,
+      });
+    } else {
+      onPatch({
+        directorateAr: autoLines.directorateAr,
+        directorateFr: autoLines.directorateFr,
+        directorateTif: autoLines.directorateTif,
+      });
+    }
+  };
+
+  const editTrigger = (key: EditorKey, closedLabel: string, openLabel: string, custom: boolean) => (
+    <button
+      type="button"
+      className={`edit-trigger ${openEditors[key] ? "is-open" : ""} ${custom ? "is-custom" : ""}`}
+      aria-expanded={openEditors[key]}
+      aria-controls={`${key}-editor`}
+      onClick={() => toggleEditor(key)}
+    >
+      <PencilIcon size={15} />
+      <span>{openEditors[key] ? openLabel : closedLabel}</span>
+      {custom && !openEditors[key] ? <span className="edit-badge">نص مخصص</span> : null}
+      <ChevronIcon size={15} className="edit-chevron" />
+    </button>
+  );
+
+  const renderLineEditor = (kind: LineKind) => {
+    const isAcademy = kind === "academy";
+    const title = isAcademy ? "الأكاديمية" : "المديرية";
+    const isCustom = isAcademy ? academyIsCustom : directorateIsCustom;
+    return (
+      <div className="editor-panel" id={`${kind}-editor`}>
+        {showArFields ? (
+          <Field label={`نص ${title} (بالعربية)`} htmlFor={`${kind}-ar`}>
+            <input
+              id={`${kind}-ar`}
+              className="input"
+              type="text"
+              value={isAcademy ? state.academyAr : state.directorateAr}
+              maxLength={160}
+              onChange={(event) =>
+                onPatch(
+                  isAcademy
+                    ? { academyAr: event.target.value }
+                    : { directorateAr: event.target.value },
+                )
+              }
+              placeholder={
+                isAcademy ? "الأكاديمية الجهوية للتربية والتكوين لجهة…" : "المديرية الإقليمية بـ…"
+              }
+            />
+          </Field>
+        ) : null}
+        {showFrFields ? (
+          <Field label={`نص ${title} (بالفرنسية)`} htmlFor={`${kind}-fr`}>
+            <input
+              id={`${kind}-fr`}
+              className="input input-ltr"
+              type="text"
+              dir="ltr"
+              value={isAcademy ? state.academyFr : state.directorateFr}
+              maxLength={180}
+              onChange={(event) =>
+                onPatch(
+                  isAcademy
+                    ? { academyFr: event.target.value }
+                    : { directorateFr: event.target.value },
+                )
+              }
+              placeholder={
+                isAcademy
+                  ? "Académie Régionale d’Éducation et de Formation…"
+                  : "Direction Provinciale de…"
+              }
+            />
+          </Field>
+        ) : null}
+        {showTifFields ? (
+          <Field
+            label={`نص ${title} (بتيفيناغ)`}
+            htmlFor={`${kind}-tif`}
+            hint={
+              !isAcademy && !hasAutoDirectorateTif
+                ? "لم نعثر على التسمية الأمازيغية المضبوطة لهذه المديرية بعد؛ يمكنك كتابتها هنا أو ترك الحقل فارغًا."
+                : undefined
+            }
+          >
+            <input
+              id={`${kind}-tif`}
+              className="input tif-input"
+              type="text"
+              dir="ltr"
+              lang="zgh"
+              value={isAcademy ? state.academyTif : state.directorateTif}
+              maxLength={200}
+              onChange={(event) =>
+                onPatch(
+                  isAcademy
+                    ? { academyTif: event.target.value }
+                    : { directorateTif: event.target.value },
+                )
+              }
+              placeholder={isAcademy ? "ⵜⴰⵙⴷⴰⵡⵉⵜ ⵜⴰⵎⵏⴰⴹⵜ…" : "ⵜⴰⵎⵏⴰⴹⵜ ⵜⴰⵙⴳⴰⵡⴰⵏⵜ…"}
+            />
+          </Field>
+        ) : null}
+        <div className="editor-foot">
+          <span className="editor-hint">عدّل الصياغة كما تريدها أن تظهر في الترويسة.</span>
+          <button
+            type="button"
+            className="text-action"
+            onClick={() => restoreLine(kind)}
+            disabled={!isCustom}
+          >
+            <RotateIcon size={14} />
+            استعادة النص التلقائي
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  const regionSelect = (
+    <div className="select-wrap">
+      <select
+        id="region-select"
+        className={`input select ${selectInFrench ? "input-ltr" : ""}`}
+        value={state.regionId}
+        onChange={(event) => onRegionChange(event.target.value)}
+      >
+        {REGIONS.map((item) => (
+          <option key={item.id} value={item.id}>
+            {regionOptionLabel(item)}
+          </option>
+        ))}
+      </select>
+      <ChevronIcon size={16} className="select-chevron" />
+    </div>
+  );
+
+  const directorateSelect = (
+    <div className="select-wrap">
+      <select
+        id="directorate-select"
+        className={`input select ${selectInFrench ? "input-ltr" : ""}`}
+        value={state.directorateId}
+        onChange={(event) => onDirectorateChange(event.target.value)}
+      >
+        {region.directorates.map((item) => (
+          <option key={item.id} value={item.id}>
+            {directorateOptionLabel(item)}
+          </option>
+        ))}
+      </select>
+      <ChevronIcon size={16} className="select-chevron" />
+    </div>
   );
 
   const primarySchoolField = (() => {
@@ -436,186 +591,9 @@ export function ControlPanel({
     );
   })();
 
-  return (
-    <aside className="control-panel" aria-label="إعدادات الترويسة">
-      <div className="panel-intro">
-        <span className="panel-kicker">إعدادات الترويسة</span>
-        <p>عدّل ما تشاء؛ تتحدّث المعاينة فورًا.</p>
-      </div>
-
-      <SectionCard
-        step="01"
-        title="الجهة الإدارية"
-        icon={<BuildingIcon size={18} />}
-        action={
-          <button
-            type="button"
-            className="text-action"
-            onClick={onRestoreLines}
-            disabled={linesAreAuto}
-            title="إعادة النصوص إلى الصياغة التلقائية للجهة والمديرية المختارتين بجميع اللغات"
-          >
-            <RotateIcon size={14} />
-            استعادة التلقائي
-          </button>
-        }
-      >
-        <div className="field-grid">
-          <Field label="الجهة / الأكاديمية" htmlFor="region-select">
-            <div className="select-wrap">
-              <select
-                id="region-select"
-                className={`input select ${selectInFrench ? "input-ltr" : ""}`}
-                value={state.regionId}
-                onChange={(event) => onRegionChange(event.target.value)}
-              >
-                {REGIONS.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {regionOptionLabel(item)}
-                  </option>
-                ))}
-              </select>
-              <ChevronIcon size={16} className="select-chevron" />
-            </div>
-          </Field>
-
-          <Field label="الإقليم / المديرية" htmlFor="directorate-select">
-            <div className="select-wrap">
-              <select
-                id="directorate-select"
-                className={`input select ${selectInFrench ? "input-ltr" : ""}`}
-                value={state.directorateId}
-                onChange={(event) => onDirectorateChange(event.target.value)}
-              >
-                {region.directorates.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {directorateOptionLabel(item)}
-                  </option>
-                ))}
-              </select>
-              <ChevronIcon size={16} className="select-chevron" />
-            </div>
-          </Field>
-        </div>
-
-        <div className="visibility-block" role="group" aria-label="إظهار سطري الأكاديمية والمديرية">
-          <SwitchRow
-            title="إظهار سطر الأكاديمية"
-            description="يظهر تحت الشعار مباشرة."
-            checked={state.showAcademy}
-            onChange={(showAcademy) => onPatch({ showAcademy })}
-          />
-          <SwitchRow
-            title="إظهار سطر المديرية"
-            description="يظهر تحت سطر الأكاديمية."
-            checked={state.showDirectorate}
-            onChange={(showDirectorate) => onPatch({ showDirectorate })}
-          />
-        </div>
-
-        {!hasRegionalFields ? (
-          <p className="field-hint">
-            تم إخفاء سطري الأكاديمية والمديرية من الترويسة. يمكنك إعادة إظهار أي منهما من المفتاحين
-            أعلاه.
-          </p>
-        ) : null}
-
-        {showArFields && state.showAcademy ? (
-          <Field label="نص سطر الأكاديمية (بالعربية)" htmlFor="academy-ar">
-            <input
-              id="academy-ar"
-              className="input"
-              type="text"
-              value={state.academyAr}
-              maxLength={140}
-              onChange={(event) => onPatch({ academyAr: event.target.value })}
-              placeholder="الأكاديمية الجهوية للتربية والتكوين لجهة…"
-            />
-          </Field>
-        ) : null}
-        {showArFields && state.showDirectorate ? (
-          <Field label="نص سطر المديرية (بالعربية)" htmlFor="directorate-ar">
-            <input
-              id="directorate-ar"
-              className="input"
-              type="text"
-              value={state.directorateAr}
-              maxLength={140}
-              onChange={(event) => onPatch({ directorateAr: event.target.value })}
-              placeholder="المديرية الإقليمية بـ…"
-            />
-          </Field>
-        ) : null}
-
-        {showFrFields && state.showAcademy ? (
-          <Field label="نص سطر الأكاديمية (بالفرنسية)" htmlFor="academy-fr">
-            <input
-              id="academy-fr"
-              className="input input-ltr"
-              type="text"
-              dir="ltr"
-              value={state.academyFr}
-              maxLength={160}
-              onChange={(event) => onPatch({ academyFr: event.target.value })}
-              placeholder="Académie Régionale d’Éducation et de Formation…"
-            />
-          </Field>
-        ) : null}
-        {showFrFields && state.showDirectorate ? (
-          <Field label="نص سطر المديرية (بالفرنسية)" htmlFor="directorate-fr">
-            <input
-              id="directorate-fr"
-              className="input input-ltr"
-              type="text"
-              dir="ltr"
-              value={state.directorateFr}
-              maxLength={160}
-              onChange={(event) => onPatch({ directorateFr: event.target.value })}
-              placeholder="Direction Provinciale de…"
-            />
-          </Field>
-        ) : null}
-
-        {showTifFields && hasRegionalFields && tifIsCollapsible ? (
-          <details className="tif-details">
-            <summary>
-              <span className="tif-badge" aria-hidden="true">
-                ت
-              </span>
-              <span className="tif-summary-title">النصوص الأمازيغية (تيفيناغ)</span>
-              <span className="tif-summary-hint">اختياري</span>
-              <ChevronIcon size={16} className="details-chevron" />
-            </summary>
-            <div className="tif-body">
-              <p className="field-hint">
-                تظهر هذه السطور إلى جانب النص العربي تحت الشعار. اترك الحقل فارغًا لإخفاء سطره.
-              </p>
-              {tifFields}
-            </div>
-          </details>
-        ) : null}
-
-        {showTifFields && hasRegionalFields && !tifIsCollapsible ? (
-          <div className="language-fields">
-            <p className="field-hint">
-              هذه هي اللغة الأساسية للترويسة؛ تُكتب سطور الأكاديمية والمديرية بتيفيناغ. اترك حقل
-              المديرية فارغًا إن لم تكن التسمية متوفرة.
-            </p>
-            {tifFields}
-          </div>
-        ) : null}
-
-        {showFrFields && !showArFields && hasRegionalFields ? (
-          <p className="field-hint">
-            الواجهة بالعربية، أما سطور الترويسة فتُكتب بالفرنسية. اختر الجهة والإقليم من القائمتين
-            أعلاه (بالفرنسية) أو عدّل النصين يدويًا.
-          </p>
-        ) : null}
-      </SectionCard>
-
-      <SectionCard step="02" title="المؤسسة" icon={<SchoolIcon size={18} />}>
-        {primarySchoolField}
-
+  const secondarySchoolEditor =
+    secondarySchoolLanguage && openEditors.school ? (
+      <div className="editor-panel" id="school-editor">
         {secondarySchoolLanguage === "fr" ? (
           <Field
             label="اسم المؤسسة (بالفرنسية) — اختياري"
@@ -633,9 +611,7 @@ export function ControlPanel({
               placeholder="Lycée Al Fassi Qualifiant"
             />
           </Field>
-        ) : null}
-
-        {secondarySchoolLanguage === "am" ? (
+        ) : (
           <Field
             label="اسم المؤسسة (بتيفيناغ) — اختياري"
             htmlFor="school-tif"
@@ -653,14 +629,119 @@ export function ControlPanel({
               placeholder="ⵜⴰⵏⴰⵡⴰⵢⵜ ⵏ ⵍⵎⵄⵔⵉⴼ..."
             />
           </Field>
+        )}
+        {secondarySchoolIsSet ? (
+          <div className="editor-foot">
+            <span className="editor-hint">اترك الحقل فارغًا أو احذفه لإخفاء السطر الإضافي.</span>
+            <button
+              type="button"
+              className="text-action"
+              onClick={() =>
+                onPatch(secondarySchoolLanguage === "fr" ? { schoolFr: "" } : { schoolTif: "" })
+              }
+            >
+              <RotateIcon size={14} />
+              حذف الاسم الإضافي
+            </button>
+          </div>
         ) : null}
+      </div>
+    ) : null;
 
-        <SwitchRow
-          title="إظهار اسم المؤسسة"
-          description="يظهر في الوسط أسفل سطور الأكاديمية والمديرية."
-          checked={state.showSchool}
-          onChange={(showSchool) => onPatch({ showSchool })}
-        />
+  return (
+    <aside className="control-panel" aria-label="إعدادات الترويسة">
+      <div className="panel-intro">
+        <span className="panel-kicker">إعدادات الترويسة</span>
+        <p>عدّل ما تشاء؛ تتحدّث المعاينة فورًا.</p>
+      </div>
+
+      <SectionCard step="01" title="الجهة الإدارية" icon={<BuildingIcon size={18} />}>
+        <div className="feature-block">
+          <SwitchRow
+            title="إظهار سطر الأكاديمية"
+            description="الأكاديمية الجهوية للتربية والتكوين — تظهر تحت الشعار مباشرة."
+            checked={state.showAcademy}
+            onChange={handleAcademyToggle}
+          />
+          {state.showAcademy ? (
+            <div className="feature-body">
+              <Field label="الجهة / الأكاديمية" htmlFor="region-select">
+                {regionSelect}
+              </Field>
+              {editTrigger(
+                "academy",
+                "تعديل نص الأكاديمية",
+                "إغلاق محرر نص الأكاديمية",
+                academyIsCustom,
+              )}
+              {openEditors.academy ? renderLineEditor("academy") : null}
+            </div>
+          ) : null}
+        </div>
+
+        <div className="feature-block">
+          <SwitchRow
+            title="إظهار سطر المديرية"
+            description="المديرية الإقليمية — تظهر تحت سطر الأكاديمية."
+            checked={state.showDirectorate}
+            onChange={handleDirectorateToggle}
+          />
+          {state.showDirectorate ? (
+            <div className="feature-body">
+              {!state.showAcademy ? (
+                <Field label="الجهة" htmlFor="region-select">
+                  {regionSelect}
+                </Field>
+              ) : null}
+              <Field label="الإقليم / المديرية" htmlFor="directorate-select">
+                {directorateSelect}
+              </Field>
+              {editTrigger(
+                "directorate",
+                "تعديل نص المديرية",
+                "إغلاق محرر نص المديرية",
+                directorateIsCustom,
+              )}
+              {openEditors.directorate ? renderLineEditor("directorate") : null}
+            </div>
+          ) : null}
+        </div>
+
+        {!state.showAcademy && !state.showDirectorate ? (
+          <p className="field-hint">
+            تم إخفاء سطري الأكاديمية والمديرية من الترويسة. يمكنك إعادة إظهار أي منهما من المفتاحين
+            أعلاه.
+          </p>
+        ) : null}
+      </SectionCard>
+
+      <SectionCard step="02" title="المؤسسة" icon={<SchoolIcon size={18} />}>
+        <div className="feature-block">
+          <SwitchRow
+            title="إظهار اسم المؤسسة"
+            description="يظهر في الوسط أسفل الشعار وسطور الجهة."
+            checked={state.showSchool}
+            onChange={handleSchoolToggle}
+          />
+          {state.showSchool ? (
+            <div className="feature-body">
+              {primarySchoolField}
+              {secondarySchoolLanguage ? (
+                <>
+                  {editTrigger(
+                    "school",
+                    secondarySchoolIsSet
+                      ? `تعديل اسم المؤسسة ${secondarySchoolLabel}`
+                      : `إضافة اسم المؤسسة ${secondarySchoolLabel} — اختياري`,
+                    "إغلاق خيارات اسم المؤسسة",
+                    false,
+                  )}
+                  {secondarySchoolEditor}
+                </>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
       </SectionCard>
 
       <SectionCard step="03" title="الهوية البصرية والنمط" icon={<ImageIcon size={18} />}>

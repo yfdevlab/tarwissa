@@ -20,7 +20,6 @@ import {
   createDefaultState,
   isLogoTooLargeToPersist,
   loadState,
-  restoreAdministrativeLines,
   saveState,
   selectDirectorate,
   selectRegion,
@@ -89,6 +88,7 @@ function App() {
   const [loaded, setLoaded] = useState<LoadedAssets | null>(null);
   const [assetError, setAssetError] = useState<AssetError | null>(null);
   const [assetAttempt, setAssetAttempt] = useState(0);
+  const [resetNonce, setResetNonce] = useState(0);
   const [busy, setBusy] = useState<ExportKind | null>(null);
   const [toast, setToast] = useState<Toast | null>(null);
   const toastTimer = useRef<number | null>(null);
@@ -197,11 +197,6 @@ function App() {
     setState((previous) => selectDirectorate(previous, directorateId));
   };
 
-  const handleRestoreLines = () => {
-    setState((previous) => restoreAdministrativeLines(previous));
-    notify("info", "تمت استعادة النصوص التلقائية للجهة والمديرية بجميع اللغات.");
-  };
-
   const handleLayoutChange = (layout: LayoutMode) => {
     setState((previous) => switchLayout(previous, layout));
   };
@@ -253,6 +248,7 @@ function App() {
   const handleResetAll = () => {
     if (!window.confirm("هل تريد إعادة تعيين جميع الإعدادات إلى الوضع الافتراضي؟")) return;
     setState(createDefaultState());
+    setResetNonce((nonce) => nonce + 1);
     notify("info", "تمت إعادة التعيين إلى الإعدادات الافتراضية.");
   };
 
@@ -399,13 +395,13 @@ function App() {
           />
 
           <ControlPanel
+            key={resetNonce}
             state={state}
             region={region}
             officialLogoUrl={state.layout === "classic" ? emblemAsset.url : officialLockup.url}
             onPatch={patchState}
             onRegionChange={handleRegionChange}
             onDirectorateChange={handleDirectorateChange}
-            onRestoreLines={handleRestoreLines}
             onLayoutChange={handleLayoutChange}
             onOfficialShapeChange={handleOfficialShapeChange}
             onLanguageChange={handleLanguageChange}

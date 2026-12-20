@@ -1633,10 +1633,114 @@ main {
   text-align: left;
 }
 
-.visibility-block {
+.feature-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+}
+
+.feature-block + .feature-block {
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.feature-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-inline-start: 2px;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--line);
+}
+
+.edit-trigger {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: right;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.edit-trigger:hover {
+  border-color: var(--green);
+  background: var(--green-faint);
+  color: var(--green-deep);
+}
+
+.edit-trigger.is-custom {
+  border-style: solid;
+  border-color: rgba(180, 138, 69, 0.48);
+  background: #fbf7ef;
+  color: var(--ink);
+}
+
+.edit-trigger[aria-expanded="true"] {
+  border-style: solid;
+  border-color: var(--green);
+  background: var(--green-faint);
+  color: var(--green-deep);
+}
+
+.edit-trigger .edit-chevron {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  color: var(--muted);
+  transition: transform 0.18s ease;
+}
+
+.edit-trigger[aria-expanded="true"] .edit-chevron {
+  color: var(--green-deep);
+  transform: rotate(180deg);
+}
+
+.edit-badge {
+  padding: 1px 7px;
+  border: 1px solid rgba(180, 138, 69, 0.26);
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.editor-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.editor-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.editor-hint {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
 }
 
 .language-fields {

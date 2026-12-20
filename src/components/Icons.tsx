@@ -58,6 +58,15 @@ export function ImageIcon(props: IconProps) {
   );
 }
 
+export function PencilIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z" />
+      <path d="m13.5 7.5 3 3" />
+    </Icon>
+  );
+}
+
 export function PaletteIcon(props: IconProps) {
   return (
     <Icon {...props}>
