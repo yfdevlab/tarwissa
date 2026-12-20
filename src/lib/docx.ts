@@ -31,15 +31,8 @@ function buildZipBlob(files: ZipFile[], mimeType: string): Blob {
   const centralParts: Uint8Array<ArrayBuffer>[] = [];
   let offset = 0;
 
-  const now = new Date();
-  const dosTime =
-    ((now.getHours() & 0x1f) << 11) |
-    ((now.getMinutes() & 0x3f) << 5) |
-    ((now.getSeconds() >> 1) & 0x1f);
-  const dosDate =
-    (((Math.max(1980, now.getFullYear()) - 1980) & 0x7f) << 9) |
-    (((now.getMonth() + 1) & 0x0f) << 5) |
-    (now.getDate() & 0x1f);
+  const dosTime = 0;
+  const dosDate = ((2026 - 1980) << 9) | (12 << 5) | 20;
 
   for (const file of files) {
     const nameBytes = utf8.encode(file.path);

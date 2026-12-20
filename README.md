@@ -24,6 +24,7 @@ Pre-generated assets live in `public/media/` (419 variants × PNG/JPG/DOCX = 125
 ### Vector-first brand system
 
 - The ministry emblem and typography are **real vector paths**, split from the official `men.gov.ma` theme SVGs (`ar`, `fr`, `amz`) into reusable fragments. There are no raster brand assets in the bundle.
+- **Shared navbar across the site:** the static SEO pages and `/customize/` use the same sticky topbar with the BrandMark logo, tabs (الرئيسية، شعارات جاهزة، الجهات والمديريات) and a prominent customize CTA on static pages.
 - **Three official modes, one identity:**
   - **مربّع (square):** vertical square lockup (country lines → emblem → ministry text(s)), roomier spacing and slightly larger type.
   - **في الوسط (centered):** standard horizontal official lockup centred with natural spacing.
@@ -77,7 +78,7 @@ Requirements: Node.js 22.18+ (24/26 supported) and pnpm 12. Vite+ manages its ow
 pnpm install
 pnpm dev        # Vite dev server with the Cloudflare plugin
 pnpm check      # Oxfmt + Oxlint (type-aware) + TypeScript
-pnpm test       # 29 unit tests
+pnpm test       # 30 unit tests
 pnpm build      # type-check + production Build Output
 pnpm preview    # serve the built site in the Workers runtime
 ```
@@ -93,7 +94,7 @@ pnpm deploy:dry-run         # build + validate Build Output without uploading
 pnpm generate:site          # regenerate static SEO pages + media (add --force to rebuild assets)
 ```
 
-`pnpm build` writes the deployable output to `.cloudflare/output/v1/`. The site is static assets only; no Worker script is needed.
+`pnpm build` writes the deployable output to `.cloudflare/output/v1/`. It regenerates the static SEO pages and pre-rendered media first so the catalogue is always in sync with the app. The site is static assets only; no Worker script is needed.
 
 ```ts
 // cloudflare.config.ts
@@ -112,16 +113,16 @@ export default defineConfig({
 
 ## Scripts
 
-| Script                | What it does                                                  |
-| --------------------- | ------------------------------------------------------------- |
-| `pnpm dev`            | Vite dev server through `vp dev` with the Cloudflare plugin   |
-| `pnpm build`          | `tsc -b && vp build` → `.cloudflare/output/v1/`               |
-| `pnpm preview`        | Preview the production Build Output locally in workerd        |
-| `pnpm check`          | Vite+ check: formatting, Oxlint + type-aware lint, TypeScript |
-| `pnpm test`           | Unit tests via Vitest (`vite-plus/test`)                      |
-| `pnpm deploy`         | Build, then `cf deploy --prebuilt --mode production`          |
-| `pnpm deploy:dry-run` | Build + validate the upload without credentials               |
-| `pnpm generate:site`  | Regenerate landing, SEO pages, sitemap and pre-rendered media |
+| Script                | What it does                                                                              |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| `pnpm dev`            | Vite dev server through `vp dev` with the Cloudflare plugin                               |
+| `pnpm build`          | Type-check, regenerate SEO pages + media (`generate-site.mjs --force`), then `vp build`   |
+| `pnpm preview`        | Preview the production Build Output locally in workerd                                    |
+| `pnpm check`          | Vite+ check: formatting, Oxlint + type-aware lint, TypeScript                             |
+| `pnpm test`           | Unit tests via Vitest (`vite-plus/test`)                                                  |
+| `pnpm deploy`         | Build, then `cf deploy --prebuilt --mode production`                                      |
+| `pnpm deploy:dry-run` | Build + validate the upload without credentials                                           |
+| `pnpm generate:site`  | Regenerate landing, SEO pages, sitemap and pre-rendered media (`--force` rebuilds assets) |
 
 Regenerating the vector fragments from `brand-src/` (only needed if upstream files change):
 
@@ -205,7 +206,7 @@ This is an independent tool and is **not affiliated with or endorsed by** the Mi
 ## Verification
 
 - `pnpm check` — formatting, type-aware lint and TypeScript pass with zero warnings.
-- `pnpm test` — 29 unit tests covering the 12/82 dataset, school examples, Arabic/French/Tifinagh line builders, the 30-lockup variant matrix, fragment counts, state sanitising, square/centered/wide mode switching, width-only resizing, font-scale height changes, logo-only cropping, boards, geometry, export names and Word .docx packaging.
+- `pnpm test` — 30 unit tests covering the 12/82 dataset, school examples, Arabic/French/Tifinagh line builders, the 30-lockup variant matrix, fragment counts, state sanitising, square/centered/wide mode switching, width-only resizing, font-scale height changes, coat-of-arms scaling, logo-only cropping, boards, geometry, export names and Word .docx packaging.
 - Playwright (Chromium) end-to-end exercised on dev and production preview: the full three-level flow (section switch → simple input → extra edit editor, including auto-close and «نص مخصص» badges), all five language sets and all three modes (square / centered / wide), country toggle, width slider + auto height, presets, logo-only square crop, content scale, white PNG/JPG downloads, Word (.docx) download, clipboard copy, reload persistence and reset. The static SEO site is also tested: landing, `/logos/` (9 variants), `/regions/` (82 links), a regional page (5 variants: wide AR+FR/AR+AM, centered AR/FR/AM only), all images loading, PNG/JPG/DOCX downloads, canonical/keywords/JSON-LD, and `/customize/` app + school example chips. No console errors.
 - Visual checks at 1440, 1024, 820, 390 and 320 px; all layouts keep page width and export proper margins. Stress checks with the longest Casablanca names and 120 % text scale pass.
 - `pnpm deploy:dry-run` validates 39 Build Output assets.

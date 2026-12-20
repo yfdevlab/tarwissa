@@ -207,21 +207,37 @@ function renderHead({ title, description, keywords, canonicalPath, ogImage, ogIm
 }
 
 function siteHeader(active = "") {
-  return `<header class="site-header">
-      <div class="wrap site-header-inner">
+  return `<header class="topbar">
+      <div class="topbar-inner">
         <a class="brand" href="/" aria-label="ترويسة — الصفحة الرئيسية">
-          <span class="brand-mark" aria-hidden="true">ت</span>
-          <span class="brand-copy">
-            <strong>ترويسة</strong>
-            <small>ترويسات وشعارات إدارية للمؤسسات التعليمية</small>
+          <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="brand-mark-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#17583b" />
+                <stop offset="1" stop-color="#0c3322" />
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="13" fill="url(#brand-mark-bg)" />
+            <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="12.25" fill="none" stroke="#e7c985" stroke-opacity="0.35" />
+            <g fill="none" stroke="#d9b46a" stroke-width="2" stroke-linejoin="round">
+              <rect x="14" y="14" width="20" height="20" rx="1.5" />
+              <rect x="14" y="14" width="20" height="20" rx="1.5" transform="rotate(45 24 24)" />
+            </g>
+            <circle cx="24" cy="24" r="3" fill="#f8f3e8" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">ترويسة</span>
+            <span class="brand-tag">ترويسات المؤسسات التعليمية</span>
           </span>
         </a>
-        <nav class="site-nav" aria-label="التنقل الرئيسي">
+        <nav class="topbar-nav" aria-label="التنقل الرئيسي">
           <a href="/"${active === "home" ? ' aria-current="page"' : ""}>الرئيسية</a>
           <a href="/logos/"${active === "logos" ? ' aria-current="page"' : ""}>شعارات جاهزة</a>
           <a href="/regions/"${active === "regions" ? ' aria-current="page"' : ""}>الجهات والمديريات</a>
-          <a class="nav-cta" href="/customize/">أنشئ ترويستك الآن</a>
         </nav>
+        <div class="topbar-actions">
+          <a class="btn btn-primary btn-small" href="/customize/">أنشئ ترويستك الآن</a>
+        </div>
       </div>
     </header>`;
 }

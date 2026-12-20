@@ -232,6 +232,11 @@ function App() {
               <span className="brand-tag">ترويسات المؤسسات التعليمية</span>
             </span>
           </a>
+          <nav className="topbar-nav" aria-label="التنقل الرئيسي">
+            <a href="/">الرئيسية</a>
+            <a href="/logos/">شعارات جاهزة</a>
+            <a href="/regions/">الجهات والمديريات</a>
+          </nav>
           <div className="topbar-actions">
             <span className="privacy-pill">
               <ShieldIcon size={15} />
