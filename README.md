@@ -35,6 +35,7 @@ A privacy-first web app that generates administrative letterhead headers (ترو
 ### Layout, export and privacy
 
 - **Mode selector inside «الهوية البصرية والنمط»:** three illustrated radio rows — «مربّع», «في الوسط», «عريض» — each with a one-line description. All three use the official theme; typography is fixed to Cairo + Noto Sans Tifinagh, and centered vs wide differ only in horizontal spacing.
+- **Logo size controls the whole header:** «حجم الشعار» scales the official lockup and the added academy/directorate/school lines together, while «حجم النصوص» in «الخط والحجم» adjusts the added text on its own.
 - **Artboards:** square 1700 × 640, centered 1700 × 520 and wide 1700 × 520, each with A4 print (2480 px wide) and web (1200 px wide) presets, plus free width/height inputs. Anything is rendered by uniform scale + centring, so non-preset dimensions never clip.
 - **Exports:** PNG (white or transparent), JPG (white forced, quality 0.94), and copy-PNG-to-clipboard, all generated at exact target pixels in the browser.
 - **Arabic RTL interface**, responsive from 320 px, keyboard-focusable controls, semantic labels, reduced-motion support and a horizontally pannable preview on phones.

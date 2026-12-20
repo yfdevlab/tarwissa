@@ -422,11 +422,12 @@ function createAsset(key: string, lockup: ComposedLockup): OfficialLockupAsset {
   };
 }
 
+const LOCKUP_REVISION = 2;
 const lockupAssets = new Map<string, OfficialLockupAsset>();
 
 /** Stable key used to know whether the loaded image matches the selected variant. */
 export function getOfficialLockupKey(options: OfficialLockupOptions): string {
-  return `official:${options.shape}:${options.language}:${options.showCountry ? "country" : "plain"}`;
+  return `official:v${LOCKUP_REVISION}:${options.shape}:${options.language}:${options.showCountry ? "country" : "plain"}`;
 }
 
 export function getOfficialLockupAsset(options: OfficialLockupOptions): OfficialLockupAsset {

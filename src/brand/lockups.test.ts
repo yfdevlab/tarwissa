@@ -73,9 +73,9 @@ describe("official vector lockup composer", () => {
       }
     }
     expect(keys.size).toBe(30);
-    expect(keys.has("official:square:ar-fr:plain")).toBe(true);
-    expect(keys.has("official:centered:ar-fr:country")).toBe(true);
-    expect(keys.has("official:wide:ar-am:country")).toBe(true);
+    expect(keys.has("official:v2:square:ar-fr:plain")).toBe(true);
+    expect(keys.has("official:v2:centered:ar-fr:country")).toBe(true);
+    expect(keys.has("official:v2:wide:ar-am:country")).toBe(true);
   });
 
   it("uses the expected number of vector fragments and gold rules per layout", () => {
@@ -146,13 +146,13 @@ describe("official vector lockup composer", () => {
     expect(noCountry.height).toBeLessThan(bilingual.height);
     expect(noCountry.width).toBe(noCountry.height);
     expect(getOfficialLockupKey({ shape: "square", language: "ar-am", showCountry: true })).toBe(
-      "official:square:ar-am:country",
+      "official:v2:square:ar-am:country",
     );
     expect(getOfficialLockupKey({ shape: "centered", language: "fr", showCountry: false })).toBe(
-      "official:centered:fr:plain",
+      "official:v2:centered:fr:plain",
     );
     expect(getOfficialLockupKey({ shape: "wide", language: "fr", showCountry: false })).toBe(
-      "official:wide:fr:plain",
+      "official:v2:wide:fr:plain",
     );
   });
 

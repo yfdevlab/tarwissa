@@ -343,9 +343,11 @@ function buildOfficialAdminLayout(
   ctx: CanvasRenderingContext2D,
   state: HeaderState,
   square: boolean,
+  layoutScale: number,
 ): OfficialAdminLayout {
   const languages = getLogoLanguage(state.logoLanguage).languages;
-  const gap = 9;
+  const gap = 9 * layoutScale;
+  const textScale = state.textScale * layoutScale;
 
   const twoLanguages = languages.length === 2;
   const stackForLanguage = (
@@ -375,7 +377,7 @@ function buildOfficialAdminLayout(
           maxWidth,
           maxLines,
         },
-        state.textScale,
+        textScale,
       );
       if (academy) {
         items.push({ ...academy, top: cursor });
@@ -398,7 +400,7 @@ function buildOfficialAdminLayout(
           maxWidth,
           maxLines,
         },
-        state.textScale,
+        textScale,
       );
       if (directorate) {
         items.push({ ...directorate, top: cursor });
@@ -462,12 +464,14 @@ function buildOfficialSchoolLayout(
   ctx: CanvasRenderingContext2D,
   state: HeaderState,
   square: boolean,
+  layoutScale: number,
 ): OfficialSchoolLayout {
   const lines = getSchoolLines(state);
   if (lines.length === 0) return { items: [], height: 0 };
 
   const items: LaidOutText[] = [];
   let cursor = 0;
+  const textScale = state.textScale * layoutScale;
 
   lines.forEach((line, index) => {
     const isPrimary = index === 0;
@@ -487,11 +491,11 @@ function buildOfficialSchoolLayout(
         lineHeight: 1.28,
         minScale: 0.42,
       },
-      state.textScale,
+      textScale,
     );
     if (!fittedItem) return;
     items.push({ ...fittedItem, top: cursor });
-    cursor += fittedItem.height + (isPrimary && lines.length > 1 ? 2 : 0);
+    cursor += fittedItem.height + (isPrimary && lines.length > 1 ? 2 * layoutScale : 0);
   });
 
   return { items, height: cursor };
@@ -506,68 +510,88 @@ function drawOfficial(
   const board = BOARDS[state.mode];
   const height = board.baseHeight;
   const cx = CANVAS_WIDTH / 2;
-
   const logo = images.officialLockup;
-  const maxW = square
-    ? Math.min(560 * state.logoScale, 680)
-    : state.mode === "wide"
-      ? Math.min(1560 * state.logoScale, 1600)
-      : Math.min(1160 * state.logoScale, 1320);
-  const maxH = square ? Math.min(400 * state.logoScale, 420) : Math.min(252 * state.logoScale, 280);
-  const fitted = containSize(logo.naturalWidth, logo.naturalHeight, maxW, maxH);
-  let logoW = fitted.width;
-  let logoH = fitted.height;
-
-  const admin = buildOfficialAdminLayout(ctx, state, square);
-  const school = buildOfficialSchoolLayout(ctx, state, square);
-  const hasAdmin = admin.items.length > 0;
-  const hasSchool = school.items.length > 0;
-
-  // Square mode is the same official theme with roomier spacing and slightly larger type.
-  const gapLogoAdmin = square ? 30 : 22;
-  const gapAdminSchool = square ? 42 : 34;
-  const gapNoAdminSchool = square ? 32 : 26;
-
-  let total = logoH;
-  if (hasAdmin) total += gapLogoAdmin + admin.height;
-  if (hasSchool) total += (hasAdmin ? gapAdminSchool : gapNoAdminSchool) + school.height;
-
   const maxTotal = height - 28;
-  if (total > maxTotal && logoH > 120) {
-    const cut = Math.min(total - maxTotal, logoH - 120);
-    logoH -= cut;
-    logoW = logoH * (fitted.width / fitted.height);
-    total = maxTotal;
+
+  const gapLogoAdminBase = square ? 30 : 22;
+  const gapAdminSchoolBase = square ? 42 : 34;
+  const gapNoAdminSchoolBase = square ? 32 : 26;
+
+  const measure = (scale: number) => {
+    const maxW = square
+      ? Math.min(560 * scale, 680)
+      : state.mode === "wide"
+        ? Math.min(1560 * scale, 1660)
+        : Math.min(1160 * scale, 1400);
+    const maxH = square ? Math.min(400 * scale, 420) : Math.min(252 * scale, 280);
+    const fitted = containSize(logo.naturalWidth, logo.naturalHeight, maxW, maxH);
+    const admin = buildOfficialAdminLayout(ctx, state, square, scale);
+    const school = buildOfficialSchoolLayout(ctx, state, square, scale);
+    const hasAdmin = admin.items.length > 0;
+    const hasSchool = school.items.length > 0;
+    const gapLogoAdmin = gapLogoAdminBase * scale;
+    const gapAdminSchool = gapAdminSchoolBase * scale;
+    const gapNoAdminSchool = gapNoAdminSchoolBase * scale;
+
+    let total = fitted.height;
+    if (hasAdmin) total += gapLogoAdmin + admin.height;
+    if (hasSchool) total += (hasAdmin ? gapAdminSchool : gapNoAdminSchool) + school.height;
+
+    return {
+      logoW: fitted.width,
+      logoH: fitted.height,
+      ratio: fitted.width / fitted.height,
+      admin,
+      school,
+      hasAdmin,
+      hasSchool,
+      gapLogoAdmin,
+      gapAdminSchool,
+      gapNoAdminSchool,
+      total,
+    };
+  };
+
+  let layout = measure(state.logoScale);
+  for (let attempt = 0; attempt < 4 && layout.total > maxTotal; attempt += 1) {
+    const fittedScale = state.logoScale * (maxTotal / layout.total) ** (attempt + 1);
+    layout = measure(fittedScale);
+  }
+  if (layout.total > maxTotal && layout.logoH > 120) {
+    const cut = Math.min(layout.total - maxTotal, layout.logoH - 120);
+    layout.logoH -= cut;
+    layout.logoW = layout.logoH * layout.ratio;
+    layout.total = maxTotal;
   }
 
-  let y = Math.max(14, (height - total) / 2);
+  let y = Math.max(14, (height - layout.total) / 2);
 
   ctx.save();
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(logo, cx - logoW / 2, y, logoW, logoH);
+  ctx.drawImage(logo, cx - layout.logoW / 2, y, layout.logoW, layout.logoH);
   ctx.restore();
-  y += logoH;
+  y += layout.logoH;
 
-  if (hasAdmin) {
-    y += gapLogoAdmin;
+  if (layout.hasAdmin) {
+    y += layout.gapLogoAdmin;
     ctx.save();
     ctx.translate(0, y);
-    for (const item of admin.items) paintBlock(ctx, item);
+    for (const item of layout.admin.items) paintBlock(ctx, item);
     ctx.restore();
-    y += admin.height;
+    y += layout.admin.height;
   }
 
-  if (hasSchool) {
-    if (hasAdmin) {
+  if (layout.hasSchool) {
+    if (layout.hasAdmin) {
       drawGoldDivider(ctx, cx, y + 16 + 4, square ? 180 : 160);
-      y += gapAdminSchool;
+      y += layout.gapAdminSchool;
     } else {
-      y += gapNoAdminSchool;
+      y += layout.gapNoAdminSchool;
     }
     ctx.save();
     ctx.translate(0, y);
-    for (const item of school.items) paintBlock(ctx, item);
+    for (const item of layout.school.items) paintBlock(ctx, item);
     ctx.restore();
   }
 }
