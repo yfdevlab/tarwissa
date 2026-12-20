@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { getEmblemAsset, getOfficialLockupAsset } from "./brand/lockups";
-import type { LogoLanguage, OfficialShape } from "./brand/languages";
+import type { LogoLanguage } from "./brand/languages";
+import { getOfficialLockupAsset } from "./brand/lockups";
 import { ControlPanel } from "./components/ControlPanel";
 import {
   AlertIcon,
@@ -18,16 +18,14 @@ import { MINISTRY } from "./data/ministry";
 import {
   buildExportFilename,
   createDefaultState,
-  isLogoTooLargeToPersist,
   loadState,
   saveState,
   selectDirectorate,
   selectRegion,
-  switchLayout,
   switchLogoLanguage,
-  switchOfficialShape,
+  switchMode,
+  type HeaderMode,
   type HeaderState,
-  type LayoutMode,
 } from "./lib/header-config";
 import {
   canCopyImageToClipboard,
@@ -36,7 +34,6 @@ import {
   renderHeaderBlob,
   type BrandImages,
 } from "./lib/header-canvas";
-import { loadImage } from "./lib/image";
 
 type ToastTone = "success" | "error" | "info";
 
@@ -46,31 +43,14 @@ interface Toast {
   message: string;
 }
 
-interface LoadedAssets {
+interface LoadedAsset {
   lockupKey: string;
-  customSrc: string | null;
-  images: BrandImages;
+  image: HTMLImageElement;
 }
 
 interface AssetError {
   lockupKey: string;
-  customSrc: string | null;
   message: string;
-}
-
-const ACCEPTED_LOGO_TYPES = ["image/png", "image/jpeg", "image/webp", "image/svg+xml"];
-const MAX_LOGO_BYTES = 4 * 1024 * 1024;
-
-function readFileAsDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") resolve(reader.result);
-      else reject(new Error("تعذّر قراءة الملف."));
-    };
-    reader.onerror = () => reject(new Error("تعذّر قراءة الملف."));
-    reader.readAsDataURL(file);
-  });
 }
 
 function errorMessage(error: unknown): string {
@@ -85,7 +65,7 @@ function toastIcon(tone: ToastTone): ReactNode {
 
 function App() {
   const [state, setState] = useState<HeaderState>(loadState);
-  const [loaded, setLoaded] = useState<LoadedAssets | null>(null);
+  const [loaded, setLoaded] = useState<LoadedAsset | null>(null);
   const [assetError, setAssetError] = useState<AssetError | null>(null);
   const [assetAttempt, setAssetAttempt] = useState(0);
   const [resetNonce, setResetNonce] = useState(0);
@@ -94,19 +74,16 @@ function App() {
   const toastTimer = useRef<number | null>(null);
 
   const region = getRegion(state.regionId);
-  const logoWarning = state.logoMode === "custom" && isLogoTooLargeToPersist(state.customLogo);
-  const customSrc = state.logoMode === "custom" ? state.customLogo : null;
 
   const officialLockup = useMemo(
     () =>
       getOfficialLockupAsset({
-        shape: state.officialShape,
+        shape: state.mode,
         language: state.logoLanguage,
         showCountry: state.showCountry,
       }),
-    [state.officialShape, state.logoLanguage, state.showCountry],
+    [state.mode, state.logoLanguage, state.showCountry],
   );
-  const emblemAsset = useMemo(() => getEmblemAsset(), []);
 
   const notify = useCallback((tone: ToastTone, message: string) => {
     if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
@@ -127,61 +104,29 @@ function App() {
 
   useEffect(() => {
     let cancelled = false;
-
-    const customPromise: Promise<HTMLImageElement | null> = customSrc
-      ? loadImage(customSrc).catch(() => {
-          if (!cancelled) {
-            setState((previous) =>
-              previous.customLogo === customSrc
-                ? { ...previous, logoMode: "official", customLogo: null, customLogoName: "" }
-                : previous,
-            );
-            notify("error", "تعذّر تحميل الشعار المرفوع؛ أعدنا شعار الوزارة الرسمي.");
-          }
-          return null;
-        })
-      : Promise.resolve(null);
-
-    Promise.all([officialLockup.image, emblemAsset.image, customPromise])
-      .then(([officialLockupImage, emblemImage, customImage]) => {
+    officialLockup.image
+      .then((image) => {
         if (cancelled) return;
-        setLoaded({
-          lockupKey: officialLockup.key,
-          customSrc,
-          images: {
-            officialLockup: officialLockupImage,
-            emblem: emblemImage,
-            custom: customImage,
-          },
-        });
+        setLoaded({ lockupKey: officialLockup.key, image });
         setAssetError(null);
       })
       .catch(() => {
         if (cancelled) return;
-        setAssetError({
-          lockupKey: officialLockup.key,
-          customSrc,
-          message: "تعذّر تحميل الهوية البصرية.",
-        });
+        setAssetError({ lockupKey: officialLockup.key, message: "تعذّر تحميل الهوية البصرية." });
       });
-
     return () => {
       cancelled = true;
     };
-  }, [officialLockup, emblemAsset, customSrc, assetAttempt, notify]);
+  }, [officialLockup, assetAttempt]);
 
-  const images = useMemo<BrandImages | null>(() => {
-    if (!loaded) return null;
-    if (loaded.lockupKey !== officialLockup.key) return null;
-    if (loaded.customSrc !== customSrc) return null;
-    return loaded.images;
-  }, [loaded, officialLockup.key, customSrc]);
+  const images = useMemo<BrandImages | null>(
+    () =>
+      loaded && loaded.lockupKey === officialLockup.key ? { officialLockup: loaded.image } : null,
+    [loaded, officialLockup.key],
+  );
 
   const loadError =
-    images === null &&
-    assetError &&
-    assetError.lockupKey === officialLockup.key &&
-    assetError.customSrc === customSrc
+    images === null && assetError && assetError.lockupKey === officialLockup.key
       ? assetError.message
       : null;
 
@@ -197,52 +142,12 @@ function App() {
     setState((previous) => selectDirectorate(previous, directorateId));
   };
 
-  const handleLayoutChange = (layout: LayoutMode) => {
-    setState((previous) => switchLayout(previous, layout));
-  };
-
-  const handleOfficialShapeChange = (shape: OfficialShape) => {
-    setState((previous) => switchOfficialShape(previous, shape));
+  const handleModeChange = (mode: HeaderMode) => {
+    setState((previous) => switchMode(previous, mode));
   };
 
   const handleLanguageChange = (language: LogoLanguage) => {
     setState((previous) => switchLogoLanguage(previous, language));
-  };
-
-  const handleLogoUpload = async (file: File) => {
-    if (!ACCEPTED_LOGO_TYPES.includes(file.type)) {
-      notify("error", "صيغة غير مدعومة. اختر شعارًا بصيغة PNG أو JPG أو WebP أو SVG.");
-      return;
-    }
-    if (file.size > MAX_LOGO_BYTES) {
-      notify("error", "حجم الشعار يتجاوز 4 ميغابايت. اختر صورة أخف.");
-      return;
-    }
-
-    try {
-      const dataUrl = await readFileAsDataUrl(file);
-      const image = await loadImage(dataUrl);
-      if (!image.naturalWidth || !image.naturalHeight) throw new Error("أبعاد الشعار غير صالحة.");
-      setState((previous) => ({
-        ...previous,
-        logoMode: "custom",
-        customLogo: dataUrl,
-        customLogoName: file.name,
-      }));
-      notify("success", "تم اعتماد الشعار الجديد.");
-    } catch {
-      notify("error", "تعذّر قراءة الصورة. تأكد من أن الملف صورة سليمة وحاول مجددًا.");
-    }
-  };
-
-  const handleLogoRemove = () => {
-    setState((previous) => ({
-      ...previous,
-      logoMode: "official",
-      customLogo: null,
-      customLogoName: "",
-    }));
-    notify("info", "تمت استعادة شعار الوزارة الرسمي.");
   };
 
   const handleResetAll = () => {
@@ -255,9 +160,6 @@ function App() {
   const readyImages = (): BrandImages => {
     if (!images) {
       throw new Error(loadError ?? "لم يكتمل تحميل الهوية البصرية بعد. أعد المحاولة بعد لحظة.");
-    }
-    if (state.logoMode === "custom" && state.customLogo && !images.custom) {
-      throw new Error("انتظر اكتمال تحميل الشعار ثم أعد المحاولة.");
     }
     return images;
   };
@@ -294,8 +196,6 @@ function App() {
       setBusy(null);
     }
   };
-
-  const loadingMessage = customSrc ? "جارٍ تحميل الشعار…" : "جارٍ تحميل الهوية البصرية…";
 
   return (
     <div className="app-shell" id="top">
@@ -337,7 +237,7 @@ function App() {
               <span className="hero-accent">جاهزة في دقيقة.</span>
             </h1>
             <p className="lede">
-              اختر الجهة والإقليم، وحدّد نسخة الشعار الرسمية (عريض أو مربع، بالعربية والأمازيغية أو
+              اختر الجهة والإقليم، وحدّد نسخة الشعار الرسمية (عريض أو في الوسط، بالعربية والأمازيغية أو
               الفرنسية)، ثم نزّل ترويسة متجهية الوضوح بصيغة PNG — دون تثبيت أي برنامج ودون رفع أي
               ملف.
             </p>
@@ -358,8 +258,8 @@ function App() {
                 2
               </span>
               <span>
-                <strong>حدّد نسخة الشعار ولغتها</strong>
-                <small>عريض أو مربع، عربية/أمازيغية/فرنسية.</small>
+                <strong>اختر «عريض» أو «في الوسط»</strong>
+                <small>نفس هوية الوزارة، مع مسافات وحجم خط مناسبين.</small>
               </span>
             </li>
             <li>
@@ -380,7 +280,7 @@ function App() {
             region={region}
             images={images}
             errorMessage={loadError}
-            loadingMessage={loadingMessage}
+            loadingMessage="جارٍ تحميل الهوية البصرية…"
             busy={busy}
             onExport={(format) => {
               void handleExport(format);
@@ -398,17 +298,11 @@ function App() {
             key={resetNonce}
             state={state}
             region={region}
-            officialLogoUrl={state.layout === "classic" ? emblemAsset.url : officialLockup.url}
             onPatch={patchState}
             onRegionChange={handleRegionChange}
             onDirectorateChange={handleDirectorateChange}
-            onLayoutChange={handleLayoutChange}
-            onOfficialShapeChange={handleOfficialShapeChange}
+            onModeChange={handleModeChange}
             onLanguageChange={handleLanguageChange}
-            onLogoUpload={handleLogoUpload}
-            onLogoRemove={handleLogoRemove}
-            logoWarning={logoWarning}
-            logoBusy={Boolean(customSrc) && images === null && !loadError}
           />
         </section>
 
@@ -430,11 +324,8 @@ function App() {
               <PaletteIcon size={20} />
             </span>
             <div>
-              <h3>خمس تركيبات لغوية وعرضان</h3>
-              <p>
-                عربي/أمازيغي، عربي/فرنسي، أو لغة واحدة، بشكل عريض أو مربع، مع سطر المملكة المغربية
-                اختياريًا.
-              </p>
+              <h3>خمس تركيبات لغوية ونمطان</h3>
+              <p>عريض أو في الوسط، بنفس هوية الوزارة؛ يتغيّر التباعد وحجم الخط فقط.</p>
             </div>
           </article>
           <article className="trust-card">
@@ -443,7 +334,7 @@ function App() {
             </span>
             <div>
               <h3>خصوصية كاملة</h3>
-              <p>تُرسم الصورة وتُصدَّر داخل متصفحك؛ لا خادم ولا رفع لشعارك أو بيانات مؤسستك.</p>
+              <p>تُرسم الصورة وتُصدَّر داخل متصفحك؛ لا خادم ولا رفع لأي ملف أو بيانات مؤسستك.</p>
             </div>
           </article>
         </section>

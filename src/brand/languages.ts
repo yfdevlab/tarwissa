@@ -1,5 +1,5 @@
 export type BrandLang = "ar" | "fr" | "am";
-export type OfficialShape = "wide" | "square";
+export type OfficialShape = "square" | "centered" | "wide";
 export type LogoLanguage = "ar-am" | "ar-fr" | "ar" | "fr" | "am";
 
 export interface LogoLanguageOption {
@@ -7,7 +7,7 @@ export interface LogoLanguageOption {
   label: string;
   badge: string;
   description: string;
-  /** Primary language first; for bilingual sets the primary sits on the right (wide) or top (square). */
+  /** Primary language first; for bilingual sets the primary sits on the right (wide/centered) or top (square). */
   languages: readonly BrandLang[];
 }
 
@@ -52,7 +52,7 @@ export const LOGO_LANGUAGE_OPTIONS: readonly LogoLanguageOption[] = [
 export const LOGO_LANGUAGE_IDS: readonly LogoLanguage[] = LOGO_LANGUAGE_OPTIONS.map(
   (option) => option.id,
 );
-export const OFFICIAL_SHAPES: readonly OfficialShape[] = ["wide", "square"];
+export const OFFICIAL_SHAPES: readonly OfficialShape[] = ["square", "centered", "wide"];
 
 export function getLogoLanguage(id: LogoLanguage): LogoLanguageOption {
   return LOGO_LANGUAGE_OPTIONS.find((option) => option.id === id) ?? LOGO_LANGUAGE_OPTIONS[0];

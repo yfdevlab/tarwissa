@@ -4,18 +4,16 @@ import {
   getLogoLanguage,
   type BrandLang,
   type LogoLanguage,
-  type OfficialShape,
 } from "../brand/languages";
 import { REGIONS, getDirectorate, linesFor, type Region } from "../data/education";
-import { HEADER_FONTS, getHeaderFont } from "../data/ministry";
 import {
   DIMENSION_LIMITS,
-  LAYOUT_ORDER,
+  MODE_ORDER,
   clamp,
   getActivePreset,
   getBoard,
+  type HeaderMode,
   type HeaderState,
-  type LayoutMode,
 } from "../lib/header-config";
 import {
   BuildingIcon,
@@ -27,23 +25,16 @@ import {
   RotateIcon,
   RulerIcon,
   SchoolIcon,
-  UploadIcon,
 } from "./Icons";
 
 interface ControlPanelProps {
   state: HeaderState;
   region: Region;
-  officialLogoUrl: string;
   onPatch: (patch: Partial<HeaderState>) => void;
   onRegionChange: (regionId: string) => void;
   onDirectorateChange: (directorateId: string) => void;
-  onLayoutChange: (layout: LayoutMode) => void;
-  onOfficialShapeChange: (shape: OfficialShape) => void;
+  onModeChange: (mode: HeaderMode) => void;
   onLanguageChange: (language: LogoLanguage) => void;
-  onLogoUpload: (file: File) => Promise<void>;
-  onLogoRemove: () => void;
-  logoWarning: boolean;
-  logoBusy: boolean;
 }
 
 type EditorKey = "academy" | "directorate" | "school";
@@ -227,76 +218,79 @@ function DimensionField({
   );
 }
 
-function LayoutGlyph({ mode }: { mode: LayoutMode }) {
-  if (mode === "official") {
+function ModeGlyph({ mode }: { mode: HeaderMode }) {
+  if (mode === "square") {
     return (
       <svg viewBox="0 0 76 42" aria-hidden="true" focusable="false">
-        <rect x="5" y="6" width="15" height="2.4" rx="1.2" fill="currentColor" opacity="0.55" />
-        <rect x="5" y="11" width="11" height="2" rx="1" fill="currentColor" opacity="0.28" />
-        <rect x="56" y="6" width="15" height="2.4" rx="1.2" fill="currentColor" opacity="0.55" />
-        <rect x="60" y="11" width="11" height="2" rx="1" fill="currentColor" opacity="0.28" />
-        <rect x="31" y="4" width="14" height="14" rx="3" fill="currentColor" opacity="0.16" />
-        <circle cx="38" cy="11" r="3.4" fill="#b48a45" />
-        <rect x="14" y="24" width="48" height="2.4" rx="1.2" fill="currentColor" opacity="0.8" />
-        <rect x="26" y="31" width="24" height="2.4" rx="1.2" fill="currentColor" opacity="0.35" />
+        <rect x="31" y="2.5" width="14" height="1.8" rx="0.9" fill="currentColor" opacity="0.55" />
+        <rect x="33" y="5.5" width="10" height="1.5" rx="0.75" fill="currentColor" opacity="0.28" />
+        <rect
+          x="31.5"
+          y="8.5"
+          width="13"
+          height="11.5"
+          rx="2.5"
+          fill="currentColor"
+          opacity="0.16"
+        />
+        <circle cx="38" cy="14.2" r="3" fill="#b48a45" />
+        <rect x="28" y="22" width="20" height="1.8" rx="0.9" fill="currentColor" opacity="0.55" />
+        <rect
+          x="31"
+          y="25.5"
+          width="14"
+          height="1.5"
+          rx="0.75"
+          fill="currentColor"
+          opacity="0.28"
+        />
+        <rect x="18" y="32" width="40" height="2.2" rx="1.1" fill="currentColor" opacity="0.8" />
+        <rect x="25" y="36.5" width="26" height="2" rx="1" fill="currentColor" opacity="0.35" />
+      </svg>
+    );
+  }
+  if (mode === "centered") {
+    return (
+      <svg viewBox="0 0 76 42" aria-hidden="true" focusable="false">
+        <rect x="18" y="6" width="13" height="2" rx="1" fill="currentColor" opacity="0.55" />
+        <rect x="22" y="10.5" width="9" height="1.8" rx="0.9" fill="currentColor" opacity="0.28" />
+        <rect x="45" y="6" width="13" height="2" rx="1" fill="currentColor" opacity="0.55" />
+        <rect x="45" y="10.5" width="9" height="1.8" rx="0.9" fill="currentColor" opacity="0.28" />
+        <rect x="31" y="4" width="14" height="13" rx="3" fill="currentColor" opacity="0.16" />
+        <circle cx="38" cy="10.5" r="3.2" fill="#b48a45" />
+        <rect x="16" y="25" width="44" height="2.4" rx="1.2" fill="currentColor" opacity="0.8" />
+        <rect x="24" y="31.5" width="28" height="2.2" rx="1.1" fill="currentColor" opacity="0.35" />
       </svg>
     );
   }
   return (
     <svg viewBox="0 0 76 42" aria-hidden="true" focusable="false">
-      <rect x="5" y="7" width="19" height="2.2" rx="1.1" fill="currentColor" opacity="0.6" />
-      <rect x="5" y="12" width="15" height="2" rx="1" fill="currentColor" opacity="0.28" />
-      <rect x="5" y="17" width="17" height="2" rx="1" fill="currentColor" opacity="0.28" />
-      <rect x="52" y="7" width="19" height="2.2" rx="1.1" fill="currentColor" opacity="0.6" />
-      <rect x="56" y="12" width="15" height="2" rx="1" fill="currentColor" opacity="0.28" />
-      <rect x="54" y="17" width="17" height="2" rx="1" fill="currentColor" opacity="0.28" />
-      <path d="M38 4.5 44 11l-6 6.5L32 11Z" fill="#b48a45" />
-      <rect x="22" y="29" width="32" height="2.6" rx="1.3" fill="currentColor" opacity="0.8" />
-      <rect x="12" y="35" width="52" height="1.8" rx="0.9" fill="currentColor" opacity="0.2" />
+      <rect x="3" y="6" width="17" height="2" rx="1" fill="currentColor" opacity="0.55" />
+      <rect x="7" y="10.5" width="10" height="1.8" rx="0.9" fill="currentColor" opacity="0.28" />
+      <rect x="56" y="6" width="17" height="2" rx="1" fill="currentColor" opacity="0.55" />
+      <rect x="59" y="10.5" width="10" height="1.8" rx="0.9" fill="currentColor" opacity="0.28" />
+      <rect x="31" y="4" width="14" height="13" rx="3" fill="currentColor" opacity="0.16" />
+      <circle cx="38" cy="10.5" r="3.2" fill="#b48a45" />
+      <rect x="3" y="25" width="70" height="2.4" rx="1.2" fill="currentColor" opacity="0.8" />
+      <rect x="14" y="31.5" width="48" height="2.2" rx="1.1" fill="currentColor" opacity="0.35" />
     </svg>
   );
 }
 
-function ShapeGlyph({ shape }: { shape: OfficialShape }) {
-  if (shape === "wide") {
-    return (
-      <svg viewBox="0 0 64 34" aria-hidden="true" focusable="false">
-        <rect x="3" y="7" width="15" height="2.2" rx="1.1" fill="currentColor" opacity="0.6" />
-        <rect x="3" y="12" width="11" height="2" rx="1" fill="currentColor" opacity="0.28" />
-        <rect x="46" y="7" width="15" height="2.2" rx="1.1" fill="currentColor" opacity="0.6" />
-        <rect x="50" y="12" width="11" height="2" rx="1" fill="currentColor" opacity="0.28" />
-        <rect x="25" y="4" width="14" height="17" rx="3" fill="currentColor" opacity="0.16" />
-        <circle cx="32" cy="12.5" r="3.6" fill="#b48a45" />
-        <rect x="18" y="26" width="28" height="2.4" rx="1.2" fill="currentColor" opacity="0.7" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 64 34" aria-hidden="true" focusable="false">
-      <rect x="22" y="3" width="20" height="2.2" rx="1.1" fill="currentColor" opacity="0.55" />
-      <rect x="25" y="7" width="14" height="2" rx="1" fill="currentColor" opacity="0.28" />
-      <rect x="25" y="9.5" width="14" height="12" rx="3" fill="currentColor" opacity="0.16" />
-      <circle cx="32" cy="15.5" r="3.2" fill="#b48a45" />
-      <rect x="19" y="24" width="26" height="2.2" rx="1.1" fill="currentColor" opacity="0.7" />
-      <rect x="24" y="29" width="16" height="2" rx="1" fill="currentColor" opacity="0.3" />
-    </svg>
-  );
-}
+const MODE_DESCRIPTIONS: Record<HeaderMode, string> = {
+  square: "شعار مربّع في الوسط، ترويسة أطول قليلًا.",
+  centered: "الشعار الأفقي في الوسط بتباعد طبيعي.",
+  wide: "تباعد إضافي حول الشعار لتمتد السطور إلى حافتيه.",
+};
 
 export function ControlPanel({
   state,
   region,
-  officialLogoUrl,
   onPatch,
   onRegionChange,
   onDirectorateChange,
-  onLayoutChange,
-  onOfficialShapeChange,
+  onModeChange,
   onLanguageChange,
-  onLogoUpload,
-  onLogoRemove,
-  logoWarning,
-  logoBusy,
 }: ControlPanelProps) {
   const directorate = getDirectorate(region, state.directorateId);
   const autoLines = linesFor(region, directorate);
@@ -308,31 +302,19 @@ export function ControlPanel({
 
   const board = getBoard(state);
   const activePreset = getActivePreset(state);
-  const activeFont = getHeaderFont(state.fontKey);
-  const isOfficialLayout = state.layout === "official";
-  const usesOfficialLogo = state.logoMode === "official";
   const languageOption = getLogoLanguage(state.logoLanguage);
-  const languages: readonly BrandLang[] = isOfficialLayout
-    ? languageOption.languages
-    : (["ar", "am"] as const);
+  const languages: readonly BrandLang[] = languageOption.languages;
   const primaryLanguage: BrandLang = languages[0];
   const showArFields = languages.includes("ar");
   const showFrFields = languages.includes("fr");
   const showTifFields = languages.includes("am");
-  const secondarySchoolLanguage: BrandLang | null =
-    isOfficialLayout && languageOption.languages.length === 2 ? languageOption.languages[1] : null;
+  const secondarySchoolLanguage: BrandLang | null = languages.length === 2 ? languages[1] : null;
 
-  const selectInFrench = isOfficialLayout && primaryLanguage === "fr";
+  const selectInFrench = primaryLanguage === "fr";
   const regionOptionLabel = (item: Region) => (selectInFrench ? item.nameFr : item.nameAr);
   const directorateOptionLabel = (item: Region["directorates"][number]) =>
     selectInFrench ? item.nameFr : item.nameAr;
 
-  const logoSrc =
-    state.logoMode === "custom" && state.customLogo ? state.customLogo : officialLogoUrl;
-  const shapeLabel = state.officialShape === "square" ? "مربع" : "عريض";
-  const officialLogoCaption = isOfficialLayout
-    ? `${shapeLabel} · ${languageOption.label}${state.showCountry ? "" : " · دون سطر المملكة"}`
-    : "الرمز المتجهي · عربية + تيفيناغ";
   const hasAutoDirectorateTif = Boolean(autoLines.directorateTif);
 
   const academyIsCustom =
@@ -746,24 +728,22 @@ export function ControlPanel({
 
       <SectionCard step="03" title="الهوية البصرية والنمط" icon={<ImageIcon size={18} />}>
         <div className="layout-options" role="group" aria-label="نمط الترويسة">
-          {LAYOUT_ORDER.map((layout) => {
-            const selected = state.layout === layout;
+          {MODE_ORDER.map((mode) => {
+            const selected = state.mode === mode;
             return (
               <button
-                key={layout}
+                key={mode}
                 type="button"
                 className={`layout-option ${selected ? "is-selected" : ""}`}
                 aria-pressed={selected}
-                onClick={() => onLayoutChange(layout)}
+                onClick={() => onModeChange(mode)}
               >
                 <span className="layout-glyph">
-                  <LayoutGlyph mode={layout} />
+                  <ModeGlyph mode={mode} />
                 </span>
                 <span className="layout-copy">
-                  <strong>{layout === "official" ? "رسمي 2026" : "كلاسيكي"}</strong>
-                  <small>
-                    {layout === "official" ? "هوية الوزارة المتجهية" : "الرمز في الوسط"}
-                  </small>
+                  <strong>{getBoard({ mode }).label}</strong>
+                  <small>{MODE_DESCRIPTIONS[mode]}</small>
                 </span>
                 <span className="radio-dot" aria-hidden="true">
                   {selected ? <CheckIcon size={12} /> : null}
@@ -774,138 +754,45 @@ export function ControlPanel({
         </div>
         <p className="field-hint layout-hint">{board.hint}</p>
 
-        <div className="logo-row">
-          <div className="logo-thumb" aria-hidden="true">
-            <img src={logoSrc} alt="" />
+        <div className="field">
+          <span className="field-label" id="logo-language-label">
+            لغة الشعار والسطور
+          </span>
+          <div className="language-grid" role="group" aria-labelledby="logo-language-label">
+            {LOGO_LANGUAGE_OPTIONS.map((option) => {
+              const selected = state.logoLanguage === option.id;
+              const isPair = option.languages.length === 2;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  className={`language-option ${isPair ? "language-option--pair" : "language-option--single"} ${selected ? "is-selected" : ""}`}
+                  aria-pressed={selected}
+                  title={option.description}
+                  onClick={() => onLanguageChange(option.id)}
+                >
+                  <span className="language-badge" aria-hidden="true">
+                    {option.badge}
+                  </span>
+                  <span className="language-label">{option.label}</span>
+                  {selected ? (
+                    <span className="language-check" aria-hidden="true">
+                      <CheckIcon size={11} />
+                    </span>
+                  ) : null}
+                </button>
+              );
+            })}
           </div>
-          <div className="logo-copy">
-            <strong>
-              {state.logoMode === "custom"
-                ? state.customLogoName || "شعار مخصص"
-                : "شعار الوزارة الرسمي"}
-            </strong>
-            <span>
-              {state.logoMode === "custom"
-                ? "شعار مرفوع من جهازك — يُحفظ داخل متصفحك فقط."
-                : `${officialLogoCaption} — متجهي SVG.`}
-            </span>
-          </div>
-          <label className={`btn btn-soft btn-small logo-upload ${logoBusy ? "is-busy" : ""}`}>
-            <UploadIcon size={16} />
-            {logoBusy ? "جارٍ التحميل…" : state.logoMode === "custom" ? "تغيير" : "رفع شعار"}
-            <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp,image/svg+xml"
-              disabled={logoBusy}
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                event.target.value = "";
-                if (file) void onLogoUpload(file);
-              }}
-            />
-          </label>
+          <p className="field-hint">{languageOption.description}</p>
         </div>
-        {state.logoMode === "custom" ? (
-          <button type="button" className="text-action logo-restore" onClick={onLogoRemove}>
-            <RotateIcon size={14} />
-            استعادة شعار الوزارة الرسمي
-          </button>
-        ) : null}
-        {logoWarning ? (
-          <p className="inline-warning">
-            الشعار كبير الحجم؛ لن يُحفظ تلقائيًا بعد إغلاق الصفحة. يمكنك تنزيل الترويسة الآن أو رفع شعار
-            أخف.
-          </p>
-        ) : null}
 
-        {isOfficialLayout ? (
-          <>
-            <div className="field">
-              <span className="field-label" id="official-shape-label">
-                شكل الشعار الرسمي
-              </span>
-              <div className="shape-grid" role="group" aria-labelledby="official-shape-label">
-                {(["wide", "square"] as const).map((shape) => {
-                  const selected = state.officialShape === shape;
-                  return (
-                    <button
-                      key={shape}
-                      type="button"
-                      className={`shape-option ${selected ? "is-selected" : ""}`}
-                      aria-pressed={selected}
-                      disabled={!usesOfficialLogo}
-                      onClick={() => onOfficialShapeChange(shape)}
-                    >
-                      <span className="shape-glyph">
-                        <ShapeGlyph shape={shape} />
-                      </span>
-                      <span className="shape-copy">
-                        <strong>{shape === "wide" ? "عريض (أفقي)" : "مربع (عمودي)"}</strong>
-                        <small>{shape === "wide" ? "النص بجانب الشعار" : "الشعار في الوسط"}</small>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="field">
-              <span className="field-label" id="logo-language-label">
-                لغة الشعار والسطور
-              </span>
-              <div className="language-grid" role="group" aria-labelledby="logo-language-label">
-                {LOGO_LANGUAGE_OPTIONS.map((option) => {
-                  const selected = state.logoLanguage === option.id;
-                  const isPair = option.languages.length === 2;
-                  return (
-                    <button
-                      key={option.id}
-                      type="button"
-                      className={`language-option ${isPair ? "language-option--pair" : "language-option--single"} ${selected ? "is-selected" : ""}`}
-                      aria-pressed={selected}
-                      title={option.description}
-                      onClick={() => onLanguageChange(option.id)}
-                    >
-                      <span className="language-badge" aria-hidden="true">
-                        {option.badge}
-                      </span>
-                      <span className="language-label">{option.label}</span>
-                      {selected ? (
-                        <span className="language-check" aria-hidden="true">
-                          <CheckIcon size={11} />
-                        </span>
-                      ) : null}
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="field-hint">{languageOption.description}</p>
-            </div>
-
-            <SwitchRow
-              title="إظهار سطر «المملكة المغربية»"
-              description={
-                usesOfficialLogo
-                  ? "يظهر أعلى الشعار باللغات المختارة، ويُحذف منها كلها عند إيقافه."
-                  : "يُطبَّق على الشعار الرسمي؛ الشعار المرفوع يُستعمل كما هو."
-              }
-              checked={state.showCountry}
-              disabled={!usesOfficialLogo}
-              onChange={(showCountry) => onPatch({ showCountry })}
-            />
-            {!usesOfficialLogo ? (
-              <p className="field-hint">
-                تستعمل حاليًا شعارًا مرفوعًا من جهازك، لذلك لا تؤثر خيارات شكل الشعار وسطر المملكة في
-                الرسم. لغة السطور (العربية/الفرنسية/تيفيناغ) تبقى مطبَّقة.
-              </p>
-            ) : null}
-          </>
-        ) : (
-          <p className="field-hint">
-            النمط الكلاسيكي يستعمل رمز الوزارة المتجهي في الوسط مع العربية وتيفيناغ على الجانبين.
-            يمكنك رفع شعار مؤسستك بدلًا منه.
-          </p>
-        )}
+        <SwitchRow
+          title="إظهار سطر «المملكة المغربية»"
+          description="يظهر أعلى الشعار باللغات المختارة، ويُحذف منها كلها عند إيقافه."
+          checked={state.showCountry}
+          onChange={(showCountry) => onPatch({ showCountry })}
+        />
 
         <RangeField
           id="logo-scale"
@@ -916,55 +803,25 @@ export function ControlPanel({
           onChange={(value) => onPatch({ logoScale: value / 100 })}
         />
         <p className="field-hint">
-          الشعار الرسمي مبني من مسارات SVG أصلية، لذلك يبقى حادًا في كل المقاسات. عند استعماله، أبقه
-          كما هو دون إعادة تلوين أو تشويه.
+          الشعار الرسمي مبني من مسارات SVG أصلية، لذلك يبقى حادًا في كل المقاسات. أبقه كما هو دون
+          إعادة تلوين أو تشويه.
         </p>
       </SectionCard>
 
       <SectionCard step="04" title="الخط والحجم" icon={<PaletteIcon size={18} />}>
-        {isOfficialLayout ? (
-          <div className="theme-note" role="note">
-            <span className="theme-note-badge" aria-hidden="true">
-              Aa
-            </span>
-            <div>
-              <strong>سطور الجهة والمديرية والمؤسسة تتبع خط الهوية الرسمية</strong>
-              <p>
-                تُكتب هذه السطور تلقائيًا بخط <bdi lang="en">Cairo</bdi> (الأقرب لخط الشعار الرسمي)
-                وبتيفيناغ <bdi lang="en">Noto Sans Tifinagh</bdi>، بنفس الأسود والذهب المستعملين في
-                الشعار. لتغيير الخط اختر نمط «كلاسيكي» من القسم أعلاه.
-              </p>
-            </div>
-          </div>
-        ) : (
-          <div className="field">
-            <span className="field-label" id="font-picker-label">
-              خط الترويسة
-            </span>
-            <div className="font-grid" role="group" aria-labelledby="font-picker-label">
-              {HEADER_FONTS.map((font) => {
-                const selected = state.fontKey === font.key;
-                return (
-                  <button
-                    key={font.key}
-                    type="button"
-                    className={`font-option ${selected ? "is-selected" : ""}`}
-                    style={{ fontFamily: font.stack, fontSize: font.sampleSize }}
-                    aria-pressed={selected}
-                    title={font.name}
-                    onClick={() => onPatch({ fontKey: font.key })}
-                  >
-                    {font.label}
-                  </button>
-                );
-              })}
-            </div>
-            <p className="field-hint">
-              الخط المختار: {activeFont.name}. سطور تيفيناغ تستعمل خط{" "}
-              <bdi lang="en">Noto Sans Tifinagh</bdi>.
+        <div className="theme-note" role="note">
+          <span className="theme-note-badge" aria-hidden="true">
+            Aa
+          </span>
+          <div>
+            <strong>خط الهوية الرسمية ثابت في النمطين</strong>
+            <p>
+              تُكتب سطور الجهة والمديرية والمؤسسة دائمًا بخط <bdi lang="en">Cairo</bdi> (الأقرب لخط
+              الشعار الرسمي) وبتيفيناغ <bdi lang="en">Noto Sans Tifinagh</bdi>، بنفس الأسود والذهب
+              المستعملين في الشعار. يتغيّر حجم الخط فقط حسب النمط أو من المؤشر أدناه.
             </p>
           </div>
-        )}
+        </div>
 
         <RangeField
           id="text-scale"

@@ -1,12 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Region } from "../data/education";
 import { getBoard, type HeaderState } from "../lib/header-config";
-import {
-  drawHeader,
-  ensureHeaderFonts,
-  getActiveFontKey,
-  type BrandImages,
-} from "../lib/header-canvas";
+import { drawHeader, ensureHeaderFonts, type BrandImages } from "../lib/header-canvas";
 import { AlertIcon, CopyIcon, DownloadIcon, RotateIcon, ShieldIcon, SpinnerIcon } from "./Icons";
 
 export type ExportKind = "png" | "jpg" | "copy";
@@ -49,7 +44,7 @@ export function PreviewPanel({
     const observer = new ResizeObserver(center);
     observer.observe(scroller);
     return () => observer.disconnect();
-  }, [state.width, state.height, state.layout, state.officialShape]);
+  }, [state.width, state.height, state.mode]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -58,7 +53,7 @@ export function PreviewPanel({
 
     const paint = async () => {
       try {
-        await ensureHeaderFonts(getActiveFontKey(state));
+        await ensureHeaderFonts();
         if (cancelled) return;
         const ctx = canvas.getContext("2d");
         if (!ctx) throw new Error("متصفحك لا يدعم الرسم بالـ Canvas.");

@@ -35,7 +35,8 @@ The generated file is committed so the app does not need Python at build time.
 ## What is official vs. composed
 
 - **Single-language wide lockups** (`ar`, `fr`, `am` with the country line on) follow the official site artwork: emblem on the right for Arabic and on the left for French/Amazigh.
-- **Bilingual wide lockups** (`ar-am`, `ar-fr`) are composed from the same official fragments: primary language right, emblem centre, secondary language left, with the country line toggle recomputing the layout.
+- **Bilingual centered lockups** (`ar-am`, `ar-fr`) are composed from the same official fragments: primary language right, emblem centre, secondary language left, with the country line toggle recomputing the layout.
+- **Wide spread lockups** use the same bilingual composition on a fixed 1560-unit width, with the two language columns pinned to the left/right edges and the emblem centred; single-language versions widen the gap between emblem and text column.
 - **Square lockups** are composed as a vertical variant: country lines at the top, emblem, then the primary ministry text, a gold rule and the secondary ministry text. This mirrors the official Arabic/Amazigh square package layout, generalised to all five language sets.
 - **Academy, directorate and school lines** are added at render time on the Canvas in matching typography (Cairo + Noto Sans Tifinagh); they are not part of the official artwork.
 

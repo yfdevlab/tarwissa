@@ -16,22 +16,18 @@ import {
 import {
   BOARDS,
   DIMENSION_LIMITS,
-  PERSISTED_LOGO_LIMIT,
-  boardKeyFor,
+  MODE_ORDER,
   buildExportFilename,
   computeGeometry,
   createDefaultState,
   getActivePreset,
   getBoard,
-  isLogoTooLargeToPersist,
   restoreAdministrativeLines,
   sanitizeState,
   selectDirectorate,
   selectRegion,
-  switchLayout,
   switchLogoLanguage,
-  switchOfficialShape,
-  toPersistedState,
+  switchMode,
 } from "./header-config";
 
 const TIFINAGH = /^[\u2d30-\u2d7f\s]+$/u;
@@ -126,27 +122,31 @@ describe("education dataset", () => {
 describe("header state", () => {
   it("has sensible brand defaults", () => {
     const state = createDefaultState();
-    expect(state.layout).toBe("official");
-    expect(state.officialShape).toBe("wide");
+    expect(state.mode).toBe("wide");
     expect(state.logoLanguage).toBe("ar-am");
     expect(state.showCountry).toBe(true);
     expect(state.showAcademy).toBe(true);
     expect(state.showDirectorate).toBe(true);
+    expect(state.showSchool).toBe(true);
     expect(state.width).toBe(1700);
     expect(state.height).toBe(520);
     expect(state.transparent).toBe(false);
-    expect(state.fontKey).toBe("naskh");
-    expect(state.logoMode).toBe("official");
+    expect(state.logoScale).toBe(1);
+    expect(state.textScale).toBe(1);
     expect(state.school).toBe("ثانوية علال الفاسي التأهيلية");
     expect(state.schoolFr).toBe("");
     expect(state.schoolTif).toBe("");
     expect(getActivePreset(state)?.id).toBe("standard");
   });
 
-  it("exposes three artboards with consistent presets", () => {
-    expect(BOARDS["official-wide"].baseHeight).toBe(520);
-    expect(BOARDS["official-square"].baseHeight).toBe(640);
-    expect(BOARDS.classic.baseHeight).toBe(300);
+  it("exposes three official boards with consistent presets", () => {
+    expect(MODE_ORDER).toEqual(["square", "centered", "wide"]);
+    expect(BOARDS.square.baseWidth).toBe(1700);
+    expect(BOARDS.square.baseHeight).toBe(640);
+    expect(BOARDS.centered.baseWidth).toBe(1700);
+    expect(BOARDS.centered.baseHeight).toBe(520);
+    expect(BOARDS.wide.baseWidth).toBe(1700);
+    expect(BOARDS.wide.baseHeight).toBe(520);
     for (const board of Object.values(BOARDS)) {
       const [standard, print, web] = board.presets;
       expect(standard.width).toBe(board.baseWidth);
@@ -156,9 +156,6 @@ describe("header state", () => {
       expect(web.width).toBe(1200);
       expect(web.height).toBe(Math.round((1200 * board.baseHeight) / board.baseWidth));
     }
-    expect(boardKeyFor("official", "wide")).toBe("official-wide");
-    expect(boardKeyFor("official", "square")).toBe("official-square");
-    expect(boardKeyFor("classic", "square")).toBe("classic");
   });
 
   it("refreshes related fields in every language when the region or directorate changes", () => {
@@ -200,56 +197,44 @@ describe("header state", () => {
     expect(restored.directorateTif).toBe(initial.directorateTif);
   });
 
-  it("switches layout, official shape and language independently", () => {
-    const initial = {
-      ...createDefaultState(),
-      school: "مدرسة الاختبار",
-      logoMode: "custom" as const,
-      customLogo: "data:image/png;base64,AAAA",
-    };
-    const square = switchOfficialShape(initial, "square");
-    expect(square.officialShape).toBe("square");
+  it("switches between square, centered and wide boards while keeping content", () => {
+    const initial = { ...createDefaultState(), school: "مدرسة الاختبار" };
+    const square = switchMode(initial, "square");
+    expect(square.mode).toBe("square");
     expect(square.width).toBe(1700);
     expect(square.height).toBe(640);
     expect(square.school).toBe("مدرسة الاختبار");
-    expect(square.customLogo).toBe(initial.customLogo);
-    expect(switchOfficialShape(square, "square")).toBe(square);
+    expect(getBoard(square).key).toBe("square");
+    expect(switchMode(square, "square")).toBe(square);
 
-    const french = switchLogoLanguage(square, "ar-fr");
+    const centered = switchMode(square, "centered");
+    expect(centered.mode).toBe("centered");
+    expect(centered.width).toBe(1700);
+    expect(centered.height).toBe(520);
+    expect(centered.school).toBe("مدرسة الاختبار");
+
+    const french = switchLogoLanguage(centered, "ar-fr");
     expect(french.logoLanguage).toBe("ar-fr");
     expect(french.width).toBe(1700);
-    expect(french.height).toBe(640);
+    expect(french.height).toBe(520);
     expect(switchLogoLanguage(french, "ar-fr")).toBe(french);
 
-    const classic = switchLayout(french, "classic");
-    expect(classic.layout).toBe("classic");
-    expect(classic.width).toBe(1700);
-    expect(classic.height).toBe(300);
-    expect(classic.officialShape).toBe("square");
-    expect(classic.logoLanguage).toBe("ar-fr");
-    expect(classic.customLogo).toBe(initial.customLogo);
-    expect(getBoard(classic).key).toBe("classic");
-    expect(switchLayout(classic, "classic")).toBe(classic);
-
-    const backToOfficial = switchLayout(classic, "official");
-    expect(backToOfficial.width).toBe(1700);
-    expect(backToOfficial.height).toBe(640);
-
-    const shapedWhileClassic = switchOfficialShape(classic, "wide");
-    expect(shapedWhileClassic.width).toBe(1700);
-    expect(shapedWhileClassic.height).toBe(300);
+    const wide = switchMode(french, "wide");
+    expect(wide.mode).toBe("wide");
+    expect(wide.width).toBe(1700);
+    expect(wide.height).toBe(520);
+    expect(wide.logoLanguage).toBe("ar-fr");
+    expect(wide.school).toBe("مدرسة الاختبار");
   });
 
   it("sanitizes hostile or outdated localStorage payloads", () => {
     const clean = sanitizeState({
-      layout: "weird",
-      officialShape: "triangle",
+      mode: "classic",
+      layout: "classic",
       logoLanguage: "fr-en",
       showCountry: "maybe",
       regionId: "not-a-region",
       directorateId: "nope",
-      logoMode: "custom",
-      customLogo: "javascript:alert(1)",
       width: 99999,
       height: -4,
       fontKey: "comic-sans",
@@ -257,17 +242,13 @@ describe("header state", () => {
       logoScale: "big",
       showSchool: "yes",
     });
-    expect(clean.layout).toBe("official");
-    expect(clean.officialShape).toBe("wide");
+    expect(clean.mode).toBe("wide");
     expect(clean.logoLanguage).toBe("ar-am");
     expect(clean.showCountry).toBe(true);
     expect(clean.regionId).toBe(DEFAULT_REGION_ID);
     expect(clean.directorateId).toBe(DEFAULT_DIRECTORATE_ID);
-    expect(clean.logoMode).toBe("official");
-    expect(clean.customLogo).toBeNull();
     expect(clean.width).toBe(DIMENSION_LIMITS.maxWidth);
     expect(clean.height).toBe(DIMENSION_LIMITS.minHeight);
-    expect(clean.fontKey).toBe("naskh");
     expect(clean.textScale).toBe(1.2);
     expect(clean.logoScale).toBe(1);
     expect(clean.showAcademy).toBe(true);
@@ -276,17 +257,13 @@ describe("header state", () => {
     expect(clean.schoolFr).toBe("");
   });
 
-  it("keeps valid variants and custom logos, and fills missing line translations", () => {
+  it("keeps valid variants and fills missing line translations", () => {
     const restored = sanitizeState({
-      layout: "official",
-      officialShape: "square",
+      mode: "centered",
       logoLanguage: "fr",
       showCountry: false,
       regionId: "fes-meknes",
       directorateId: "ifrane",
-      logoMode: "custom",
-      customLogo: "data:image/png;base64,AAAA",
-      customLogoName: "logo.png",
       width: 2000,
       height: 700,
       logoScale: 1.2,
@@ -296,11 +273,9 @@ describe("header state", () => {
       showDirectorate: true,
       showSchool: false,
     });
-    expect(restored.officialShape).toBe("square");
+    expect(restored.mode).toBe("centered");
     expect(restored.logoLanguage).toBe("fr");
     expect(restored.showCountry).toBe(false);
-    expect(restored.logoMode).toBe("custom");
-    expect(restored.customLogo).toBe("data:image/png;base64,AAAA");
     expect(restored.width).toBe(2000);
     expect(restored.height).toBe(700);
     expect(restored.schoolFr).toBe("Lycée Ifrane");
@@ -310,66 +285,49 @@ describe("header state", () => {
     expect(restored.academyFr).toContain("Fès-Meknès");
     expect(restored.directorateFr).toBe("Direction Provinciale d’Ifrane");
     expect(restored.academyAr).toContain("فاس-مكناس");
-    expect(sanitizeState({ logoMode: "custom", customLogo: null }).logoMode).toBe("official");
     expect(sanitizeState(null)).toEqual(createDefaultState());
   });
 
   it("fills board-appropriate dimensions when stored values are invalid", () => {
-    const fallback = sanitizeState({ layout: "official", officialShape: "square" });
-    expect(fallback.width).toBe(1700);
-    expect(fallback.height).toBe(640);
-    const classic = sanitizeState({ layout: "classic", officialShape: "square" });
-    expect(classic.width).toBe(1700);
-    expect(classic.height).toBe(300);
-  });
-
-  it("drops oversized custom logos from persisted state only", () => {
-    const huge = "data:image/png;base64," + "A".repeat(PERSISTED_LOGO_LIMIT + 1);
-    const state = {
-      ...createDefaultState(),
-      logoMode: "custom" as const,
-      customLogo: huge,
-      customLogoName: "huge.png",
-    };
-    expect(isLogoTooLargeToPersist(huge)).toBe(true);
-    const persisted = toPersistedState(state);
-    expect(persisted.customLogo).toBeNull();
-    expect(persisted.customLogoName).toBe("");
-    expect(persisted.logoMode).toBe("official");
-
-    const small = { ...state, customLogo: "data:image/png;base64,AAAA" };
-    expect(isLogoTooLargeToPersist(small.customLogo)).toBe(false);
-    expect(toPersistedState(small)).toBe(small);
+    const square = sanitizeState({ mode: "square" });
+    expect(square.width).toBe(1700);
+    expect(square.height).toBe(640);
+    const centered = sanitizeState({ mode: "centered" });
+    expect(centered.width).toBe(1700);
+    expect(centered.height).toBe(520);
+    const wide = sanitizeState({ mode: "wide" });
+    expect(wide.width).toBe(1700);
+    expect(wide.height).toBe(520);
   });
 });
 
 describe("canvas geometry and export names", () => {
   it("maps each artboard preset to an exact scale", () => {
-    expect(computeGeometry(1700, 520, "official-wide")).toEqual({
+    expect(computeGeometry(1700, 520, "centered")).toEqual({
       scale: 1,
       offsetX: 0,
       offsetY: 0,
       baseWidth: 1700,
       baseHeight: 520,
     });
-    expect(computeGeometry(1700, 640, "official-square")).toEqual({
+    expect(computeGeometry(1700, 520, "wide")).toEqual({
+      scale: 1,
+      offsetX: 0,
+      offsetY: 0,
+      baseWidth: 1700,
+      baseHeight: 520,
+    });
+    expect(computeGeometry(1700, 640, "square")).toEqual({
       scale: 1,
       offsetX: 0,
       offsetY: 0,
       baseWidth: 1700,
       baseHeight: 640,
     });
-    expect(computeGeometry(1700, 300, "classic")).toEqual({
-      scale: 1,
-      offsetX: 0,
-      offsetY: 0,
-      baseWidth: 1700,
-      baseHeight: 300,
-    });
   });
 
   it("centres the artboard when the requested aspect ratio differs", () => {
-    expect(computeGeometry(2000, 520, "official-wide")).toEqual({
+    expect(computeGeometry(2000, 520, "wide")).toEqual({
       scale: 1,
       offsetX: 150,
       offsetY: 0,
@@ -377,14 +335,14 @@ describe("canvas geometry and export names", () => {
       baseHeight: 520,
     });
 
-    const tall = computeGeometry(1020, 700, "official-wide");
+    const tall = computeGeometry(1020, 700, "wide");
     expect(tall.scale).toBeCloseTo(0.6);
     expect(tall.offsetX).toBe(0);
     expect(tall.offsetY).toBeCloseTo(194);
     expect(1700 * tall.scale).toBeLessThanOrEqual(1020 + 1e-9);
     expect(520 * tall.scale).toBeLessThanOrEqual(700 + 1e-9);
 
-    const print = computeGeometry(2480, 759, "official-wide");
+    const print = computeGeometry(2480, 759, "wide");
     expect(print.offsetX).toBeGreaterThanOrEqual(0);
     expect(print.offsetY).toBeGreaterThanOrEqual(0);
     expect(1700 * print.scale).toBeLessThanOrEqual(2480 + 1e-9);

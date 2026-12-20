@@ -79,6 +79,8 @@ const WIDE_GAP = 22;
 const WIDE_PAD = 10;
 const WIDE_COUNTRY_RULE_GAP = 4.4;
 const WIDE_RULE_MINISTRY_GAP = 8.4;
+const WIDE_SPREAD_WIDTH = 1560;
+const WIDE_SPREAD_SINGLE_GAP = 180;
 
 const SQUARE_SCALE = 1.86;
 const SQUARE_PAD = 26;
@@ -170,6 +172,7 @@ function placeHeaderColumn(
 function composeWide(
   languages: readonly BrandLang[],
   showCountry: boolean,
+  spread: boolean,
 ): { width: number; height: number; placements: Placement[] } {
   const scale = WIDE_EMBLEM_HEIGHT / FRAGMENTS.emblem.h;
   const emblemW = FRAGMENTS.emblem.w * scale;
@@ -185,16 +188,18 @@ function composeWide(
     );
     const stackTop = WIDE_PAD + Math.max(0, (emblemH - maxHeader) / 2);
 
-    const leftX = WIDE_PAD;
-    const emblemX = WIDE_PAD + secondary.metrics.width + WIDE_GAP;
-    const rightX = emblemX + emblemW + WIDE_GAP;
-    const width =
-      WIDE_PAD * 2 +
-      secondary.metrics.width +
-      WIDE_GAP +
-      emblemW +
-      WIDE_GAP +
-      primary.metrics.width;
+    const pad = spread ? 0 : WIDE_PAD;
+    const width = spread
+      ? WIDE_SPREAD_WIDTH
+      : WIDE_PAD * 2 +
+        secondary.metrics.width +
+        WIDE_GAP +
+        emblemW +
+        WIDE_GAP +
+        primary.metrics.width;
+    const leftX = pad;
+    const emblemX = spread ? (width - emblemW) / 2 : pad + secondary.metrics.width + WIDE_GAP;
+    const rightX = spread ? width - primary.metrics.width : emblemX + emblemW + WIDE_GAP;
 
     placements.push({
       kind: "fragment",
@@ -234,9 +239,10 @@ function composeWide(
   const stackHeight = headerHeight(only.metrics, scale, showCountry);
   const stackTop = WIDE_PAD + Math.max(0, (emblemH - stackHeight) / 2);
   const rtl = only.lang === "ar";
-  const columnX = rtl ? WIDE_PAD : WIDE_PAD + emblemW + WIDE_GAP;
-  const emblemX = rtl ? WIDE_PAD + only.metrics.width + WIDE_GAP : WIDE_PAD;
-  const width = WIDE_PAD * 2 + only.metrics.width + WIDE_GAP + emblemW;
+  const gap = spread ? WIDE_GAP + WIDE_SPREAD_SINGLE_GAP : WIDE_GAP;
+  const columnX = rtl ? WIDE_PAD : WIDE_PAD + emblemW + gap;
+  const emblemX = rtl ? WIDE_PAD + only.metrics.width + gap : WIDE_PAD;
+  const width = WIDE_PAD * 2 + only.metrics.width + gap + emblemW;
 
   placements.push({
     kind: "fragment",
@@ -392,7 +398,7 @@ export function buildOfficialLockupSvg(options: OfficialLockupOptions): Composed
   const composed =
     options.shape === "square"
       ? composeSquare(languages, options.showCountry)
-      : composeWide(languages, options.showCountry);
+      : composeWide(languages, options.showCountry, options.shape === "wide");
   const width = round(composed.width);
   const height = round(composed.height);
   return {
@@ -417,7 +423,6 @@ function createAsset(key: string, lockup: ComposedLockup): OfficialLockupAsset {
 }
 
 const lockupAssets = new Map<string, OfficialLockupAsset>();
-let emblemAsset: OfficialLockupAsset | null = null;
 
 /** Stable key used to know whether the loaded image matches the selected variant. */
 export function getOfficialLockupKey(options: OfficialLockupOptions): string {
@@ -431,22 +436,4 @@ export function getOfficialLockupAsset(options: OfficialLockupOptions): Official
   const asset = createAsset(key, buildOfficialLockupSvg(options));
   lockupAssets.set(key, asset);
   return asset;
-}
-
-/** Standalone vector emblem used by the classic layout when no custom logo is uploaded. */
-export function getEmblemAsset(): OfficialLockupAsset {
-  if (emblemAsset) return emblemAsset;
-  const fragment = FRAGMENTS.emblem;
-  const width = round(fragment.w);
-  const height = round(fragment.h);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"><defs><style>${fragment.css}</style></defs>${fragment.markup}</svg>`;
-  emblemAsset = createAsset("emblem", {
-    svg,
-    width,
-    height,
-    shape: "square",
-    language: "ar",
-    showCountry: false,
-  });
-  return emblemAsset;
 }

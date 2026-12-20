@@ -72,8 +72,10 @@ describe("official vector lockup composer", () => {
         }
       }
     }
-    expect(keys.size).toBe(20);
+    expect(keys.size).toBe(30);
     expect(keys.has("official:square:ar-fr:plain")).toBe(true);
+    expect(keys.has("official:centered:ar-fr:country")).toBe(true);
+    expect(keys.has("official:wide:ar-am:country")).toBe(true);
   });
 
   it("uses the expected number of vector fragments and gold rules per layout", () => {
@@ -110,6 +112,26 @@ describe("official vector lockup composer", () => {
     }
   });
 
+  it("spreads wide lockups to the edges while centered keeps natural spacing", () => {
+    const centered = buildOfficialLockupSvg({
+      shape: "centered",
+      language: "ar-am",
+      showCountry: true,
+    });
+    const wide = buildOfficialLockupSvg({ shape: "wide", language: "ar-am", showCountry: true });
+    expect(wide.width).toBe(1560);
+    expect(wide.width).toBeGreaterThan(centered.width);
+    expect(wide.height).toBe(centered.height);
+
+    const centeredAr = buildOfficialLockupSvg({
+      shape: "centered",
+      language: "ar",
+      showCountry: true,
+    });
+    const wideAr = buildOfficialLockupSvg({ shape: "wide", language: "ar", showCountry: true });
+    expect(wideAr.width).toBeGreaterThan(centeredAr.width);
+  });
+
   it("keeps the square variants near-square for bilingual sets and gives stable keys", () => {
     const bilingual = buildOfficialLockupSvg({
       shape: "square",
@@ -125,6 +147,9 @@ describe("official vector lockup composer", () => {
     expect(noCountry.width).toBe(noCountry.height);
     expect(getOfficialLockupKey({ shape: "square", language: "ar-am", showCountry: true })).toBe(
       "official:square:ar-am:country",
+    );
+    expect(getOfficialLockupKey({ shape: "centered", language: "fr", showCountry: false })).toBe(
+      "official:centered:fr:plain",
     );
     expect(getOfficialLockupKey({ shape: "wide", language: "fr", showCountry: false })).toBe(
       "official:wide:fr:plain",

@@ -2,22 +2,25 @@
 
 A privacy-first web app that generates administrative letterhead headers (ترويسات) for Moroccan schools as PNG/JPG images. Built with **Vite+** (React 19 + TypeScript + Vitest/Oxlint/Oxfmt) and packaged for **Cloudflare Workers Static Assets** with the Cloudflare Vite plugin and `cf` CLI.
 
-![Official wide lockup on a school header](docs/samples/header-official-wide.png)
+![Wide mode on a school header](docs/samples/header-official-wide.png)
 
-![Official square lockup, Arabic + French](docs/samples/header-official-square.png)
+![Centered mode](docs/samples/header-official-centered.png)
 
-![Classic layout](docs/samples/header-classic.png)
+![Square mode](docs/samples/header-official-square.png)
 
 ## What it does
 
 ### Vector-first brand system
 
 - The ministry emblem and typography are **real vector paths**, split from the official `men.gov.ma` theme SVGs (`ar`, `fr`, `amz`) into reusable fragments. There are no raster brand assets in the bundle.
-- **Two shapes:** wide horizontal lockup (emblem centred between two language columns; single-language versions follow the official left/right placement) and square vertical lockup (country lines → emblem → ministry text(s) with gold divider).
+- **Three official modes, one identity:**
+  - **مربّع (square):** vertical square lockup (country lines → emblem → ministry text(s)), roomier spacing and slightly larger type.
+  - **في الوسط (centered):** standard horizontal official lockup centred with natural spacing.
+  - **عريض (wide):** the same horizontal lockup with extra spacing added on both sides of the central emblem so the side text — and the regional lines below — reach the lockup edges.
 - **Five language sets:** Arabic + Amazigh (Tifinagh), Arabic + French, Arabic only, French only, Amazigh only.
 - **Kingdom line toggle:** hide/show «المملكة المغربية» / «Royaume du Maroc» / Tifinagh equivalent; the lockup recomputes its layout without it.
-- **Custom logo upload:** PNG/JPG/WebP/SVG up to 4 MB replaces the official logo in either layout; the official variant controls are disabled while a custom logo is active.
-- **No brand image files wasted:** the selected lockup SVG is composed from fragments and cached per variant; 20 shape × language × country variants are available without storing 20 copies of the emblem.
+- **Official logo only:** no logo upload and no logo-preview row; the header always carries the vector ministry identity.
+- **No brand image files wasted:** the selected lockup SVG is composed from fragments and cached per variant; 30 shape × language × country variants are available without storing 30 copies of the emblem.
 
 ### Regional content, integrated into the identity
 
@@ -31,11 +34,11 @@ A privacy-first web app that generates administrative letterhead headers (ترو
 
 ### Layout, export and privacy
 
-- **Two styles in one grouped «الهوية البصرية والنمط» section:** official 2026 identity or classic centred emblem with Arabic/Tifinagh columns. Classic keeps the four-font picker (Noto Naskh Arabic, Noto Kufi Arabic, Cairo, Amiri); official automatically uses the identity-matching Cairo + Tifinagh fonts.
-- **Artboards:** official wide 1700 × 520, official square 1700 × 640, classic 1700 × 300, each with A4 print (2480 px wide) and web (1200 px wide) presets, plus free width/height inputs. Anything is rendered by uniform scale + centring, so non-preset dimensions never clip.
+- **Mode selector inside «الهوية البصرية والنمط»:** three illustrated radio rows — «مربّع», «في الوسط», «عريض» — each with a one-line description. All three use the official theme; typography is fixed to Cairo + Noto Sans Tifinagh, and centered vs wide differ only in horizontal spacing.
+- **Artboards:** square 1700 × 640, centered 1700 × 520 and wide 1700 × 520, each with A4 print (2480 px wide) and web (1200 px wide) presets, plus free width/height inputs. Anything is rendered by uniform scale + centring, so non-preset dimensions never clip.
 - **Exports:** PNG (white or transparent), JPG (white forced, quality 0.94), and copy-PNG-to-clipboard, all generated at exact target pixels in the browser.
 - **Arabic RTL interface**, responsive from 320 px, keyboard-focusable controls, semantic labels, reduced-motion support and a horizontally pannable preview on phones.
-- **No backend, no uploads, no analytics.** State is saved in `localStorage` with a 180 ms debounce; oversized custom logos (over 1.5 M characters) work for the session but are intentionally not persisted, with a visible warning.
+- **No backend, no uploads, no analytics.** State is saved in `localStorage` with a 180 ms debounce.
 
 ## Research
 
@@ -44,7 +47,7 @@ The need, domain findings, alternatives, sources and engineering rationale are i
 Key points:
 
 - The current official name is **وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل** (2026–2027 identity `v19Oct2026`). Older headers keep circulating with previous names, so wording must be current and editable.
-- Hierarchy: Kingdom → Ministry → Regional Academy (AREF) → Provincial Directorate (المديرية الإقليمية) → School. Official guidance says the ministry lockup must stay intact when academy, directorate or school names are added — hence the official layout keeps vector lockup pieces untouched while the classic layout is a separate style.
+- Hierarchy: Kingdom → Ministry → Regional Academy (AREF) → Provincial Directorate (المديرية الإقليمية) → School. Official guidance says the ministry lockup must stay intact when academy, directorate or school names are added — hence both wide and centered modes keep the official vector lockup untouched.
 - Official SVGs already include standalone Arabic, French and Amazigh lockups; bilingual and square versions are composed from their official vector fragments rather than invented lettering. See [`brand-src/README.md`](brand-src/README.md) for provenance and checksums.
 
 ## Quick start
@@ -134,11 +137,11 @@ python3 scripts/build_brand_fragments.py   # requires lxml + svgpathtools
 │   │   ├── PreviewPanel.tsx    # live canvas, mobile centring, export buttons
 │   │   └── Icons.tsx           # inline SVG icons + brand mark
 │   ├── data/
-│   │   ├── ministry.ts         # ministry strings, Tifinagh text, export fonts
+│   │   ├── ministry.ts         # ministry strings, Tifinagh text, official fonts
 │   │   └── education.ts        # 12 regions, 82 directorates, AR/FR/TIF line builders
 │   └── lib/
 │       ├── header-config.ts    # state, sanitising, persistence, boards, geometry
-│       ├── header-canvas.ts    # unified official layout + classic layout + export
+│       ├── header-canvas.ts    # official square/centered/wide layout + export
 │       ├── image.ts            # image loader
 │       └── header-config.test.ts
 └── docs/
@@ -148,16 +151,15 @@ python3 scripts/build_brand_fragments.py   # requires lxml + svgpathtools
 
 ## How it renders
 
-1. **Vector lockup composer** (`src/brand/lockups.ts`) places normalized fragments from official SVGs into a self-contained SVG for the chosen `{shape, language, showCountry}`. The SVG is turned into a cached Blob URL/image; Canvas draws it at the destination pixel scale, so even 2480 px exports use vector source geometry.
-2. **Unified official header** (artboard 1700 × 520 wide or 1700 × 640 square): the lockup sits at the top; below it, academy/directorate lines are laid out in matching typography and colours (right column primary, left column secondary for bilingual sets; centred for single-language sets). Long bilingual lines wrap to at most two lines rather than shrinking unevenly. A gold diamond divider and one or two school-name lines follow.
-3. **Classic header** (artboard 1700 × 300): vector emblem centred, Arabic column on the right and Tifinagh column on the left using the chosen classic font, school name below.
-4. **Fonts before drawing:** `ensureHeaderFonts` awaits `document.fonts.load()` for weights 500/600/700 of the active Arabic family plus Noto Sans Tifinagh before painting. Official always uses Cairo, which is loaded alongside all UI/classic fonts.
-5. **Exports** always re-render a fresh offscreen canvas from current state (never grab a stale preview). PNG preserves alpha; JPG forces white. Clipboard writes PNG via `ClipboardItem`; unsupported browsers get an actionable message.
-6. **Asset loading** is keyed by lockup variant so switching shape/language/country never shows a stale image; failed uploaded logos fall back to the official logo with a toast.
+1. **Vector lockup composer** (`src/brand/lockups.ts`) places normalized fragments from official SVGs into a self-contained SVG for the chosen `{shape, language, showCountry}` (`square`, `centered`, `wide`). The SVG is turned into a cached Blob URL/image; Canvas draws it at the destination pixel scale, so even 2480 px exports use vector source geometry.
+2. **Unified official header:** the lockup sits at the top; below it, academy/directorate lines are laid out in matching typography and colours (right column primary, left column secondary for bilingual sets; centred for single-language sets). Long bilingual lines wrap to at most two lines rather than shrinking unevenly. A gold diamond divider and one or two school-name lines follow. Square mode (1700 × 640) uses the square lockup with roomier gaps and slightly larger type; centered (1700 × 520) uses the compact horizontal lockup; wide (1700 × 520) stretches the horizontal lockup to 1560 units so its side text and the regional lines share the same left/right edges.
+3. **Fonts before drawing:** `ensureHeaderFonts` awaits `document.fonts.load()` for weights 500/600/700 of Cairo plus Noto Sans Tifinagh before painting.
+4. **Exports** always re-render a fresh offscreen canvas from current state (never grab a stale preview). PNG preserves alpha; JPG forces white. Clipboard writes PNG via `ClipboardItem`; unsupported browsers get an actionable message.
+5. **Asset loading** is keyed by lockup variant so switching mode/language/country never shows a stale image.
 
 ## Data and accuracy notes
 
-- Region and directorate names are editable everywhere. French forms follow standard Moroccan administrative usage (`Direction Provinciale de…` / `d’…`, `Académie Régionale d’Éducation et de Formation de la Région de…`). A local directorate may use a slightly different spelling — edit the field once.
+- Region and directorate names can be edited from each section's «تعديل النص» button. French forms follow standard Moroccan administrative usage (`Direction Provinciale de…` / `d’…`, `Académie Régionale d’Éducation et de Formation de la Région de…`). A local directorate may use a slightly different spelling — edit the field once.
 - French line labels in the UI remain Arabic because the interface is Arabic; selecting French-only switches the selects and text fields to French content.
 - Tifinagh toponyms are not standardised in one accessible source for all 82 directorates. Rather than invent them, the app prefills country/ministry (inside the official vectors), all 12 region names, and attested directorate names; the rest are editable fields with a clear note. An Arabic-only fallback is never auto-translated into Tifinagh.
 
@@ -166,13 +168,13 @@ python3 scripts/build_brand_fragments.py   # requires lxml + svgpathtools
 This is an independent tool and is **not affiliated with or endorsed by** the Ministry of National Education, Preschool, Vocational Training and Qualification. It helps prepare a header; it does not replace the model officially adopted by a school or directorate. Verify wording and respect the official logo usage guide before sending an official document.
 
 - Official vector files: `men.gov.ma` public theme SVGs (`logo-ar.svg`, `logo-fr.svg`, `logo-amz.svg`), corresponding to the `v19Oct2026` identity package. Usage guidance referenced from [e-tice](https://www.e-tice.com/logo-ministere-education-nationale-2026/) and [Minhaj Jadid](https://www.minhaj-jadid.com/logo-ministere-education-nationale-17763.html). The marks remain the property of their rights holder.
-- Fonts: Fontsource packages under SIL OFL 1.1 — Noto Naskh Arabic, Noto Kufi Arabic, Cairo, Amiri, Reem Kufi, Noto Sans Tifinagh, IBM Plex Sans Arabic.
+- Fonts: Fontsource packages under SIL OFL 1.1 — Cairo, Reem Kufi, Noto Sans Tifinagh, IBM Plex Sans Arabic.
 - Code: no licence file has been added yet; add one before public distribution.
 
 ## Verification
 
 - `pnpm check` — formatting, type-aware lint and TypeScript pass with zero warnings.
-- `pnpm test` — 22 unit tests covering the 12/82 dataset, Arabic/French/Tifinagh line builders, the 20-lockup variant matrix, fragment counts, state sanitising, persistence rules, boards, geometry and export names.
-- Playwright (Chromium) end-to-end exercised on dev and production preview: the full three-level flow (section switch → simple input → extra edit editor, including auto-close and «نص مخصص» badges), all five language sets and both shapes, country toggle, custom logo upload/disabled states/removal, classic layout + font picker, dimensions/presets, transparent PNG + white JPG downloads, clipboard copy, reload persistence, invalid uploads and reset. No console errors.
+- `pnpm test` — 22 unit tests covering the 12/82 dataset, Arabic/French/Tifinagh line builders, the 30-lockup variant matrix, fragment counts, state sanitising, square/centered/wide mode switching, boards, geometry and export names.
+- Playwright (Chromium) end-to-end exercised on dev and production preview: the full three-level flow (section switch → simple input → extra edit editor, including auto-close and «نص مخصص» badges), all five language sets and all three modes (square / centered / wide), country toggle, dimensions/presets, transparent PNG + white JPG downloads, clipboard copy, reload persistence and reset. No console errors.
 - Visual checks at 1440, 1024, 820, 390 and 320 px; all layouts keep page width and export proper margins. Stress checks with the longest Casablanca names and 120 % text scale pass.
 - `pnpm deploy:dry-run` validates 39 Build Output assets.
