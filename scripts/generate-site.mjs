@@ -7,7 +7,7 @@ import { chromium } from "playwright-core";
 const ROOT = process.cwd();
 const PUBLIC = path.join(ROOT, "public");
 const MEDIA = path.join(PUBLIC, "media");
-const SITE_URL = (process.env.SITE_URL || "https://tarwissa.workers.dev").replace(/\/+$/, "");
+const SITE_URL = (process.env.SITE_URL || "https://tarwissa.yfdevlab.com").replace(/\/+$/, "");
 const WIDTH = 1200;
 const FORCE = process.argv.includes("--force");
 const FORCE_REGIONS = FORCE || process.argv.includes("--force-regions");
@@ -206,11 +206,8 @@ function renderHead({ title, description, keywords, canonicalPath, ogImage, ogIm
   </head>`;
 }
 
-function siteHeader(active = "") {
-  return `<header class="topbar">
-      <div class="topbar-inner">
-        <a class="brand" href="/" aria-label="ترويسة — الصفحة الرئيسية">
-          <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+function brandMarkSvg() {
+  return `<svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id="brand-mark-bg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#17583b" />
@@ -224,7 +221,14 @@ function siteHeader(active = "") {
               <rect x="14" y="14" width="20" height="20" rx="1.5" transform="rotate(45 24 24)" />
             </g>
             <circle cx="24" cy="24" r="3" fill="#f8f3e8" />
-          </svg>
+          </svg>`;
+}
+
+function siteHeader(active = "") {
+  return `<header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/" aria-label="ترويسة — الصفحة الرئيسية">
+          ${brandMarkSvg()}
           <span class="brand-text">
             <span class="brand-name">ترويسة</span>
             <span class="brand-tag">ترويسات المؤسسات التعليمية</span>
@@ -256,11 +260,11 @@ function siteFooter() {
   return `<footer class="site-footer">
       <div class="wrap site-footer-inner">
         <div>
-          <a class="brand" href="/">
-            <span class="brand-mark" aria-hidden="true">ت</span>
-            <span class="brand-copy">
-              <strong>ترويسة</strong>
-              <small>ترويسات إدارية للمؤسسات التعليمية بالمغرب</small>
+          <a class="brand" href="/" aria-label="ترويسة — الصفحة الرئيسية">
+            ${brandMarkSvg()}
+            <span class="brand-text">
+              <span class="brand-name">ترويسة</span>
+              <span class="brand-tag">ترويسات المؤسسات التعليمية</span>
             </span>
           </a>
           <p>أداة مستقلة لإنشاء وتحميل ترويسات إدارية أنيقة للمؤسسات التعليمية: PNG، JPG، وملفات Word جاهزة للكتابة. لا تُرفع بياناتك إلى أي خادم.</p>

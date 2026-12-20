@@ -3,10 +3,10 @@
 > Moroccan school & ministry header / letterhead generator with pre-generated PNG, JPG and Word (.docx) downloads.
 
 ## Pages
-- https://tarwissa.workers.dev/: landing, details and featured headers
-- https://tarwissa.workers.dev/logos/: official ministry logo/header variants (square, centered, wide; Arabic, Arabic+French, Arabic+Amazigh)
-- https://tarwissa.workers.dev/regions/: all 12 regional academies and 82 provincial directorates
-- https://tarwissa.workers.dev/customize/: customize a header with your school name
+- https://tarwissa.yfdevlab.com/: landing, details and featured headers
+- https://tarwissa.yfdevlab.com/logos/: official ministry logo/header variants (square, centered, wide; Arabic, Arabic+French, Arabic+Amazigh)
+- https://tarwissa.yfdevlab.com/regions/: all 12 regional academies and 82 provincial directorates
+- https://tarwissa.yfdevlab.com/customize/: customize a header with your school name
 
 ## Keywords
 ترويسة، ترويسة مدرسية، ترويسة إدارية، ورق ممهر، شعار وزارة التربية الوطنية، أكاديمية جهوية، مديرية إقليمية — en-tête, papier à en-tête, en-tête scolaire, logo ministère éducation Maroc — school letterhead, official header, Morocco ministry of education logo, Word header, PNG header, JPG header.

@@ -17,7 +17,7 @@ A privacy-first web app and SEO static website that generates administrative let
 - **`/regions/<region>/<directorate>/` — 82 regional pages:** 5 pre-generated variants per page (wide Arabic+French, wide Arabic+Amazigh, centered Arabic only, centered French only, centered Amazigh only), each with preview, PNG, JPG and Word downloads, related directorate links, breadcrumbs and a big customize CTA.
 - **SEO:** every page has a unique Arabic title/description, multilingual keywords (ترويسة، ورق ممهر، en-tête، papier à en-tête، header، letterhead، logo ministry…), canonical URL, Open Graph/Twitter tags, JSON-LD (WebPage, ItemList, BreadcrumbList, FAQPage, CreativeWork/ImageObject/DigitalDocument), descriptive image filenames/alts/dimensions, plus `sitemap.xml`, `robots.txt` and `llms.txt`.
 
-Pre-generated assets live in `public/media/` (419 variants × PNG/JPG/DOCX = 1257 files) and are built by `scripts/generate-site.mjs` using the app's own canvas renderer and docx builder. Set `SITE_URL` when regenerating if the production domain differs from the default `https://tarwissa.workers.dev`.
+Pre-generated assets live in `public/media/` (419 variants × PNG/JPG/DOCX = 1257 files) and are built by `scripts/generate-site.mjs` using the app's own canvas renderer and docx builder. Set `SITE_URL` when regenerating if the production domain differs from the default `https://tarwissa.yfdevlab.com`.
 
 ## What it does
 
