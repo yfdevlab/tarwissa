@@ -2,7 +2,7 @@
 
 Date: 20 December 2026
 Product working name: **ترويسة / Tarwissa**
-Revision: 9 — official-only identity with square/centered/wide modes, independent width sizing, content-scaled height, logo-only crop, document-context preview and body-top Word .docx export (20 December 2026).
+Revision: 10 — official-only identity, document-context preview, Word .docx export, friendly school examples and a pre-generated multilingual SEO catalogue (20 December 2026).
 
 ## 1. The need
 
@@ -115,7 +115,8 @@ The user's terms map as follows: **region** → جهة and its أكاديمية 
 - **State:** one typed `HeaderState` with mode, language set, country flag, academy/directorate/school visibility, one content-scale value and six line fields (AR/FR/TIF). Sanitised on load; pure functions for region/directorate updates, mode/language switches, width-driven resizing (`resizeWidth`), geometry, presets and filenames.
 - **Images:** no raster brand assets ship in the app and no logo upload exists. Official SVGs render from composed fragments; asset images are cached by variant key and stale images are rejected so a quick mode/language switch never paints an old lockup.
 - **Word export:** `src/lib/docx.ts` is a zero-dependency client-side OOXML builder that writes a stored ZIP containing `[Content_Types].xml`, relationships, styles, the rendered PNG and a body-top drawing. The preview's white document sheet and skeleton body lines are DOM/CSS only and never part of exports.
-- **Tests:** 28 Vitest unit tests cover dataset counts, Arabic/French/Tifinagh line builders and elision, all 30 lockup variants (fragment/rule counts, square/centered/wide geometry, no external references), state sanitising, mode switching, width-only resizing, font-scale height changes, logo-only cropping, boards, geometry, filenames and Word .docx packaging. Playwright (Chromium) scripts exercised the full UI, every language/mode combination, the three-level progressive flow (switch → simple input → extra edit editor), downloads, clipboard, persistence, errors and reset on dev and production preview builds.
+- **Static SEO site:** `scripts/generate-site.mjs` uses the app’s own browser renderer (`tools/generator/`) to pre-generate 419 variants × PNG/JPG/DOCX into `public/media/`, writes the landing `index.html`, `/logos/`, `/regions/`, 82 regional pages, `sitemap.xml`, `robots.txt` and `llms.txt`, and copies self-hosted fonts for the static pages. Vite builds the landing and `/customize/` as multi-page inputs; Cloudflare serves all static assets.
+- **Tests:** 29 Vitest unit tests cover dataset counts, school examples, Arabic/French/Tifinagh line builders and elision, all 30 lockup variants (fragment/rule counts, square/centered/wide geometry, no external references), state sanitising, mode switching, width-only resizing, font-scale height changes, logo-only cropping, boards, geometry, filenames and Word .docx packaging. Playwright (Chromium) scripts exercised the full UI, every language/mode combination, the three-level progressive flow (switch → simple input → extra edit editor), downloads, clipboard, persistence, errors and reset on dev and production preview builds.
 
 ### Key pitfalls handled
 

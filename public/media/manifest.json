@@ -1,0 +1,2099 @@
+{
+  "variants": {
+    "logo:square:ar": {
+      "width": 1200,
+      "height": 1200,
+      "basePath": "/media/logos/tarwissa-logo-square-ar"
+    },
+    "logo:square:ar-fr": {
+      "width": 1200,
+      "height": 1200,
+      "basePath": "/media/logos/tarwissa-logo-square-ar-fr"
+    },
+    "logo:square:ar-am": {
+      "width": 1200,
+      "height": 1200,
+      "basePath": "/media/logos/tarwissa-logo-square-ar-am"
+    },
+    "logo:centered:ar": {
+      "width": 1200,
+      "height": 460,
+      "basePath": "/media/logos/tarwissa-logo-centered-ar"
+    },
+    "logo:centered:ar-fr": {
+      "width": 1200,
+      "height": 311,
+      "basePath": "/media/logos/tarwissa-logo-centered-ar-fr"
+    },
+    "logo:centered:ar-am": {
+      "width": 1200,
+      "height": 328,
+      "basePath": "/media/logos/tarwissa-logo-centered-ar-am"
+    },
+    "logo:wide:ar": {
+      "width": 1200,
+      "height": 385,
+      "basePath": "/media/logos/tarwissa-logo-wide-ar"
+    },
+    "logo:wide:ar-fr": {
+      "width": 1200,
+      "height": 259,
+      "basePath": "/media/logos/tarwissa-logo-wide-ar-fr"
+    },
+    "logo:wide:ar-am": {
+      "width": 1200,
+      "height": 259,
+      "basePath": "/media/logos/tarwissa-logo-wide-ar-am"
+    },
+    "region:tanger-tetouan-al-hoceima:tanger-assilah:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/tanger-assilah/tanger-assilah-wide-ar-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:tanger-assilah:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/tanger-assilah/tanger-assilah-wide-ar-am"
+    },
+    "region:tanger-tetouan-al-hoceima:tetouan:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/tetouan/tetouan-wide-ar-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:tetouan:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/tetouan/tetouan-wide-ar-am"
+    },
+    "region:tanger-tetouan-al-hoceima:mdiq-fnideq:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/mdiq-fnideq/mdiq-fnideq-wide-ar-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:mdiq-fnideq:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/mdiq-fnideq/mdiq-fnideq-wide-ar-am"
+    },
+    "region:tanger-tetouan-al-hoceima:al-hoceima:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/al-hoceima/al-hoceima-wide-ar-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:al-hoceima:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/al-hoceima/al-hoceima-wide-ar-am"
+    },
+    "region:tanger-tetouan-al-hoceima:chefchaouen:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/chefchaouen/chefchaouen-wide-ar-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:chefchaouen:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/chefchaouen/chefchaouen-wide-ar-am"
+    },
+    "region:tanger-tetouan-al-hoceima:larache:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/larache/larache-wide-ar-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:larache:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/larache/larache-wide-ar-am"
+    },
+    "region:tanger-tetouan-al-hoceima:ouazzane:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/ouazzane/ouazzane-wide-ar-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:ouazzane:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/ouazzane/ouazzane-wide-ar-am"
+    },
+    "region:tanger-tetouan-al-hoceima:fahs-anjra:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/fahs-anjra/fahs-anjra-wide-ar-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:fahs-anjra:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/fahs-anjra/fahs-anjra-wide-ar-am"
+    },
+    "region:oriental:oujda-angad:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/oujda-angad/oujda-angad-wide-ar-fr"
+    },
+    "region:oriental:oujda-angad:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/oujda-angad/oujda-angad-wide-ar-am"
+    },
+    "region:oriental:berkane:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/berkane/berkane-wide-ar-fr"
+    },
+    "region:oriental:berkane:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/berkane/berkane-wide-ar-am"
+    },
+    "region:oriental:nador:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/nador/nador-wide-ar-fr"
+    },
+    "region:oriental:nador:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/nador/nador-wide-ar-am"
+    },
+    "region:oriental:driouch:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/driouch/driouch-wide-ar-fr"
+    },
+    "region:oriental:driouch:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/driouch/driouch-wide-ar-am"
+    },
+    "region:oriental:jerada:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/jerada/jerada-wide-ar-fr"
+    },
+    "region:oriental:jerada:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/jerada/jerada-wide-ar-am"
+    },
+    "region:oriental:taourirt:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/taourirt/taourirt-wide-ar-fr"
+    },
+    "region:oriental:taourirt:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/taourirt/taourirt-wide-ar-am"
+    },
+    "region:oriental:figuig:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/figuig/figuig-wide-ar-fr"
+    },
+    "region:oriental:figuig:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/figuig/figuig-wide-ar-am"
+    },
+    "region:oriental:guercif:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/guercif/guercif-wide-ar-fr"
+    },
+    "region:oriental:guercif:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/guercif/guercif-wide-ar-am"
+    },
+    "region:fes-meknes:fes:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/fes/fes-wide-ar-fr"
+    },
+    "region:fes-meknes:fes:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/fes/fes-wide-ar-am"
+    },
+    "region:fes-meknes:meknes:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/meknes/meknes-wide-ar-fr"
+    },
+    "region:fes-meknes:meknes:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/meknes/meknes-wide-ar-am"
+    },
+    "region:fes-meknes:ifrane:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/ifrane/ifrane-wide-ar-fr"
+    },
+    "region:fes-meknes:ifrane:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/ifrane/ifrane-wide-ar-am"
+    },
+    "region:fes-meknes:boulemane:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/boulemane/boulemane-wide-ar-fr"
+    },
+    "region:fes-meknes:boulemane:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/boulemane/boulemane-wide-ar-am"
+    },
+    "region:fes-meknes:sefrou:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/sefrou/sefrou-wide-ar-fr"
+    },
+    "region:fes-meknes:sefrou:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/sefrou/sefrou-wide-ar-am"
+    },
+    "region:fes-meknes:taounate:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/taounate/taounate-wide-ar-fr"
+    },
+    "region:fes-meknes:taounate:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/taounate/taounate-wide-ar-am"
+    },
+    "region:fes-meknes:taza:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/taza/taza-wide-ar-fr"
+    },
+    "region:fes-meknes:taza:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/taza/taza-wide-ar-am"
+    },
+    "region:fes-meknes:el-hajeb:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/el-hajeb/el-hajeb-wide-ar-fr"
+    },
+    "region:fes-meknes:el-hajeb:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/el-hajeb/el-hajeb-wide-ar-am"
+    },
+    "region:fes-meknes:moulay-yacoub:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/moulay-yacoub/moulay-yacoub-wide-ar-fr"
+    },
+    "region:fes-meknes:moulay-yacoub:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/moulay-yacoub/moulay-yacoub-wide-ar-am"
+    },
+    "region:rabat-sale-kenitra:rabat:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/rabat/rabat-wide-ar-fr"
+    },
+    "region:rabat-sale-kenitra:rabat:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/rabat/rabat-wide-ar-am"
+    },
+    "region:rabat-sale-kenitra:sale:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/sale/sale-wide-ar-fr"
+    },
+    "region:rabat-sale-kenitra:sale:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/sale/sale-wide-ar-am"
+    },
+    "region:rabat-sale-kenitra:skhirat-temara:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/skhirat-temara/skhirat-temara-wide-ar-fr"
+    },
+    "region:rabat-sale-kenitra:skhirat-temara:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/skhirat-temara/skhirat-temara-wide-ar-am"
+    },
+    "region:rabat-sale-kenitra:kenitra:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/kenitra/kenitra-wide-ar-fr"
+    },
+    "region:rabat-sale-kenitra:kenitra:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/kenitra/kenitra-wide-ar-am"
+    },
+    "region:rabat-sale-kenitra:sidi-kacem:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/sidi-kacem/sidi-kacem-wide-ar-fr"
+    },
+    "region:rabat-sale-kenitra:sidi-kacem:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/sidi-kacem/sidi-kacem-wide-ar-am"
+    },
+    "region:rabat-sale-kenitra:sidi-slimane:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/sidi-slimane/sidi-slimane-wide-ar-fr"
+    },
+    "region:rabat-sale-kenitra:sidi-slimane:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/sidi-slimane/sidi-slimane-wide-ar-am"
+    },
+    "region:rabat-sale-kenitra:khemisset:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/khemisset/khemisset-wide-ar-fr"
+    },
+    "region:rabat-sale-kenitra:khemisset:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/khemisset/khemisset-wide-ar-am"
+    },
+    "region:beni-mellal-khenifra:beni-mellal:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/beni-mellal/beni-mellal-wide-ar-fr"
+    },
+    "region:beni-mellal-khenifra:beni-mellal:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/beni-mellal/beni-mellal-wide-ar-am"
+    },
+    "region:beni-mellal-khenifra:khenifra:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/khenifra/khenifra-wide-ar-fr"
+    },
+    "region:beni-mellal-khenifra:khenifra:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/khenifra/khenifra-wide-ar-am"
+    },
+    "region:beni-mellal-khenifra:khouribga:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/khouribga/khouribga-wide-ar-fr"
+    },
+    "region:beni-mellal-khenifra:khouribga:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/khouribga/khouribga-wide-ar-am"
+    },
+    "region:beni-mellal-khenifra:fquih-ben-salah:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/fquih-ben-salah/fquih-ben-salah-wide-ar-fr"
+    },
+    "region:beni-mellal-khenifra:fquih-ben-salah:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/fquih-ben-salah/fquih-ben-salah-wide-ar-am"
+    },
+    "region:beni-mellal-khenifra:azilal:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/azilal/azilal-wide-ar-fr"
+    },
+    "region:beni-mellal-khenifra:azilal:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/azilal/azilal-wide-ar-am"
+    },
+    "region:casablanca-settat:casablanca-anfa:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/casablanca-anfa/casablanca-anfa-wide-ar-fr"
+    },
+    "region:casablanca-settat:casablanca-anfa:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/casablanca-anfa/casablanca-anfa-wide-ar-am"
+    },
+    "region:casablanca-settat:al-fida-mers-sultan:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/al-fida-mers-sultan/al-fida-mers-sultan-wide-ar-fr"
+    },
+    "region:casablanca-settat:al-fida-mers-sultan:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/al-fida-mers-sultan/al-fida-mers-sultan-wide-ar-am"
+    },
+    "region:casablanca-settat:ain-sebaa-hay-mohammadi:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/ain-sebaa-hay-mohammadi/ain-sebaa-hay-mohammadi-wide-ar-fr"
+    },
+    "region:casablanca-settat:ain-sebaa-hay-mohammadi:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/ain-sebaa-hay-mohammadi/ain-sebaa-hay-mohammadi-wide-ar-am"
+    },
+    "region:casablanca-settat:ain-chock:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/ain-chock/ain-chock-wide-ar-fr"
+    },
+    "region:casablanca-settat:ain-chock:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/ain-chock/ain-chock-wide-ar-am"
+    },
+    "region:casablanca-settat:hay-hassani:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/hay-hassani/hay-hassani-wide-ar-fr"
+    },
+    "region:casablanca-settat:hay-hassani:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/hay-hassani/hay-hassani-wide-ar-am"
+    },
+    "region:casablanca-settat:moulay-rachid:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/moulay-rachid/moulay-rachid-wide-ar-fr"
+    },
+    "region:casablanca-settat:moulay-rachid:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/moulay-rachid/moulay-rachid-wide-ar-am"
+    },
+    "region:casablanca-settat:sidi-bernoussi:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/sidi-bernoussi/sidi-bernoussi-wide-ar-fr"
+    },
+    "region:casablanca-settat:sidi-bernoussi:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/sidi-bernoussi/sidi-bernoussi-wide-ar-am"
+    },
+    "region:casablanca-settat:ben-msick:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/ben-msick/ben-msick-wide-ar-fr"
+    },
+    "region:casablanca-settat:ben-msick:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/ben-msick/ben-msick-wide-ar-am"
+    },
+    "region:casablanca-settat:mohammedia:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/mohammedia/mohammedia-wide-ar-fr"
+    },
+    "region:casablanca-settat:mohammedia:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/mohammedia/mohammedia-wide-ar-am"
+    },
+    "region:casablanca-settat:nouaceur:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/nouaceur/nouaceur-wide-ar-fr"
+    },
+    "region:casablanca-settat:nouaceur:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/nouaceur/nouaceur-wide-ar-am"
+    },
+    "region:casablanca-settat:mediouna:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/mediouna/mediouna-wide-ar-fr"
+    },
+    "region:casablanca-settat:mediouna:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/mediouna/mediouna-wide-ar-am"
+    },
+    "region:casablanca-settat:berrechid:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/berrechid/berrechid-wide-ar-fr"
+    },
+    "region:casablanca-settat:berrechid:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/berrechid/berrechid-wide-ar-am"
+    },
+    "region:casablanca-settat:settat:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/settat/settat-wide-ar-fr"
+    },
+    "region:casablanca-settat:settat:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/settat/settat-wide-ar-am"
+    },
+    "region:casablanca-settat:el-jadida:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/el-jadida/el-jadida-wide-ar-fr"
+    },
+    "region:casablanca-settat:el-jadida:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/el-jadida/el-jadida-wide-ar-am"
+    },
+    "region:casablanca-settat:sidi-bennour:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/sidi-bennour/sidi-bennour-wide-ar-fr"
+    },
+    "region:casablanca-settat:sidi-bennour:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/sidi-bennour/sidi-bennour-wide-ar-am"
+    },
+    "region:casablanca-settat:benslimane:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/benslimane/benslimane-wide-ar-fr"
+    },
+    "region:casablanca-settat:benslimane:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/benslimane/benslimane-wide-ar-am"
+    },
+    "region:marrakech-safi:marrakech:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/marrakech/marrakech-wide-ar-fr"
+    },
+    "region:marrakech-safi:marrakech:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/marrakech/marrakech-wide-ar-am"
+    },
+    "region:marrakech-safi:safi:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/safi/safi-wide-ar-fr"
+    },
+    "region:marrakech-safi:safi:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/safi/safi-wide-ar-am"
+    },
+    "region:marrakech-safi:essaouira:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/essaouira/essaouira-wide-ar-fr"
+    },
+    "region:marrakech-safi:essaouira:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/essaouira/essaouira-wide-ar-am"
+    },
+    "region:marrakech-safi:kelaa-sraghna:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/kelaa-sraghna/kelaa-sraghna-wide-ar-fr"
+    },
+    "region:marrakech-safi:kelaa-sraghna:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/kelaa-sraghna/kelaa-sraghna-wide-ar-am"
+    },
+    "region:marrakech-safi:rehamna:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/rehamna/rehamna-wide-ar-fr"
+    },
+    "region:marrakech-safi:rehamna:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/rehamna/rehamna-wide-ar-am"
+    },
+    "region:marrakech-safi:al-haouz:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/al-haouz/al-haouz-wide-ar-fr"
+    },
+    "region:marrakech-safi:al-haouz:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/al-haouz/al-haouz-wide-ar-am"
+    },
+    "region:marrakech-safi:chichaoua:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/chichaoua/chichaoua-wide-ar-fr"
+    },
+    "region:marrakech-safi:chichaoua:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/chichaoua/chichaoua-wide-ar-am"
+    },
+    "region:marrakech-safi:youssoufia:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/youssoufia/youssoufia-wide-ar-fr"
+    },
+    "region:marrakech-safi:youssoufia:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/youssoufia/youssoufia-wide-ar-am"
+    },
+    "region:draa-tafilalet:errachidia:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/errachidia/errachidia-wide-ar-fr"
+    },
+    "region:draa-tafilalet:errachidia:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/errachidia/errachidia-wide-ar-am"
+    },
+    "region:draa-tafilalet:ouarzazate:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/ouarzazate/ouarzazate-wide-ar-fr"
+    },
+    "region:draa-tafilalet:ouarzazate:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/ouarzazate/ouarzazate-wide-ar-am"
+    },
+    "region:draa-tafilalet:tinghir:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/tinghir/tinghir-wide-ar-fr"
+    },
+    "region:draa-tafilalet:tinghir:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/tinghir/tinghir-wide-ar-am"
+    },
+    "region:draa-tafilalet:zagora:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/zagora/zagora-wide-ar-fr"
+    },
+    "region:draa-tafilalet:zagora:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/zagora/zagora-wide-ar-am"
+    },
+    "region:draa-tafilalet:midelt:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/midelt/midelt-wide-ar-fr"
+    },
+    "region:draa-tafilalet:midelt:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/midelt/midelt-wide-ar-am"
+    },
+    "region:souss-massa:agadir-ida-outanane:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/agadir-ida-outanane/agadir-ida-outanane-wide-ar-fr"
+    },
+    "region:souss-massa:agadir-ida-outanane:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/agadir-ida-outanane/agadir-ida-outanane-wide-ar-am"
+    },
+    "region:souss-massa:inezgane-ait-melloul:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/inezgane-ait-melloul/inezgane-ait-melloul-wide-ar-fr"
+    },
+    "region:souss-massa:inezgane-ait-melloul:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/inezgane-ait-melloul/inezgane-ait-melloul-wide-ar-am"
+    },
+    "region:souss-massa:chtouka-ait-baha:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/chtouka-ait-baha/chtouka-ait-baha-wide-ar-fr"
+    },
+    "region:souss-massa:chtouka-ait-baha:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/chtouka-ait-baha/chtouka-ait-baha-wide-ar-am"
+    },
+    "region:souss-massa:taroudant:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/taroudant/taroudant-wide-ar-fr"
+    },
+    "region:souss-massa:taroudant:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/taroudant/taroudant-wide-ar-am"
+    },
+    "region:souss-massa:tiznit:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/tiznit/tiznit-wide-ar-fr"
+    },
+    "region:souss-massa:tiznit:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/tiznit/tiznit-wide-ar-am"
+    },
+    "region:souss-massa:tata:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/tata/tata-wide-ar-fr"
+    },
+    "region:souss-massa:tata:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/tata/tata-wide-ar-am"
+    },
+    "region:guelmim-oued-noun:guelmim:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/guelmim/guelmim-wide-ar-fr"
+    },
+    "region:guelmim-oued-noun:guelmim:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/guelmim/guelmim-wide-ar-am"
+    },
+    "region:guelmim-oued-noun:assa-zag:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/assa-zag/assa-zag-wide-ar-fr"
+    },
+    "region:guelmim-oued-noun:assa-zag:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/assa-zag/assa-zag-wide-ar-am"
+    },
+    "region:guelmim-oued-noun:sidi-ifni:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/sidi-ifni/sidi-ifni-wide-ar-fr"
+    },
+    "region:guelmim-oued-noun:sidi-ifni:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/sidi-ifni/sidi-ifni-wide-ar-am"
+    },
+    "region:guelmim-oued-noun:tan-tan:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/tan-tan/tan-tan-wide-ar-fr"
+    },
+    "region:guelmim-oued-noun:tan-tan:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/tan-tan/tan-tan-wide-ar-am"
+    },
+    "region:laayoune-sakia-el-hamra:laayoune:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/laayoune/laayoune-wide-ar-fr"
+    },
+    "region:laayoune-sakia-el-hamra:laayoune:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/laayoune/laayoune-wide-ar-am"
+    },
+    "region:laayoune-sakia-el-hamra:boujdour:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/boujdour/boujdour-wide-ar-fr"
+    },
+    "region:laayoune-sakia-el-hamra:boujdour:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/boujdour/boujdour-wide-ar-am"
+    },
+    "region:laayoune-sakia-el-hamra:es-semara:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/es-semara/es-semara-wide-ar-fr"
+    },
+    "region:laayoune-sakia-el-hamra:es-semara:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/es-semara/es-semara-wide-ar-am"
+    },
+    "region:laayoune-sakia-el-hamra:tarfaya:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/tarfaya/tarfaya-wide-ar-fr"
+    },
+    "region:laayoune-sakia-el-hamra:tarfaya:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/tarfaya/tarfaya-wide-ar-am"
+    },
+    "region:dakhla-oued-ed-dahab:oued-ed-dahab:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/dakhla-oued-ed-dahab/oued-ed-dahab/oued-ed-dahab-wide-ar-fr"
+    },
+    "region:dakhla-oued-ed-dahab:oued-ed-dahab:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/dakhla-oued-ed-dahab/oued-ed-dahab/oued-ed-dahab-wide-ar-am"
+    },
+    "region:dakhla-oued-ed-dahab:aousserd:wide:ar-fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/dakhla-oued-ed-dahab/aousserd/aousserd-wide-ar-fr"
+    },
+    "region:dakhla-oued-ed-dahab:aousserd:wide:ar-am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/dakhla-oued-ed-dahab/aousserd/aousserd-wide-ar-am"
+    },
+    "region:tanger-tetouan-al-hoceima:tanger-assilah:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/tanger-assilah/tanger-assilah-centered-ar"
+    },
+    "region:tanger-tetouan-al-hoceima:tanger-assilah:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/tanger-assilah/tanger-assilah-centered-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:tanger-assilah:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/tanger-assilah/tanger-assilah-centered-am"
+    },
+    "region:tanger-tetouan-al-hoceima:tetouan:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/tetouan/tetouan-centered-ar"
+    },
+    "region:tanger-tetouan-al-hoceima:tetouan:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/tetouan/tetouan-centered-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:tetouan:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/tetouan/tetouan-centered-am"
+    },
+    "region:tanger-tetouan-al-hoceima:mdiq-fnideq:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/mdiq-fnideq/mdiq-fnideq-centered-ar"
+    },
+    "region:tanger-tetouan-al-hoceima:mdiq-fnideq:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/mdiq-fnideq/mdiq-fnideq-centered-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:mdiq-fnideq:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/mdiq-fnideq/mdiq-fnideq-centered-am"
+    },
+    "region:tanger-tetouan-al-hoceima:al-hoceima:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/al-hoceima/al-hoceima-centered-ar"
+    },
+    "region:tanger-tetouan-al-hoceima:al-hoceima:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/al-hoceima/al-hoceima-centered-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:al-hoceima:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/al-hoceima/al-hoceima-centered-am"
+    },
+    "region:tanger-tetouan-al-hoceima:chefchaouen:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/chefchaouen/chefchaouen-centered-ar"
+    },
+    "region:tanger-tetouan-al-hoceima:chefchaouen:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/chefchaouen/chefchaouen-centered-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:chefchaouen:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/chefchaouen/chefchaouen-centered-am"
+    },
+    "region:tanger-tetouan-al-hoceima:larache:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/larache/larache-centered-ar"
+    },
+    "region:tanger-tetouan-al-hoceima:larache:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/larache/larache-centered-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:larache:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/larache/larache-centered-am"
+    },
+    "region:tanger-tetouan-al-hoceima:ouazzane:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/ouazzane/ouazzane-centered-ar"
+    },
+    "region:tanger-tetouan-al-hoceima:ouazzane:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/ouazzane/ouazzane-centered-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:ouazzane:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/ouazzane/ouazzane-centered-am"
+    },
+    "region:tanger-tetouan-al-hoceima:fahs-anjra:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/fahs-anjra/fahs-anjra-centered-ar"
+    },
+    "region:tanger-tetouan-al-hoceima:fahs-anjra:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/fahs-anjra/fahs-anjra-centered-fr"
+    },
+    "region:tanger-tetouan-al-hoceima:fahs-anjra:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/tanger-tetouan-al-hoceima/fahs-anjra/fahs-anjra-centered-am"
+    },
+    "region:oriental:oujda-angad:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/oujda-angad/oujda-angad-centered-ar"
+    },
+    "region:oriental:oujda-angad:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/oujda-angad/oujda-angad-centered-fr"
+    },
+    "region:oriental:oujda-angad:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/oujda-angad/oujda-angad-centered-am"
+    },
+    "region:oriental:berkane:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/berkane/berkane-centered-ar"
+    },
+    "region:oriental:berkane:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/berkane/berkane-centered-fr"
+    },
+    "region:oriental:berkane:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/berkane/berkane-centered-am"
+    },
+    "region:oriental:nador:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/nador/nador-centered-ar"
+    },
+    "region:oriental:nador:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/nador/nador-centered-fr"
+    },
+    "region:oriental:nador:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/nador/nador-centered-am"
+    },
+    "region:oriental:driouch:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/driouch/driouch-centered-ar"
+    },
+    "region:oriental:driouch:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/driouch/driouch-centered-fr"
+    },
+    "region:oriental:driouch:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/driouch/driouch-centered-am"
+    },
+    "region:oriental:jerada:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/jerada/jerada-centered-ar"
+    },
+    "region:oriental:jerada:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/jerada/jerada-centered-fr"
+    },
+    "region:oriental:jerada:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/jerada/jerada-centered-am"
+    },
+    "region:oriental:taourirt:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/taourirt/taourirt-centered-ar"
+    },
+    "region:oriental:taourirt:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/taourirt/taourirt-centered-fr"
+    },
+    "region:oriental:taourirt:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/taourirt/taourirt-centered-am"
+    },
+    "region:oriental:figuig:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/figuig/figuig-centered-ar"
+    },
+    "region:oriental:figuig:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/figuig/figuig-centered-fr"
+    },
+    "region:oriental:figuig:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/figuig/figuig-centered-am"
+    },
+    "region:oriental:guercif:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/guercif/guercif-centered-ar"
+    },
+    "region:oriental:guercif:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/guercif/guercif-centered-fr"
+    },
+    "region:oriental:guercif:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/oriental/guercif/guercif-centered-am"
+    },
+    "region:fes-meknes:fes:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/fes/fes-centered-ar"
+    },
+    "region:fes-meknes:fes:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/fes/fes-centered-fr"
+    },
+    "region:fes-meknes:fes:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/fes/fes-centered-am"
+    },
+    "region:fes-meknes:meknes:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/meknes/meknes-centered-ar"
+    },
+    "region:fes-meknes:meknes:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/meknes/meknes-centered-fr"
+    },
+    "region:fes-meknes:meknes:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/meknes/meknes-centered-am"
+    },
+    "region:fes-meknes:ifrane:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/ifrane/ifrane-centered-ar"
+    },
+    "region:fes-meknes:ifrane:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/ifrane/ifrane-centered-fr"
+    },
+    "region:fes-meknes:ifrane:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/ifrane/ifrane-centered-am"
+    },
+    "region:fes-meknes:boulemane:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/boulemane/boulemane-centered-ar"
+    },
+    "region:fes-meknes:boulemane:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/boulemane/boulemane-centered-fr"
+    },
+    "region:fes-meknes:boulemane:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/boulemane/boulemane-centered-am"
+    },
+    "region:fes-meknes:sefrou:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/sefrou/sefrou-centered-ar"
+    },
+    "region:fes-meknes:sefrou:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/sefrou/sefrou-centered-fr"
+    },
+    "region:fes-meknes:sefrou:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/sefrou/sefrou-centered-am"
+    },
+    "region:fes-meknes:taounate:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/taounate/taounate-centered-ar"
+    },
+    "region:fes-meknes:taounate:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/taounate/taounate-centered-fr"
+    },
+    "region:fes-meknes:taounate:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/taounate/taounate-centered-am"
+    },
+    "region:fes-meknes:taza:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/taza/taza-centered-ar"
+    },
+    "region:fes-meknes:taza:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/taza/taza-centered-fr"
+    },
+    "region:fes-meknes:taza:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/taza/taza-centered-am"
+    },
+    "region:fes-meknes:el-hajeb:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/el-hajeb/el-hajeb-centered-ar"
+    },
+    "region:fes-meknes:el-hajeb:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/el-hajeb/el-hajeb-centered-fr"
+    },
+    "region:fes-meknes:el-hajeb:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/el-hajeb/el-hajeb-centered-am"
+    },
+    "region:fes-meknes:moulay-yacoub:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/moulay-yacoub/moulay-yacoub-centered-ar"
+    },
+    "region:fes-meknes:moulay-yacoub:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/moulay-yacoub/moulay-yacoub-centered-fr"
+    },
+    "region:fes-meknes:moulay-yacoub:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/fes-meknes/moulay-yacoub/moulay-yacoub-centered-am"
+    },
+    "region:rabat-sale-kenitra:rabat:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/rabat/rabat-centered-ar"
+    },
+    "region:rabat-sale-kenitra:rabat:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/rabat/rabat-centered-fr"
+    },
+    "region:rabat-sale-kenitra:rabat:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/rabat/rabat-centered-am"
+    },
+    "region:rabat-sale-kenitra:sale:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/sale/sale-centered-ar"
+    },
+    "region:rabat-sale-kenitra:sale:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/sale/sale-centered-fr"
+    },
+    "region:rabat-sale-kenitra:sale:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/sale/sale-centered-am"
+    },
+    "region:rabat-sale-kenitra:skhirat-temara:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/skhirat-temara/skhirat-temara-centered-ar"
+    },
+    "region:rabat-sale-kenitra:skhirat-temara:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/skhirat-temara/skhirat-temara-centered-fr"
+    },
+    "region:rabat-sale-kenitra:skhirat-temara:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/skhirat-temara/skhirat-temara-centered-am"
+    },
+    "region:rabat-sale-kenitra:kenitra:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/kenitra/kenitra-centered-ar"
+    },
+    "region:rabat-sale-kenitra:kenitra:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/kenitra/kenitra-centered-fr"
+    },
+    "region:rabat-sale-kenitra:kenitra:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/kenitra/kenitra-centered-am"
+    },
+    "region:rabat-sale-kenitra:sidi-kacem:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/sidi-kacem/sidi-kacem-centered-ar"
+    },
+    "region:rabat-sale-kenitra:sidi-kacem:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/sidi-kacem/sidi-kacem-centered-fr"
+    },
+    "region:rabat-sale-kenitra:sidi-kacem:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/sidi-kacem/sidi-kacem-centered-am"
+    },
+    "region:rabat-sale-kenitra:sidi-slimane:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/sidi-slimane/sidi-slimane-centered-ar"
+    },
+    "region:rabat-sale-kenitra:sidi-slimane:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/sidi-slimane/sidi-slimane-centered-fr"
+    },
+    "region:rabat-sale-kenitra:sidi-slimane:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/sidi-slimane/sidi-slimane-centered-am"
+    },
+    "region:rabat-sale-kenitra:khemisset:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/khemisset/khemisset-centered-ar"
+    },
+    "region:rabat-sale-kenitra:khemisset:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/khemisset/khemisset-centered-fr"
+    },
+    "region:rabat-sale-kenitra:khemisset:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/rabat-sale-kenitra/khemisset/khemisset-centered-am"
+    },
+    "region:beni-mellal-khenifra:beni-mellal:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/beni-mellal/beni-mellal-centered-ar"
+    },
+    "region:beni-mellal-khenifra:beni-mellal:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/beni-mellal/beni-mellal-centered-fr"
+    },
+    "region:beni-mellal-khenifra:beni-mellal:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/beni-mellal/beni-mellal-centered-am"
+    },
+    "region:beni-mellal-khenifra:khenifra:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/khenifra/khenifra-centered-ar"
+    },
+    "region:beni-mellal-khenifra:khenifra:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/khenifra/khenifra-centered-fr"
+    },
+    "region:beni-mellal-khenifra:khenifra:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/khenifra/khenifra-centered-am"
+    },
+    "region:beni-mellal-khenifra:khouribga:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/khouribga/khouribga-centered-ar"
+    },
+    "region:beni-mellal-khenifra:khouribga:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/khouribga/khouribga-centered-fr"
+    },
+    "region:beni-mellal-khenifra:khouribga:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/khouribga/khouribga-centered-am"
+    },
+    "region:beni-mellal-khenifra:fquih-ben-salah:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/fquih-ben-salah/fquih-ben-salah-centered-ar"
+    },
+    "region:beni-mellal-khenifra:fquih-ben-salah:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/fquih-ben-salah/fquih-ben-salah-centered-fr"
+    },
+    "region:beni-mellal-khenifra:fquih-ben-salah:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/fquih-ben-salah/fquih-ben-salah-centered-am"
+    },
+    "region:beni-mellal-khenifra:azilal:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/azilal/azilal-centered-ar"
+    },
+    "region:beni-mellal-khenifra:azilal:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/azilal/azilal-centered-fr"
+    },
+    "region:beni-mellal-khenifra:azilal:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/beni-mellal-khenifra/azilal/azilal-centered-am"
+    },
+    "region:casablanca-settat:casablanca-anfa:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/casablanca-anfa/casablanca-anfa-centered-ar"
+    },
+    "region:casablanca-settat:casablanca-anfa:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/casablanca-anfa/casablanca-anfa-centered-fr"
+    },
+    "region:casablanca-settat:casablanca-anfa:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/casablanca-anfa/casablanca-anfa-centered-am"
+    },
+    "region:casablanca-settat:al-fida-mers-sultan:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/al-fida-mers-sultan/al-fida-mers-sultan-centered-ar"
+    },
+    "region:casablanca-settat:al-fida-mers-sultan:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/al-fida-mers-sultan/al-fida-mers-sultan-centered-fr"
+    },
+    "region:casablanca-settat:al-fida-mers-sultan:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/al-fida-mers-sultan/al-fida-mers-sultan-centered-am"
+    },
+    "region:casablanca-settat:ain-sebaa-hay-mohammadi:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/ain-sebaa-hay-mohammadi/ain-sebaa-hay-mohammadi-centered-ar"
+    },
+    "region:casablanca-settat:ain-sebaa-hay-mohammadi:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/ain-sebaa-hay-mohammadi/ain-sebaa-hay-mohammadi-centered-fr"
+    },
+    "region:casablanca-settat:ain-sebaa-hay-mohammadi:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/ain-sebaa-hay-mohammadi/ain-sebaa-hay-mohammadi-centered-am"
+    },
+    "region:casablanca-settat:ain-chock:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/ain-chock/ain-chock-centered-ar"
+    },
+    "region:casablanca-settat:ain-chock:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/ain-chock/ain-chock-centered-fr"
+    },
+    "region:casablanca-settat:ain-chock:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/ain-chock/ain-chock-centered-am"
+    },
+    "region:casablanca-settat:hay-hassani:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/hay-hassani/hay-hassani-centered-ar"
+    },
+    "region:casablanca-settat:hay-hassani:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/hay-hassani/hay-hassani-centered-fr"
+    },
+    "region:casablanca-settat:hay-hassani:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/hay-hassani/hay-hassani-centered-am"
+    },
+    "region:casablanca-settat:moulay-rachid:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/moulay-rachid/moulay-rachid-centered-ar"
+    },
+    "region:casablanca-settat:moulay-rachid:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/moulay-rachid/moulay-rachid-centered-fr"
+    },
+    "region:casablanca-settat:moulay-rachid:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/moulay-rachid/moulay-rachid-centered-am"
+    },
+    "region:casablanca-settat:sidi-bernoussi:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/sidi-bernoussi/sidi-bernoussi-centered-ar"
+    },
+    "region:casablanca-settat:sidi-bernoussi:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/sidi-bernoussi/sidi-bernoussi-centered-fr"
+    },
+    "region:casablanca-settat:sidi-bernoussi:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/sidi-bernoussi/sidi-bernoussi-centered-am"
+    },
+    "region:casablanca-settat:ben-msick:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/ben-msick/ben-msick-centered-ar"
+    },
+    "region:casablanca-settat:ben-msick:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/ben-msick/ben-msick-centered-fr"
+    },
+    "region:casablanca-settat:ben-msick:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/ben-msick/ben-msick-centered-am"
+    },
+    "region:casablanca-settat:mohammedia:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/mohammedia/mohammedia-centered-ar"
+    },
+    "region:casablanca-settat:mohammedia:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/mohammedia/mohammedia-centered-fr"
+    },
+    "region:casablanca-settat:mohammedia:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/mohammedia/mohammedia-centered-am"
+    },
+    "region:casablanca-settat:nouaceur:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/nouaceur/nouaceur-centered-ar"
+    },
+    "region:casablanca-settat:nouaceur:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/nouaceur/nouaceur-centered-fr"
+    },
+    "region:casablanca-settat:nouaceur:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/nouaceur/nouaceur-centered-am"
+    },
+    "region:casablanca-settat:mediouna:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/mediouna/mediouna-centered-ar"
+    },
+    "region:casablanca-settat:mediouna:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/mediouna/mediouna-centered-fr"
+    },
+    "region:casablanca-settat:mediouna:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/mediouna/mediouna-centered-am"
+    },
+    "region:casablanca-settat:berrechid:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/berrechid/berrechid-centered-ar"
+    },
+    "region:casablanca-settat:berrechid:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/berrechid/berrechid-centered-fr"
+    },
+    "region:casablanca-settat:berrechid:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/berrechid/berrechid-centered-am"
+    },
+    "region:casablanca-settat:settat:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/settat/settat-centered-ar"
+    },
+    "region:casablanca-settat:settat:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/settat/settat-centered-fr"
+    },
+    "region:casablanca-settat:settat:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/settat/settat-centered-am"
+    },
+    "region:casablanca-settat:el-jadida:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/el-jadida/el-jadida-centered-ar"
+    },
+    "region:casablanca-settat:el-jadida:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/el-jadida/el-jadida-centered-fr"
+    },
+    "region:casablanca-settat:el-jadida:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/el-jadida/el-jadida-centered-am"
+    },
+    "region:casablanca-settat:sidi-bennour:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/sidi-bennour/sidi-bennour-centered-ar"
+    },
+    "region:casablanca-settat:sidi-bennour:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/sidi-bennour/sidi-bennour-centered-fr"
+    },
+    "region:casablanca-settat:sidi-bennour:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/sidi-bennour/sidi-bennour-centered-am"
+    },
+    "region:casablanca-settat:benslimane:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/benslimane/benslimane-centered-ar"
+    },
+    "region:casablanca-settat:benslimane:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/benslimane/benslimane-centered-fr"
+    },
+    "region:casablanca-settat:benslimane:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/casablanca-settat/benslimane/benslimane-centered-am"
+    },
+    "region:marrakech-safi:marrakech:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/marrakech/marrakech-centered-ar"
+    },
+    "region:marrakech-safi:marrakech:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/marrakech/marrakech-centered-fr"
+    },
+    "region:marrakech-safi:marrakech:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/marrakech/marrakech-centered-am"
+    },
+    "region:marrakech-safi:safi:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/safi/safi-centered-ar"
+    },
+    "region:marrakech-safi:safi:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/safi/safi-centered-fr"
+    },
+    "region:marrakech-safi:safi:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/safi/safi-centered-am"
+    },
+    "region:marrakech-safi:essaouira:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/essaouira/essaouira-centered-ar"
+    },
+    "region:marrakech-safi:essaouira:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/essaouira/essaouira-centered-fr"
+    },
+    "region:marrakech-safi:essaouira:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/essaouira/essaouira-centered-am"
+    },
+    "region:marrakech-safi:kelaa-sraghna:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/kelaa-sraghna/kelaa-sraghna-centered-ar"
+    },
+    "region:marrakech-safi:kelaa-sraghna:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/kelaa-sraghna/kelaa-sraghna-centered-fr"
+    },
+    "region:marrakech-safi:kelaa-sraghna:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/kelaa-sraghna/kelaa-sraghna-centered-am"
+    },
+    "region:marrakech-safi:rehamna:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/rehamna/rehamna-centered-ar"
+    },
+    "region:marrakech-safi:rehamna:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/rehamna/rehamna-centered-fr"
+    },
+    "region:marrakech-safi:rehamna:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/rehamna/rehamna-centered-am"
+    },
+    "region:marrakech-safi:al-haouz:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/al-haouz/al-haouz-centered-ar"
+    },
+    "region:marrakech-safi:al-haouz:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/al-haouz/al-haouz-centered-fr"
+    },
+    "region:marrakech-safi:al-haouz:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/al-haouz/al-haouz-centered-am"
+    },
+    "region:marrakech-safi:chichaoua:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/chichaoua/chichaoua-centered-ar"
+    },
+    "region:marrakech-safi:chichaoua:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/chichaoua/chichaoua-centered-fr"
+    },
+    "region:marrakech-safi:chichaoua:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/chichaoua/chichaoua-centered-am"
+    },
+    "region:marrakech-safi:youssoufia:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/youssoufia/youssoufia-centered-ar"
+    },
+    "region:marrakech-safi:youssoufia:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/youssoufia/youssoufia-centered-fr"
+    },
+    "region:marrakech-safi:youssoufia:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/marrakech-safi/youssoufia/youssoufia-centered-am"
+    },
+    "region:draa-tafilalet:errachidia:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/errachidia/errachidia-centered-ar"
+    },
+    "region:draa-tafilalet:errachidia:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/errachidia/errachidia-centered-fr"
+    },
+    "region:draa-tafilalet:errachidia:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/errachidia/errachidia-centered-am"
+    },
+    "region:draa-tafilalet:ouarzazate:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/ouarzazate/ouarzazate-centered-ar"
+    },
+    "region:draa-tafilalet:ouarzazate:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/ouarzazate/ouarzazate-centered-fr"
+    },
+    "region:draa-tafilalet:ouarzazate:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/ouarzazate/ouarzazate-centered-am"
+    },
+    "region:draa-tafilalet:tinghir:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/tinghir/tinghir-centered-ar"
+    },
+    "region:draa-tafilalet:tinghir:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/tinghir/tinghir-centered-fr"
+    },
+    "region:draa-tafilalet:tinghir:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/tinghir/tinghir-centered-am"
+    },
+    "region:draa-tafilalet:zagora:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/zagora/zagora-centered-ar"
+    },
+    "region:draa-tafilalet:zagora:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/zagora/zagora-centered-fr"
+    },
+    "region:draa-tafilalet:zagora:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/zagora/zagora-centered-am"
+    },
+    "region:draa-tafilalet:midelt:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/midelt/midelt-centered-ar"
+    },
+    "region:draa-tafilalet:midelt:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/midelt/midelt-centered-fr"
+    },
+    "region:draa-tafilalet:midelt:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/draa-tafilalet/midelt/midelt-centered-am"
+    },
+    "region:souss-massa:agadir-ida-outanane:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/agadir-ida-outanane/agadir-ida-outanane-centered-ar"
+    },
+    "region:souss-massa:agadir-ida-outanane:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/agadir-ida-outanane/agadir-ida-outanane-centered-fr"
+    },
+    "region:souss-massa:agadir-ida-outanane:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/agadir-ida-outanane/agadir-ida-outanane-centered-am"
+    },
+    "region:souss-massa:inezgane-ait-melloul:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/inezgane-ait-melloul/inezgane-ait-melloul-centered-ar"
+    },
+    "region:souss-massa:inezgane-ait-melloul:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/inezgane-ait-melloul/inezgane-ait-melloul-centered-fr"
+    },
+    "region:souss-massa:inezgane-ait-melloul:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/inezgane-ait-melloul/inezgane-ait-melloul-centered-am"
+    },
+    "region:souss-massa:chtouka-ait-baha:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/chtouka-ait-baha/chtouka-ait-baha-centered-ar"
+    },
+    "region:souss-massa:chtouka-ait-baha:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/chtouka-ait-baha/chtouka-ait-baha-centered-fr"
+    },
+    "region:souss-massa:chtouka-ait-baha:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/chtouka-ait-baha/chtouka-ait-baha-centered-am"
+    },
+    "region:souss-massa:taroudant:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/taroudant/taroudant-centered-ar"
+    },
+    "region:souss-massa:taroudant:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/taroudant/taroudant-centered-fr"
+    },
+    "region:souss-massa:taroudant:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/taroudant/taroudant-centered-am"
+    },
+    "region:souss-massa:tiznit:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/tiznit/tiznit-centered-ar"
+    },
+    "region:souss-massa:tiznit:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/tiznit/tiznit-centered-fr"
+    },
+    "region:souss-massa:tiznit:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/tiznit/tiznit-centered-am"
+    },
+    "region:souss-massa:tata:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/tata/tata-centered-ar"
+    },
+    "region:souss-massa:tata:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/tata/tata-centered-fr"
+    },
+    "region:souss-massa:tata:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/souss-massa/tata/tata-centered-am"
+    },
+    "region:guelmim-oued-noun:guelmim:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/guelmim/guelmim-centered-ar"
+    },
+    "region:guelmim-oued-noun:guelmim:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/guelmim/guelmim-centered-fr"
+    },
+    "region:guelmim-oued-noun:guelmim:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/guelmim/guelmim-centered-am"
+    },
+    "region:guelmim-oued-noun:assa-zag:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/assa-zag/assa-zag-centered-ar"
+    },
+    "region:guelmim-oued-noun:assa-zag:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/assa-zag/assa-zag-centered-fr"
+    },
+    "region:guelmim-oued-noun:assa-zag:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/assa-zag/assa-zag-centered-am"
+    },
+    "region:guelmim-oued-noun:sidi-ifni:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/sidi-ifni/sidi-ifni-centered-ar"
+    },
+    "region:guelmim-oued-noun:sidi-ifni:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/sidi-ifni/sidi-ifni-centered-fr"
+    },
+    "region:guelmim-oued-noun:sidi-ifni:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/sidi-ifni/sidi-ifni-centered-am"
+    },
+    "region:guelmim-oued-noun:tan-tan:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/tan-tan/tan-tan-centered-ar"
+    },
+    "region:guelmim-oued-noun:tan-tan:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/tan-tan/tan-tan-centered-fr"
+    },
+    "region:guelmim-oued-noun:tan-tan:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/guelmim-oued-noun/tan-tan/tan-tan-centered-am"
+    },
+    "region:laayoune-sakia-el-hamra:laayoune:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/laayoune/laayoune-centered-ar"
+    },
+    "region:laayoune-sakia-el-hamra:laayoune:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/laayoune/laayoune-centered-fr"
+    },
+    "region:laayoune-sakia-el-hamra:laayoune:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/laayoune/laayoune-centered-am"
+    },
+    "region:laayoune-sakia-el-hamra:boujdour:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/boujdour/boujdour-centered-ar"
+    },
+    "region:laayoune-sakia-el-hamra:boujdour:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/boujdour/boujdour-centered-fr"
+    },
+    "region:laayoune-sakia-el-hamra:boujdour:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/boujdour/boujdour-centered-am"
+    },
+    "region:laayoune-sakia-el-hamra:es-semara:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/es-semara/es-semara-centered-ar"
+    },
+    "region:laayoune-sakia-el-hamra:es-semara:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/es-semara/es-semara-centered-fr"
+    },
+    "region:laayoune-sakia-el-hamra:es-semara:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/es-semara/es-semara-centered-am"
+    },
+    "region:laayoune-sakia-el-hamra:tarfaya:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/tarfaya/tarfaya-centered-ar"
+    },
+    "region:laayoune-sakia-el-hamra:tarfaya:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/tarfaya/tarfaya-centered-fr"
+    },
+    "region:laayoune-sakia-el-hamra:tarfaya:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/laayoune-sakia-el-hamra/tarfaya/tarfaya-centered-am"
+    },
+    "region:dakhla-oued-ed-dahab:oued-ed-dahab:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/dakhla-oued-ed-dahab/oued-ed-dahab/oued-ed-dahab-centered-ar"
+    },
+    "region:dakhla-oued-ed-dahab:oued-ed-dahab:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/dakhla-oued-ed-dahab/oued-ed-dahab/oued-ed-dahab-centered-fr"
+    },
+    "region:dakhla-oued-ed-dahab:oued-ed-dahab:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/dakhla-oued-ed-dahab/oued-ed-dahab/oued-ed-dahab-centered-am"
+    },
+    "region:dakhla-oued-ed-dahab:aousserd:centered:ar": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/dakhla-oued-ed-dahab/aousserd/aousserd-centered-ar"
+    },
+    "region:dakhla-oued-ed-dahab:aousserd:centered:fr": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/dakhla-oued-ed-dahab/aousserd/aousserd-centered-fr"
+    },
+    "region:dakhla-oued-ed-dahab:aousserd:centered:am": {
+      "width": 1200,
+      "height": 367,
+      "basePath": "/media/regions/dakhla-oued-ed-dahab/aousserd/aousserd-centered-am"
+    }
+  }
+}

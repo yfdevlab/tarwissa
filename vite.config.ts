@@ -34,6 +34,12 @@ export default defineConfig({
   build: {
     // Vector fragments for the official lockup add ~380 kB raw (~80 kB gzip) to the main chunk.
     chunkSizeWarningLimit: 800,
+    rollupOptions: {
+      input: {
+        landing: "index.html",
+        customize: "customize/index.html",
+      },
+    },
   },
   plugins: lazyPlugins(() => [react(), cloudflare()]),
 });

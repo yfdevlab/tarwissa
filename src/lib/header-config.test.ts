@@ -3,6 +3,7 @@ import {
   DEFAULT_DIRECTORATE_ID,
   DEFAULT_REGION_ID,
   REGIONS,
+  SCHOOL_EXAMPLES,
   buildAcademyLineAr,
   buildAcademyLineFr,
   buildAcademyLineTif,
@@ -68,6 +69,16 @@ describe("education dataset", () => {
     expect(getDirectorate(region, DEFAULT_DIRECTORATE_ID).nameAr).toBe("أكادير إداوتنان");
     expect(region.directorates).toHaveLength(6);
     expect(region.directorates[0].id).toBe(DEFAULT_DIRECTORATE_ID);
+  });
+
+  it("offers friendly school name examples for every education level", () => {
+    expect(SCHOOL_EXAMPLES.length).toBeGreaterThanOrEqual(4);
+    expect(new Set(SCHOOL_EXAMPLES.map((item) => item.schoolAr)).size).toBe(SCHOOL_EXAMPLES.length);
+    for (const example of SCHOOL_EXAMPLES) {
+      expect(example.labelAr.length).toBeGreaterThan(2);
+      expect(example.schoolAr.length).toBeGreaterThan(5);
+      expect(example.schoolFr.length).toBeGreaterThan(5);
+    }
   });
 
   it("builds the administrative hierarchy lines in Arabic, French and Tifinagh", () => {

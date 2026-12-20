@@ -5,7 +5,7 @@ import {
   type BrandLang,
   type LogoLanguage,
 } from "../brand/languages";
-import { REGIONS, getDirectorate, linesFor, type Region } from "../data/education";
+import { REGIONS, SCHOOL_EXAMPLES, getDirectorate, linesFor, type Region } from "../data/education";
 import {
   DIMENSION_LIMITS,
   MODE_ORDER,
@@ -483,7 +483,7 @@ export function ControlPanel({
             value={state.schoolFr}
             maxLength={100}
             onChange={(event) => onPatch({ schoolFr: event.target.value })}
-            placeholder="Lycée Al Fassi Qualifiant"
+            placeholder="Exemple : Collège Al Amal"
           />
         </Field>
       );
@@ -518,7 +518,7 @@ export function ControlPanel({
           value={state.school}
           maxLength={100}
           onChange={(event) => onPatch({ school: event.target.value })}
-          placeholder="مثال: ثانوية علال الفاسي التأهيلية"
+          placeholder="مثال: الثانوية الإعدادية الأمل"
         />
       </Field>
     );
@@ -541,7 +541,7 @@ export function ControlPanel({
               value={state.schoolFr}
               maxLength={100}
               onChange={(event) => onPatch({ schoolFr: event.target.value })}
-              placeholder="Lycée Al Fassi Qualifiant"
+              placeholder="Exemple : Collège Al Amal"
             />
           </Field>
         ) : (
@@ -781,6 +781,25 @@ export function ControlPanel({
           {state.showSchool ? (
             <div className="feature-body">
               {primarySchoolField}
+              {primaryLanguage !== "am" ? (
+                <div className="field">
+                  <span className="field-label">أمثلة سريعة حسب المستوى</span>
+                  <div className="example-chips" role="group" aria-label="أمثلة أسماء المؤسسات">
+                    {SCHOOL_EXAMPLES.map((example) => (
+                      <button
+                        key={example.id}
+                        type="button"
+                        className="example-chip"
+                        onClick={() =>
+                          onPatch({ school: example.schoolAr, schoolFr: example.schoolFr })
+                        }
+                      >
+                        {example.labelAr}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
               {secondarySchoolLanguage ? (
                 <>
                   {editTrigger(

@@ -223,6 +223,46 @@ export const DEFAULT_REGION_ID = "souss-massa";
 export const DEFAULT_DIRECTORATE_ID = "agadir-ida-outanane";
 export const DEFAULT_SCHOOL = "ثانوية علال الفاسي التأهيلية";
 
+export interface SchoolExample {
+  id: string;
+  labelAr: string;
+  schoolAr: string;
+  schoolFr: string;
+}
+
+export const SCHOOL_EXAMPLES: readonly SchoolExample[] = [
+  {
+    id: "primary",
+    labelAr: "مدرسة ابتدائية",
+    schoolAr: "مدرسة النخيل الابتدائية",
+    schoolFr: "École Ennakhil Primaire",
+  },
+  {
+    id: "group",
+    labelAr: "مجموعة مدارس",
+    schoolAr: "مجموعة مدارس الأطلس",
+    schoolFr: "Groupe Scolaire Al Atlas",
+  },
+  {
+    id: "middle",
+    labelAr: "ثانوية إعدادية",
+    schoolAr: "الثانوية الإعدادية الأمل",
+    schoolFr: "Collège Al Amal",
+  },
+  {
+    id: "high",
+    labelAr: "ثانوية تأهيلية",
+    schoolAr: "الثانوية التأهيلية ابن رشد",
+    schoolFr: "Lycée Ibn Rochd",
+  },
+  {
+    id: "vocational",
+    labelAr: "مركز تكوين مهني",
+    schoolAr: "مركز التكوين المهني والتمهين",
+    schoolFr: "Centre de Formation Professionnelle",
+  },
+];
+
 export function getRegion(regionId: string): Region {
   return REGIONS.find((region) => region.id === regionId) ?? REGIONS[0];
 }

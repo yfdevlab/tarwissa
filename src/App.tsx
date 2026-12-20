@@ -224,7 +224,7 @@ function App() {
 
       <header className="topbar">
         <div className="topbar-inner">
-          <a className="brand" href="#top" aria-label="ترويسة — الصفحة الرئيسية">
+          <a className="brand" href="/" aria-label="ترويسة — الصفحة الرئيسية">
             <BrandMark size={42} />
             <span className="brand-text">
               <span className="brand-name">ترويسة</span>

@@ -1,12 +1,23 @@
 # ترويسة · Tarwissa
 
-A privacy-first web app that generates administrative letterhead headers (ترويسات) for Moroccan schools as PNG/JPG images. Built with **Vite+** (React 19 + TypeScript + Vitest/Oxlint/Oxfmt) and packaged for **Cloudflare Workers Static Assets** with the Cloudflare Vite plugin and `cf` CLI.
+A privacy-first web app and SEO static website that generates administrative letterhead headers (ترويسات) for Moroccan schools as PNG/JPG/Word files, plus a pre-generated catalogue of ministry logos and regional/directorate headers. Built with **Vite+** (React 19 + TypeScript + Vitest/Oxlint/Oxfmt) and packaged for **Cloudflare Workers Static Assets** with the Cloudflare Vite plugin and `cf` CLI.
 
 ![Wide mode on a school header](docs/samples/header-official-wide.png)
 
 ![Centered mode](docs/samples/header-official-centered.png)
 
 ![Square mode](docs/samples/header-official-square.png)
+
+## Website structure
+
+- **`/` — landing page:** product details, multilingual SEO copy (Arabic / French / English keywords), links to `/logos/`, `/regions/`, featured regional pages, FAQ and a big «خصّص ترويستك الآن» CTA to `/customize/`.
+- **`/customize/` — the generator app:** the interactive React app (three modes, languages, three-level section settings, width slider, font scale, PNG/JPG/Word export).
+- **`/logos/` — non-regional catalogue:** 9 pre-generated official ministry logo/header variants (square, centered, wide × Arabic only, Arabic+French, Arabic+Amazigh) with preview, PNG, JPG and Word downloads.
+- **`/regions/` — directory:** all 12 regional academies and 82 provincial directorates, linking to every regional page.
+- **`/regions/<region>/<directorate>/` — 82 regional pages:** 5 pre-generated variants per page (wide Arabic+French, wide Arabic+Amazigh, centered Arabic only, centered French only, centered Amazigh only), each with preview, PNG, JPG and Word downloads, related directorate links, breadcrumbs and a big customize CTA.
+- **SEO:** every page has a unique Arabic title/description, multilingual keywords (ترويسة، ورق ممهر، en-tête، papier à en-tête، header، letterhead، logo ministry…), canonical URL, Open Graph/Twitter tags, JSON-LD (WebPage, ItemList, BreadcrumbList, FAQPage, CreativeWork/ImageObject/DigitalDocument), descriptive image filenames/alts/dimensions, plus `sitemap.xml`, `robots.txt` and `llms.txt`.
+
+Pre-generated assets live in `public/media/` (419 variants × PNG/JPG/DOCX = 1257 files) and are built by `scripts/generate-site.mjs` using the app's own canvas renderer and docx builder. Set `SITE_URL` when regenerating if the production domain differs from the default `https://tarwissa.workers.dev`.
 
 ## What it does
 
@@ -26,6 +37,7 @@ A privacy-first web app that generates administrative letterhead headers (ترو
 
 - **12 regional academies and 82 provincial directorates** with Arabic, French and (where attested) Tifinagh names. French names cover all 12 regions and all 82 directorates; Tifinagh directorate names are provided for the six Souss-Massa directorates and the major cities where an attested form was available.
 - Selecting a region updates its directorate list and generates the academy/directorate lines in every active language; every line stays editable, with one click to restore automatic wording.
+- **Friendly school name examples:** quick level chips (ابتدائية، مجموعة مدارس، ثانوية إعدادية، ثانوية تأهيلية، مركز تكوين مهني) fill realistic Arabic/French school examples inspired by the reference tool, with friendly placeholders.
 - **Academy, directorate and school lines are styled as a continuation of the official lockup**: Cairo (the closest freely available match to the official Arabic/Latin typography) at 700/600 weights for Arabic and French, Noto Sans Tifinagh for Tifinagh, black text and gold accent rule, green school name. With the default vector lockup this reads as one official block, as in the reference layout.
 - **Three-level progressive settings** (built so a first-time, non-technical user only sees the minimum):
   1. **Level 1 — section switch:** «إظهار سطر الأكاديمية», «إظهار سطر المديرية», «إظهار اسم المؤسسة». Turning one off hides the whole section from the header.
@@ -65,7 +77,7 @@ Requirements: Node.js 22.18+ (24/26 supported) and pnpm 12. Vite+ manages its ow
 pnpm install
 pnpm dev        # Vite dev server with the Cloudflare plugin
 pnpm check      # Oxfmt + Oxlint (type-aware) + TypeScript
-pnpm test       # 28 unit tests
+pnpm test       # 29 unit tests
 pnpm build      # type-check + production Build Output
 pnpm preview    # serve the built site in the Workers runtime
 ```
@@ -78,6 +90,7 @@ The project uses the current Cloudflare toolchain: `@cloudflare/vite-plugin` 2.x
 pnpm exec cf auth login     # one-time login
 pnpm deploy                 # pnpm build && cf deploy --prebuilt --mode production
 pnpm deploy:dry-run         # build + validate Build Output without uploading
+pnpm generate:site          # regenerate static SEO pages + media (add --force to rebuild assets)
 ```
 
 `pnpm build` writes the deployable output to `.cloudflare/output/v1/`. The site is static assets only; no Worker script is needed.
@@ -108,6 +121,7 @@ export default defineConfig({
 | `pnpm test`           | Unit tests via Vitest (`vite-plus/test`)                      |
 | `pnpm deploy`         | Build, then `cf deploy --prebuilt --mode production`          |
 | `pnpm deploy:dry-run` | Build + validate the upload without credentials               |
+| `pnpm generate:site`  | Regenerate landing, SEO pages, sitemap and pre-rendered media |
 
 Regenerating the vector fragments from `brand-src/` (only needed if upstream files change):
 
@@ -119,17 +133,25 @@ python3 scripts/build_brand_fragments.py   # requires lxml + svgpathtools
 
 ```text
 .
+├── index.html                  # generated SEO landing page
+├── customize/index.html        # generator app entry (/customize/)
 ├── cloudflare.config.ts        # Worker name + static assets SPA fallback
-├── vite.config.ts              # Vite+ / React / Cloudflare plugin / tests
+├── vite.config.ts              # Vite+ / React / Cloudflare plugin / multi-page inputs
 ├── pnpm-workspace.yaml         # Vite+ catalog + approved native builds
 ├── brand-src/
 │   ├── README.md               # provenance, checksums, what is official vs composed
 │   └── official/               # official men.gov.ma ar / fr / amz SVGs
 ├── scripts/
-│   └── build_brand_fragments.py
+│   ├── build_brand_fragments.py
+│   └── generate-site.mjs       # static SEO site + media generator (Playwright)
+├── tools/generator/            # dev-only browser renderer bridge
 ├── public/
+│   ├── site.css, fonts/        # static SEO pages styles + self-hosted fonts
+│   ├── logos/ regions/         # generated SEO pages (landing root index.html)
+│   ├── media/                  # 419 PNG/JPG/DOCX variants + manifest.json
+│   ├── sitemap.xml robots.txt llms.txt
 │   ├── favicon.svg
-│   └── zellige.svg             # subtle page background tile
+│   └── zellige.svg
 ├── src/
 │   ├── App.tsx                 # state, asset loading, exports, page shell
 │   ├── index.css               # design system + responsive RTL layout
@@ -145,7 +167,7 @@ python3 scripts/build_brand_fragments.py   # requires lxml + svgpathtools
 │   │   └── Icons.tsx           # inline SVG icons + brand mark
 │   ├── data/
 │   │   ├── ministry.ts         # ministry strings, Tifinagh text, official fonts
-│   │   └── education.ts        # 12 regions, 82 directorates, AR/FR/TIF line builders
+│   │   └── education.ts        # 12 regions, 82 directorates, line builders, school examples
 │   └── lib/
 │       ├── header-config.ts    # state, sanitising, persistence, boards, geometry
 │       ├── header-canvas.ts    # official square/centered/wide layout + export
@@ -183,7 +205,7 @@ This is an independent tool and is **not affiliated with or endorsed by** the Mi
 ## Verification
 
 - `pnpm check` — formatting, type-aware lint and TypeScript pass with zero warnings.
-- `pnpm test` — 28 unit tests covering the 12/82 dataset, Arabic/French/Tifinagh line builders, the 30-lockup variant matrix, fragment counts, state sanitising, square/centered/wide mode switching, width-only resizing, font-scale height changes, logo-only cropping, boards, geometry, export names and Word .docx packaging.
-- Playwright (Chromium) end-to-end exercised on dev and production preview: the full three-level flow (section switch → simple input → extra edit editor, including auto-close and «نص مخصص» badges), all five language sets and all three modes (square / centered / wide), country toggle, width slider + auto height, presets, logo-only square crop, content scale, white PNG/JPG downloads, Word (.docx) download, clipboard copy, reload persistence and reset. No console errors.
+- `pnpm test` — 29 unit tests covering the 12/82 dataset, school examples, Arabic/French/Tifinagh line builders, the 30-lockup variant matrix, fragment counts, state sanitising, square/centered/wide mode switching, width-only resizing, font-scale height changes, logo-only cropping, boards, geometry, export names and Word .docx packaging.
+- Playwright (Chromium) end-to-end exercised on dev and production preview: the full three-level flow (section switch → simple input → extra edit editor, including auto-close and «نص مخصص» badges), all five language sets and all three modes (square / centered / wide), country toggle, width slider + auto height, presets, logo-only square crop, content scale, white PNG/JPG downloads, Word (.docx) download, clipboard copy, reload persistence and reset. The static SEO site is also tested: landing, `/logos/` (9 variants), `/regions/` (82 links), a regional page (5 variants: wide AR+FR/AR+AM, centered AR/FR/AM only), all images loading, PNG/JPG/DOCX downloads, canonical/keywords/JSON-LD, and `/customize/` app + school example chips. No console errors.
 - Visual checks at 1440, 1024, 820, 390 and 320 px; all layouts keep page width and export proper margins. Stress checks with the longest Casablanca names and 120 % text scale pass.
 - `pnpm deploy:dry-run` validates 39 Build Output assets.
