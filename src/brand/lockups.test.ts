@@ -9,7 +9,11 @@ import {
   type LogoLanguage,
   type OfficialShape,
 } from "./languages";
-import { buildOfficialLockupSvg, getOfficialLockupKey } from "./lockups";
+import {
+  buildOfficialLockupSvg,
+  getOfficialLockupDimensions,
+  getOfficialLockupKey,
+} from "./lockups";
 
 function countFragmentPlacements(svg: string): number {
   return (svg.match(/scale\(/g) ?? []).length;
@@ -109,6 +113,19 @@ describe("official vector lockup composer", () => {
       const out = buildOfficialLockupSvg(testCase);
       expect(countFragmentPlacements(out.svg), JSON.stringify(testCase)).toBe(testCase.fragments);
       expect(countRules(out.svg), JSON.stringify(testCase)).toBe(testCase.rules);
+    }
+  });
+
+  it("reports lockup dimensions without rendering the SVG", () => {
+    for (const shape of OFFICIAL_SHAPES) {
+      for (const language of LOGO_LANGUAGE_IDS) {
+        for (const showCountry of [true, false]) {
+          const options = { shape, language, showCountry };
+          const dimensions = getOfficialLockupDimensions(options);
+          const svg = buildOfficialLockupSvg(options);
+          expect(dimensions).toEqual({ width: svg.width, height: svg.height });
+        }
+      }
     }
   });
 

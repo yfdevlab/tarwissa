@@ -1,6 +1,12 @@
 import { getLogoLanguage, type BrandLang } from "../brand/languages";
 import { OFFICIAL_FONT, TIFINAGH_FONT } from "../data/ministry";
-import { BOARDS, computeGeometry, type HeaderState } from "./header-config";
+import {
+  BOARDS,
+  computeGeometry,
+  getCanvasSize,
+  isLogoOnly,
+  type HeaderState,
+} from "./header-config";
 
 const GREEN_DEEP = "#0b3d29";
 const GOLD = "#ad854d";
@@ -609,7 +615,7 @@ export function drawHeader(
   images: BrandImages,
   options: DrawOptions = {},
 ): void {
-  const { width, height } = state;
+  const { width, height } = getCanvasSize(state);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
   ctx.clearRect(0, 0, width, height);
@@ -618,6 +624,30 @@ export function drawHeader(
   if (opaque) {
     ctx.fillStyle = PAPER;
     ctx.fillRect(0, 0, width, height);
+  }
+
+  if (isLogoOnly(state)) {
+    const logo = images.officialLockup;
+    const margin = width * 0.045;
+    const scale = Math.min(1, state.textScale);
+    const fitted = containSize(
+      logo.naturalWidth,
+      logo.naturalHeight,
+      (width - margin * 2) * scale,
+      (height - margin * 2) * scale,
+    );
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(
+      logo,
+      (width - fitted.width) / 2,
+      (height - fitted.height) / 2,
+      fitted.width,
+      fitted.height,
+    );
+    ctx.restore();
+    return;
   }
 
   const geometry = computeGeometry(width, height, state.mode);
@@ -652,8 +682,9 @@ export async function renderHeaderBlob(
 ): Promise<Blob> {
   await ensureHeaderFonts();
   const canvas = document.createElement("canvas");
-  canvas.width = state.width;
-  canvas.height = state.height;
+  const { width, height } = getCanvasSize(state);
+  canvas.width = width;
+  canvas.height = height;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("متصفحك لا يدعم الرسم بالـ Canvas.");
 

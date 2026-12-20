@@ -588,6 +588,7 @@ main {
 }
 
 .canvas-paper {
+  position: relative;
   width: 100%;
   overflow: hidden;
   border-radius: 6px;
@@ -595,6 +596,15 @@ main {
   box-shadow:
     0 2px 3px rgba(31, 25, 15, 0.08),
     0 18px 32px -20px rgba(31, 25, 15, 0.48);
+}
+
+.canvas-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed rgba(20, 82, 58, 0.42);
+  border-radius: 6px;
+  pointer-events: none;
 }
 
 .canvas-paper canvas {

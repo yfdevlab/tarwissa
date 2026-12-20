@@ -392,13 +392,24 @@ function renderSvg(width: number, height: number, placements: Placement[]): stri
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${trim(width)} ${trim(height)}" width="${trim(width)}" height="${trim(height)}"><defs><style>${css}</style></defs>${body}</svg>`;
 }
 
+function composeForOptions(options: OfficialLockupOptions) {
+  const languages = getLogoLanguage(options.language).languages;
+  return options.shape === "square"
+    ? composeSquare(languages, options.showCountry)
+    : composeWide(languages, options.showCountry, options.shape === "wide");
+}
+
+export function getOfficialLockupDimensions(options: OfficialLockupOptions): {
+  width: number;
+  height: number;
+} {
+  const composed = composeForOptions(options);
+  return { width: round(composed.width), height: round(composed.height) };
+}
+
 /** Build the complete, self-contained SVG for an official brand lockup. */
 export function buildOfficialLockupSvg(options: OfficialLockupOptions): ComposedLockup {
-  const languages = getLogoLanguage(options.language).languages;
-  const composed =
-    options.shape === "square"
-      ? composeSquare(languages, options.showCountry)
-      : composeWide(languages, options.showCountry, options.shape === "wide");
+  const composed = composeForOptions(options);
   const width = round(composed.width);
   const height = round(composed.height);
   return {

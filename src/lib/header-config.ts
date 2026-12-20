@@ -1,4 +1,5 @@
 import { LOGO_LANGUAGE_IDS, type LogoLanguage } from "../brand/languages";
+import { getOfficialLockupDimensions } from "../brand/lockups";
 import {
   DEFAULT_DIRECTORATE_ID,
   DEFAULT_REGION_ID,
@@ -326,6 +327,30 @@ export function getActivePreset(state: HeaderState): SizePreset | undefined {
   );
 }
 
+const LOGO_ONLY_MARGIN_RATIO = 0.045;
+
+export function isLogoOnly(
+  state: Pick<HeaderState, "showAcademy" | "showDirectorate" | "showSchool">,
+): boolean {
+  return !state.showAcademy && !state.showDirectorate && !state.showSchool;
+}
+
+/** When all added lines are hidden, the image crops around the lockup itself. */
+export function getCanvasSize(state: HeaderState): { width: number; height: number } {
+  if (!isLogoOnly(state)) return { width: state.width, height: state.height };
+  const lockup = getOfficialLockupDimensions({
+    shape: state.mode,
+    language: state.logoLanguage,
+    showCountry: state.showCountry,
+  });
+  const margin = state.width * LOGO_ONLY_MARGIN_RATIO;
+  const innerWidth = Math.max(1, state.width - margin * 2);
+  return {
+    width: state.width,
+    height: Math.round((innerWidth * lockup.height) / lockup.width + margin * 2),
+  };
+}
+
 function sanitizeFilenamePart(input: string): string {
   return Array.from(input.replace(/[\\/:*?"<>|]/g, ""))
     .filter((character) => character.charCodeAt(0) >= 32)
@@ -347,6 +372,7 @@ export function buildExportFilename(
         ? state.schoolTif.trim() || state.school.trim()
         : state.school.trim();
   const subject = sanitizeFilenamePart(schoolName || `جهة ${region.nameAr}`);
-  const suffix = `${state.width}x${state.height}`;
+  const canvasSize = getCanvasSize(state);
+  const suffix = `${canvasSize.width}x${canvasSize.height}`;
   return `ترويسة-${subject || "مؤسسة"}-${suffix}.${extension}`;
 }

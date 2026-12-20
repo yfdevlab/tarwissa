@@ -22,6 +22,8 @@ import {
   createDefaultState,
   getActivePreset,
   getBoard,
+  getCanvasSize,
+  isLogoOnly,
   restoreAdministrativeLines,
   sanitizeState,
   selectDirectorate,
@@ -225,6 +227,28 @@ describe("header state", () => {
     expect(wide.height).toBe(520);
     expect(wide.logoLanguage).toBe("ar-fr");
     expect(wide.school).toBe("مدرسة الاختبار");
+  });
+
+  it("crops the image to the lockup when every added line is hidden", () => {
+    const logoOnly = {
+      ...switchMode(createDefaultState(), "square"),
+      showAcademy: false,
+      showDirectorate: false,
+      showSchool: false,
+    };
+    expect(isLogoOnly(logoOnly)).toBe(true);
+    expect(getCanvasSize(logoOnly)).toEqual({ width: 1700, height: 1700 });
+    expect(buildExportFilename(logoOnly, getRegion("souss-massa"), "png")).toContain(
+      "1700x1700.png",
+    );
+
+    const wideLogoOnly = getCanvasSize({ ...logoOnly, mode: "wide" });
+    expect(wideLogoOnly.width).toBe(1700);
+    expect(wideLogoOnly.height).toBeGreaterThan(200);
+    expect(wideLogoOnly.height).toBeLessThan(520);
+
+    const withSchool = getCanvasSize({ ...logoOnly, showSchool: true });
+    expect(withSchool).toEqual({ width: 1700, height: 640 });
   });
 
   it("resizes width and derives height automatically from the active board ratio", () => {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Region } from "../data/education";
-import { getBoard, type HeaderState } from "../lib/header-config";
+import { getBoard, getCanvasSize, type HeaderState } from "../lib/header-config";
 import { drawHeader, ensureHeaderFonts, type BrandImages } from "../lib/header-canvas";
 import { AlertIcon, CopyIcon, DownloadIcon, RotateIcon, ShieldIcon, SpinnerIcon } from "./Icons";
 
@@ -32,6 +32,7 @@ export function PreviewPanel({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [drawError, setDrawError] = useState<string | null>(null);
+  const canvasSize = getCanvasSize(state);
 
   useEffect(() => {
     const scroller = scrollRef.current;
@@ -44,7 +45,7 @@ export function PreviewPanel({
     const observer = new ResizeObserver(center);
     observer.observe(scroller);
     return () => observer.disconnect();
-  }, [state.width, state.height, state.mode]);
+  }, [canvasSize.width, canvasSize.height, state.mode]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -57,8 +58,9 @@ export function PreviewPanel({
         if (cancelled) return;
         const ctx = canvas.getContext("2d");
         if (!ctx) throw new Error("متصفحك لا يدعم الرسم بالـ Canvas.");
-        if (canvas.width !== state.width) canvas.width = state.width;
-        if (canvas.height !== state.height) canvas.height = state.height;
+        const size = getCanvasSize(state);
+        if (canvas.width !== size.width) canvas.width = size.width;
+        if (canvas.height !== size.height) canvas.height = size.height;
         drawHeader(ctx, state, images);
         if (!cancelled) setDrawError(null);
       } catch (error) {
@@ -94,11 +96,13 @@ export function PreviewPanel({
             <span className="live-dot" aria-hidden="true" />
             المعاينة المباشرة
           </h2>
-          <p className="preview-sub">تتحدّث تلقائيًا مع كل تعديل.</p>
+          <p className="preview-sub">
+            تتحدّث تلقائيًا؛ الإطار المتقطّع يوضّح حدود الصورة النهائية ولا يُصدَّر.
+          </p>
         </div>
         <div className="preview-meta" aria-label="معلومات الملف">
           <span className="meta-chip" dir="ltr">
-            {state.width} × {state.height} px
+            {canvasSize.width} × {canvasSize.height} px
           </span>
           <span className="meta-chip meta-chip--accent">{board.shortLabel}</span>
         </div>
@@ -106,11 +110,14 @@ export function PreviewPanel({
 
       <div className={`canvas-stage ${state.transparent ? "is-transparent" : ""}`}>
         <div className="canvas-scroll" ref={scrollRef}>
-          <div className="canvas-paper" style={{ aspectRatio: `${state.width} / ${state.height}` }}>
+          <div
+            className="canvas-paper"
+            style={{ aspectRatio: `${canvasSize.width} / ${canvasSize.height}` }}
+          >
             <canvas
               ref={canvasRef}
-              width={state.width}
-              height={state.height}
+              width={canvasSize.width}
+              height={canvasSize.height}
               role="img"
               aria-label={`معاينة ترويسة ${state.school.trim() || `جهة ${region.nameAr}`}`}
             />

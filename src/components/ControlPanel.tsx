@@ -11,6 +11,8 @@ import {
   MODE_ORDER,
   getActivePreset,
   getBoard,
+  getCanvasSize,
+  isLogoOnly,
   resizeWidth,
   type HeaderMode,
   type HeaderState,
@@ -248,6 +250,8 @@ export function ControlPanel({
   });
 
   const board = getBoard(state);
+  const canvasSize = getCanvasSize(state);
+  const logoOnly = isLogoOnly(state);
   const activePreset = getActivePreset(state);
   const languageOption = getLogoLanguage(state.logoLanguage);
   const languages: readonly BrandLang[] = languageOption.languages;
@@ -638,8 +642,9 @@ export function ControlPanel({
 
         {!state.showAcademy && !state.showDirectorate ? (
           <p className="field-hint">
-            تم إخفاء سطري الأكاديمية والمديرية من الترويسة. يمكنك إعادة إظهار أي منهما من المفتاحين
-            أعلاه.
+            {!state.showSchool
+              ? "تم إخفاء كل السطور؛ ستُصدَّر صورة الشعار الرسمي فقط بحجم يناسب شكله."
+              : "تم إخفاء سطري الأكاديمية والمديرية من الترويسة. يمكنك إعادة إظهار أي منهما من المفتاحين أعلاه."}
           </p>
         ) : null}
       </SectionCard>
@@ -756,7 +761,14 @@ export function ControlPanel({
                 >
                   <strong>{preset.label}</strong>
                   <span dir="ltr">
-                    {preset.width} × {preset.height}
+                    {(() => {
+                      const size = getCanvasSize({
+                        ...state,
+                        width: preset.width,
+                        height: preset.height,
+                      });
+                      return `${size.width} × ${size.height}`;
+                    })()}
                   </span>
                 </button>
               );
@@ -776,12 +788,14 @@ export function ControlPanel({
         />
         <div className="dimension-readout">
           <span>الارتفاع (يتغيّر تلقائيًا)</span>
-          <strong dir="ltr">{state.height} px</strong>
+          <strong dir="ltr">{canvasSize.height} px</strong>
         </div>
         <p className="field-hint">
-          اسحب مؤشر العرض أو اختر مقاسًا جاهزًا؛ يُحسب الارتفاع تلقائيًا للحفاظ على نسبة الترويسة. الشعار
-          الرسمي مبني من مسارات SVG أصلية، لذلك يبقى حادًا في كل المقاسات؛ أبقه كما هو دون إعادة
-          تلوين أو تشويه.
+          {logoOnly
+            ? "كل السطور مخفية، لذا تُقصّ الصورة حول الشعار الرسمي فقط بنسبة شكله. أعد إظهار أي سطر من القسمين 01 أو 02 للعودة إلى مقاس الترويسة الكامل."
+            : "اسحب مؤشر العرض أو اختر مقاسًا جاهزًا؛ يُحسب الارتفاع تلقائيًا للحفاظ على نسبة الترويسة."}{" "}
+          الشعار الرسمي مبني من مسارات SVG أصلية، لذلك يبقى حادًا في كل المقاسات؛ أبقه كما هو دون
+          إعادة تلوين أو تشويه.
         </p>
       </SectionCard>
 

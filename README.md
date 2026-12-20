@@ -38,8 +38,9 @@ A privacy-first web app that generates administrative letterhead headers (ترو
 - **Header size and content scale are separate controls:**
   - **حجم الترويسة** (in «الهوية البصرية والنمط») merges the three presets (standard / A4 / web) with a simple width slider; height is derived automatically from the active mode's aspect ratio and shown read-only. Changing width or preset never alters font sizes or proportions.
   - **حجم الشعار والنصوص** (in «الخط والحجم») scales the official lockup and the added academy/directorate/school lines together; the composition fits the board uniformly if needed.
+  - **Logo-only crop:** hiding all three sections (academy, directorate, school) crops the canvas around the official lockup at its own aspect ratio and fills the chosen width. In square mode this produces a clean square logo image (for example 1200 × 1200) instead of a wide white header.
 - **Artboards:** square 1700 × 640, centered 1700 × 520 and wide 1700 × 520, each with standard, A4 print (2480 px wide) and web (1200 px wide) presets, plus a width slider (800–3200 px) whose height updates automatically. Anything is rendered by uniform scale + centring, so non-preset dimensions never clip.
-- **Exports:** PNG (white or transparent), JPG (white forced, quality 0.94), and copy-PNG-to-clipboard, all generated at exact target pixels in the browser.
+- **Exports:** PNG (white or transparent), JPG (white forced, quality 0.94), and copy-PNG-to-clipboard, all generated at exact target pixels in the browser. The preview's dashed border marks the exact bounds of the image that will be downloaded and is never included in the export.
 - **Arabic RTL interface**, responsive from 320 px, keyboard-focusable controls, semantic labels, reduced-motion support and a horizontally pannable preview on phones.
 - **No backend, no uploads, no analytics.** State is saved in `localStorage` with a 180 ms debounce.
 
@@ -61,7 +62,7 @@ Requirements: Node.js 22.18+ (24/26 supported) and pnpm 12. Vite+ manages its ow
 pnpm install
 pnpm dev        # Vite dev server with the Cloudflare plugin
 pnpm check      # Oxfmt + Oxlint (type-aware) + TypeScript
-pnpm test       # 23 unit tests
+pnpm test       # 25 unit tests
 pnpm build      # type-check + production Build Output
 pnpm preview    # serve the built site in the Workers runtime
 ```
@@ -177,7 +178,7 @@ This is an independent tool and is **not affiliated with or endorsed by** the Mi
 ## Verification
 
 - `pnpm check` — formatting, type-aware lint and TypeScript pass with zero warnings.
-- `pnpm test` — 23 unit tests covering the 12/82 dataset, Arabic/French/Tifinagh line builders, the 30-lockup variant matrix, fragment counts, state sanitising, square/centered/wide mode switching, width-driven auto-height resizing, boards, geometry and export names.
-- Playwright (Chromium) end-to-end exercised on dev and production preview: the full three-level flow (section switch → simple input → extra edit editor, including auto-close and «نص مخصص» badges), all five language sets and all three modes (square / centered / wide), country toggle, width slider + auto height, presets, content scale, transparent PNG + white JPG downloads, clipboard copy, reload persistence and reset. No console errors.
+- `pnpm test` — 25 unit tests covering the 12/82 dataset, Arabic/French/Tifinagh line builders, the 30-lockup variant matrix, fragment counts, state sanitising, square/centered/wide mode switching, width-driven auto-height resizing, logo-only cropping, boards, geometry and export names.
+- Playwright (Chromium) end-to-end exercised on dev and production preview: the full three-level flow (section switch → simple input → extra edit editor, including auto-close and «نص مخصص» badges), all five language sets and all three modes (square / centered / wide), country toggle, width slider + auto height, presets, logo-only square crop, content scale, transparent PNG + white JPG downloads, clipboard copy, reload persistence and reset. No console errors.
 - Visual checks at 1440, 1024, 820, 390 and 320 px; all layouts keep page width and export proper margins. Stress checks with the longest Casablanca names and 120 % text scale pass.
 - `pnpm deploy:dry-run` validates 39 Build Output assets.
