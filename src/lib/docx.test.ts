@@ -29,16 +29,6 @@ describe("Word .docx export", () => {
     expect(text).toContain('r:embed="rId2"');
   });
 
-  it("supports placing the header inside the Word page header", async () => {
-    const blob = createDocxBlob(PNG_BYTES, 1700, 520, { inWordHeader: true });
-    const text = await readBlobText(blob);
-    expect(text).toContain("word/header1.xml");
-    expect(text).toContain("word/_rels/header1.xml.rels");
-    expect(text).toContain('<w:headerReference w:type="default" r:id="rId2"/>');
-    expect(text).toContain('r:embed="rId1"');
-    expect(text).toContain("media/header.png");
-  });
-
   it("caps very tall header images to the printable page height", async () => {
     const blob = createDocxBlob(PNG_BYTES, 1000, 3000);
     const text = await readBlobText(blob);

@@ -563,21 +563,6 @@ main {
     center;
 }
 
-.canvas-stage.is-transparent {
-  background-color: #ece5d9;
-  background-image:
-    linear-gradient(45deg, #e1d8ca 25%, transparent 25%),
-    linear-gradient(-45deg, #e1d8ca 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #e1d8ca 75%),
-    linear-gradient(-45deg, transparent 75%, #e1d8ca 75%);
-  background-size: 20px 20px;
-  background-position:
-    0 0,
-    0 10px,
-    10px -10px,
-    -10px 0;
-}
-
 .canvas-scroll {
   direction: ltr;
   overflow-x: auto;

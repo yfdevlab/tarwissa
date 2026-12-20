@@ -40,8 +40,8 @@ A privacy-first web app that generates administrative letterhead headers (ترو
   - **حجم الشعار والنصوص** (in «الخط والحجم») scales the official lockup and the added academy/directorate/school lines together; canvas height scales with it while width stays fixed.
   - **Logo-only crop:** hiding all three sections (academy, directorate, school) crops the canvas around the official lockup at its own aspect ratio and fills the chosen width. In square mode this produces a clean square logo image (for example 1200 × 1200) instead of a wide white header.
 - **Artboards:** square 1700 × 640, centered 1700 × 520 and wide 1700 × 520, each with standard, A4 print (2480 px wide) and web (1200 px wide) presets, plus a width-only slider (800–3200 px). Anything is rendered by uniform scale + centring, so non-preset dimensions never clip.
-- **Exports:** PNG (white or transparent), JPG (white forced, quality 0.94), copy-PNG-to-clipboard, and **Word (.docx)** — all generated at exact target pixels in the browser. The preview's dashed border marks the exact bounds of the image that will be downloaded and is never included in the export.
-- **Ready-to-edit Word document:** «تنزيل Word» packages the rendered header PNG into a standards-compliant A4 `.docx` (zero-dependency stored-ZIP OOXML builder) with an RTL body paragraph ready for typing. A toggle in «الخلفية والتصدير» places the header inside the Word page header (`header1.xml`) instead of the top of the document body.
+- **Exports:** PNG (white background), JPG (quality 0.94), copy-PNG-to-clipboard, and **Word (.docx)** — all generated at exact target pixels in the browser. The preview's dashed border marks the exact bounds of the image that will be downloaded and is never included in the export.
+- **Ready-to-edit Word document:** «تنزيل Word» packages the rendered header PNG into a standards-compliant A4 `.docx` (zero-dependency stored-ZIP OOXML builder) with the header at the top of the page and an RTL body paragraph ready for typing.
 - **Document-context preview:** the header sits on a white document sheet with subtle skeleton lines below it to show real page context; the skeleton is decorative and never exported.
 - **Preview height is capped** (300 px on desktop, 240 px on mobile) while width follows the image aspect ratio, so tall/square exports and the download buttons stay visible without scrolling. «الهوية البصرية والنمط» is the first settings section.
 - **Arabic RTL interface**, responsive from 320 px, keyboard-focusable controls, semantic labels, reduced-motion support and a horizontally pannable preview on phones.
@@ -65,7 +65,7 @@ Requirements: Node.js 22.18+ (24/26 supported) and pnpm 12. Vite+ manages its ow
 pnpm install
 pnpm dev        # Vite dev server with the Cloudflare plugin
 pnpm check      # Oxfmt + Oxlint (type-aware) + TypeScript
-pnpm test       # 29 unit tests
+pnpm test       # 28 unit tests
 pnpm build      # type-check + production Build Output
 pnpm preview    # serve the built site in the Workers runtime
 ```
@@ -183,7 +183,7 @@ This is an independent tool and is **not affiliated with or endorsed by** the Mi
 ## Verification
 
 - `pnpm check` — formatting, type-aware lint and TypeScript pass with zero warnings.
-- `pnpm test` — 29 unit tests covering the 12/82 dataset, Arabic/French/Tifinagh line builders, the 30-lockup variant matrix, fragment counts, state sanitising, square/centered/wide mode switching, width-only resizing, font-scale height changes, logo-only cropping, boards, geometry, export names and Word .docx packaging (body and Word-header modes).
-- Playwright (Chromium) end-to-end exercised on dev and production preview: the full three-level flow (section switch → simple input → extra edit editor, including auto-close and «نص مخصص» badges), all five language sets and all three modes (square / centered / wide), country toggle, width slider + auto height, presets, logo-only square crop, content scale, transparent PNG + white JPG downloads, Word (.docx) body/header downloads, clipboard copy, reload persistence and reset. No console errors.
+- `pnpm test` — 28 unit tests covering the 12/82 dataset, Arabic/French/Tifinagh line builders, the 30-lockup variant matrix, fragment counts, state sanitising, square/centered/wide mode switching, width-only resizing, font-scale height changes, logo-only cropping, boards, geometry, export names and Word .docx packaging.
+- Playwright (Chromium) end-to-end exercised on dev and production preview: the full three-level flow (section switch → simple input → extra edit editor, including auto-close and «نص مخصص» badges), all five language sets and all three modes (square / centered / wide), country toggle, width slider + auto height, presets, logo-only square crop, content scale, white PNG/JPG downloads, Word (.docx) download, clipboard copy, reload persistence and reset. No console errors.
 - Visual checks at 1440, 1024, 820, 390 and 320 px; all layouts keep page width and export proper margins. Stress checks with the longest Casablanca names and 120 % text scale pass.
 - `pnpm deploy:dry-run` validates 39 Build Output assets.

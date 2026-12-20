@@ -134,8 +134,6 @@ describe("header state", () => {
     expect(state.showSchool).toBe(true);
     expect(state.width).toBe(1700);
     expect(state.height).toBe(520);
-    expect(state.transparent).toBe(false);
-    expect(state.wordInHeader).toBe(false);
     expect(state.textScale).toBe(1);
     expect(state.school).toBe("ثانوية علال الفاسي التأهيلية");
     expect(state.schoolFr).toBe("");
@@ -309,7 +307,6 @@ describe("header state", () => {
     expect(clean.width).toBe(DIMENSION_LIMITS.maxWidth);
     expect(clean.height).toBe(DIMENSION_LIMITS.minHeight);
     expect(clean.textScale).toBe(1.3);
-    expect(clean.wordInHeader).toBe(false);
     expect(clean.showAcademy).toBe(true);
     expect(clean.showDirectorate).toBe(true);
     expect(clean.showSchool).toBe(true);

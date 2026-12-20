@@ -187,10 +187,7 @@ function App() {
       const pngBlob = await renderHeaderBlob(state, readyImages(), "png");
       const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
       const { width, height } = getCanvasSize(state);
-      const blob = createDocxBlob(pngBytes, width, height, {
-        inWordHeader: state.wordInHeader,
-        rtlBody: true,
-      });
+      const blob = createDocxBlob(pngBytes, width, height, { rtlBody: true });
       downloadBlob(blob, buildExportFilename(state, region, "docx"));
       notify("success", "تم تنزيل ملف Word (.docx) مع الترويسة.");
     } catch (error) {

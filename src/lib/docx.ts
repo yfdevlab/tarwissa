@@ -1,5 +1,4 @@
 export interface DocxOptions {
-  inWordHeader?: boolean;
   rtlBody?: boolean;
 }
 
@@ -160,7 +159,6 @@ export function createDocxBlob(
   imgHeightPx: number,
   options: DocxOptions = {},
 ): Blob {
-  const inWordHeader = Boolean(options.inWordHeader);
   const rtlBody = options.rtlBody !== false;
 
   const targetWidthMm = 186;
@@ -178,9 +176,6 @@ export function createDocxBlob(
     : `<w:p><w:pPr><w:jc w:val="left"/><w:spacing w:before="200" w:after="160"/></w:pPr><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:t></w:t></w:r></w:p>`;
 
   const files: ZipFile[] = [];
-  const headerOverride = inWordHeader
-    ? `<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>`
-    : "";
 
   files.push({
     path: "[Content_Types].xml",
@@ -191,7 +186,6 @@ export function createDocxBlob(
   <Default Extension="png" ContentType="image/png"/>
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
   <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
-  ${headerOverride}
 </Types>`,
   });
 
@@ -221,67 +215,18 @@ export function createDocxBlob(
 
   files.push({ path: "word/media/header.png", data: pngBytes });
 
-  if (inWordHeader) {
-    files.push({
-      path: "word/header1.xml",
-      data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
-       xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
-       xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
-       xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
-       xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-  ${drawingXml("rId1", cxEmu, cyEmu)}
-</w:hdr>`,
-    });
-
-    files.push({
-      path: "word/_rels/header1.xml.rels",
-      data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/header.png"/>
-</Relationships>`,
-    });
-
-    files.push({
-      path: "word/_rels/document.xml.rels",
-      data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
-  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>
-</Relationships>`,
-    });
-
-    files.push({
-      path: "word/document.xml",
-      data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
-            xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
-            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
-            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
-            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-  <w:body>
-    ${bodyParagraph}
-    <w:sectPr>
-      <w:headerReference w:type="default" r:id="rId2"/>
-      <w:pgSz w:w="11906" w:h="16838"/>
-      <w:pgMar w:top="720" w:right="680" w:bottom="1134" w:left="680" w:header="340" w:footer="708" w:gutter="0"/>
-    </w:sectPr>
-  </w:body>
-</w:document>`,
-    });
-  } else {
-    files.push({
-      path: "word/_rels/document.xml.rels",
-      data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+  files.push({
+    path: "word/_rels/document.xml.rels",
+    data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
   <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/header.png"/>
 </Relationships>`,
-    });
+  });
 
-    files.push({
-      path: "word/document.xml",
-      data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+  files.push({
+    path: "word/document.xml",
+    data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
             xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
@@ -296,8 +241,7 @@ export function createDocxBlob(
     </w:sectPr>
   </w:body>
 </w:document>`,
-    });
-  }
+  });
 
   return buildZipBlob(
     files,

@@ -598,27 +598,18 @@ function drawOfficial(
 /* Public drawing + export API                                        */
 /* ------------------------------------------------------------------ */
 
-export interface DrawOptions {
-  /** JPEG cannot carry alpha, so export forces a white sheet. */
-  forceOpaque?: boolean;
-}
-
 export function drawHeader(
   ctx: CanvasRenderingContext2D,
   state: HeaderState,
   images: BrandImages,
-  options: DrawOptions = {},
 ): void {
   const { width, height } = getCanvasSize(state);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
   ctx.clearRect(0, 0, width, height);
 
-  const opaque = options.forceOpaque || !state.transparent;
-  if (opaque) {
-    ctx.fillStyle = PAPER;
-    ctx.fillRect(0, 0, width, height);
-  }
+  ctx.fillStyle = PAPER;
+  ctx.fillRect(0, 0, width, height);
 
   if (isLogoOnly(state)) {
     const logo = images.officialLockup;
@@ -686,7 +677,7 @@ export async function renderHeaderBlob(
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("متصفحك لا يدعم الرسم بالـ Canvas.");
 
-  drawHeader(ctx, state, images, { forceOpaque: format === "jpg" });
+  drawHeader(ctx, state, images);
   return canvasToBlob(
     canvas,
     format === "png" ? "image/png" : "image/jpeg",

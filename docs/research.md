@@ -2,7 +2,7 @@
 
 Date: 20 December 2026
 Product working name: **ترويسة / Tarwissa**
-Revision: 8 — official-only identity with square/centered/wide modes, independent width sizing, content-scaled height, logo-only crop, document-context preview and Word .docx export (20 December 2026).
+Revision: 9 — official-only identity with square/centered/wide modes, independent width sizing, content-scaled height, logo-only crop, document-context preview and body-top Word .docx export (20 December 2026).
 
 ## 1. The need
 
@@ -114,15 +114,15 @@ The user's terms map as follows: **region** → جهة and its أكاديمية 
   - Fonts: always Cairo (closest Google-font match to the official lettering; weight 600/700 for regional lines) + Noto Sans Tifinagh. Reem Kufi (static) is used for interface headings only.
 - **State:** one typed `HeaderState` with mode, language set, country flag, academy/directorate/school visibility, one content-scale value and six line fields (AR/FR/TIF). Sanitised on load; pure functions for region/directorate updates, mode/language switches, width-driven resizing (`resizeWidth`), geometry, presets and filenames.
 - **Images:** no raster brand assets ship in the app and no logo upload exists. Official SVGs render from composed fragments; asset images are cached by variant key and stale images are rejected so a quick mode/language switch never paints an old lockup.
-- **Word export:** `src/lib/docx.ts` is a zero-dependency client-side OOXML builder that writes a stored ZIP containing `[Content_Types].xml`, relationships, styles, the rendered PNG and either a body-top drawing or `header1.xml` + header relationship. The preview's white document sheet and skeleton body lines are DOM/CSS only and never part of exports.
-- **Tests:** 29 Vitest unit tests cover dataset counts, Arabic/French/Tifinagh line builders and elision, all 30 lockup variants (fragment/rule counts, square/centered/wide geometry, no external references), state sanitising, mode switching, width-only resizing, font-scale height changes, logo-only cropping, boards, geometry, filenames and Word .docx packaging (body and header modes). Playwright (Chromium) scripts exercised the full UI, every language/mode combination, the three-level progressive flow (switch → simple input → extra edit editor), downloads, clipboard, persistence, errors and reset on dev and production preview builds.
+- **Word export:** `src/lib/docx.ts` is a zero-dependency client-side OOXML builder that writes a stored ZIP containing `[Content_Types].xml`, relationships, styles, the rendered PNG and a body-top drawing. The preview's white document sheet and skeleton body lines are DOM/CSS only and never part of exports.
+- **Tests:** 28 Vitest unit tests cover dataset counts, Arabic/French/Tifinagh line builders and elision, all 30 lockup variants (fragment/rule counts, square/centered/wide geometry, no external references), state sanitising, mode switching, width-only resizing, font-scale height changes, logo-only cropping, boards, geometry, filenames and Word .docx packaging. Playwright (Chromium) scripts exercised the full UI, every language/mode combination, the three-level progressive flow (switch → simple input → extra edit editor), downloads, clipboard, persistence, errors and reset on dev and production preview builds.
 
 ### Key pitfalls handled
 
 - Canvas silently uses a fallback font if drawing starts before the face is ready → `ensureHeaderFonts` waits on `document.fonts.load` for the needed weights.
 - RTL scroll containers report scroll offsets differently → the preview scroller is `direction: ltr` and programmatically centred so phones initially show the emblem and school name, not an arbitrary edge.
 - Reem Kufi produced overlapping Arabic glyphs in Chromium Canvas even at regular weights → it was removed from the export font set; Reem Kufi remains safe for DOM-rendered UI headings.
-- JPEG has no alpha → JPG always re-renders on white, even when transparent background is selected for PNG.
+- JPEG has no alpha → JPG always renders on white.
 - Very long names/Tifinagh strings → binary-search text fitting with minimum sizes and wrapping budgets.
 - The plugin 2.x no longer reads `wrangler.jsonc`; using it without `cloudflare.config.ts` fails at startup. The project uses the new config and `cf` CLI.
 - Official SVG fragments kept absolute artboard coordinates; the extractor wraps each fragment with a translate to its ink bounding box so the composer can position it uniformly. Class names collided across the three source files, so every fragment gets its own CSS prefix.

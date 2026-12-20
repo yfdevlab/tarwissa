@@ -107,8 +107,6 @@ export interface HeaderState {
   textScale: number;
   width: number;
   height: number;
-  transparent: boolean;
-  wordInHeader: boolean;
 }
 
 export function getBoard(state: Pick<HeaderState, "mode">): BoardSpec {
@@ -137,8 +135,6 @@ export function createDefaultState(): HeaderState {
     textScale: 1,
     width: board.baseWidth,
     height: board.baseHeight,
-    transparent: false,
-    wordInHeader: false,
   };
 }
 
@@ -223,10 +219,6 @@ export function sanitizeState(raw: unknown): HeaderState {
     textScale: clampScale(candidate.textScale, base.textScale, 0.7, 1.3),
     width: dimensions.width,
     height: dimensions.height,
-    transparent:
-      typeof candidate.transparent === "boolean" ? candidate.transparent : base.transparent,
-    wordInHeader:
-      typeof candidate.wordInHeader === "boolean" ? candidate.wordInHeader : base.wordInHeader,
   };
 }
 

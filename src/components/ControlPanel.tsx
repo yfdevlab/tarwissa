@@ -19,7 +19,6 @@ import {
   type HeaderState,
 } from "../lib/header-config";
 import {
-  BackgroundIcon,
   BuildingIcon,
   CheckIcon,
   ChevronIcon,
@@ -827,21 +826,6 @@ export function ControlPanel({
           يضبط حجم الشعار الرسمي وسطور الجهة والمؤسسة معًا؛ يتغيّر ارتفاع الصورة معه، بينما يبقى العرض
           كما هو.
         </p>
-      </SectionCard>
-
-      <SectionCard step="05" title="الخلفية والتصدير" icon={<BackgroundIcon size={18} />}>
-        <SwitchRow
-          title="خلفية شفافة"
-          description="مناسبة لـ Word والعروض. تُستبدل بخلفية بيضاء تلقائيًا عند تنزيل JPG."
-          checked={state.transparent}
-          onChange={(transparent) => onPatch({ transparent })}
-        />
-        <SwitchRow
-          title="وضع الترويسة داخل رأس صفحة Word"
-          description="عند التفعيل تُدرج الصورة في رأس الصفحة (Header) داخل ملف Word بدل أعلى المستند."
-          checked={state.wordInHeader}
-          onChange={(wordInHeader) => onPatch({ wordInHeader })}
-        />
       </SectionCard>
     </aside>
   );

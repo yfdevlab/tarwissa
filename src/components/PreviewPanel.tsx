@@ -119,7 +119,7 @@ export function PreviewPanel({
         </div>
       </div>
 
-      <div className={`canvas-stage ${state.transparent ? "is-transparent" : ""}`}>
+      <div className="canvas-stage">
         <div className="canvas-scroll" ref={scrollRef}>
           <div className="document-sheet">
             <div
@@ -191,7 +191,7 @@ export function PreviewPanel({
           {busy === "png" ? <SpinnerIcon size={19} /> : <DownloadIcon size={19} />}
           {busy === "png" ? "جارٍ تجهيز PNG…" : "تنزيل PNG"}
           <span className="btn-tag" dir="ltr">
-            {state.transparent ? "شفاف" : "أبيض"}
+            أبيض
           </span>
         </button>
 
