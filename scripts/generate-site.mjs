@@ -255,7 +255,7 @@ function siteFooter() {
           <a href="/regions/">جميع الجهات والمديريات</a>
           <a href="/customize/">صانع الترويسة</a>
         </div>
-        <p class="footer-credit">Made by <a href="https://yfdevlab.com" target="_blank" rel="noopener noreferrer">YF Dev Lab</a> — <a href="https://yfdevlab.com" target="_blank" rel="noopener noreferrer" dir="ltr">yfdevlab.com</a> · Contact us at <a href="mailto:contact@yfdevlab.com" dir="ltr">contact@yfdevlab.com</a></p>
+        <p class="footer-credit">صُنع بواسطة <a href="https://yfdevlab.com" target="_blank" rel="noopener noreferrer">YF Dev Lab</a> — تواصل معنا على <a href="mailto:contact@yfdevlab.com" dir="ltr">contact@yfdevlab.com</a></p>
         <p class="footer-keywords">كلمات مفتاحية: ترويسة، ترويسة مدرسية، ترويسة إدارية، ورق ممهر، رأس صفحة، شعار وزارة التربية الوطنية، أكاديمية جهوية، مديرية إقليمية، المغرب — En-tête administratif, papier à en-tête, en-tête scolaire, logo ministère de l'éducation nationale Maroc — School letterhead, official document header, Morocco ministry of education logo, Word header, PNG header, JPG header.</p>
       </div>
     </footer>`;

@@ -77,9 +77,9 @@ describe("official vector lockup composer", () => {
       }
     }
     expect(keys.size).toBe(30);
-    expect(keys.has("official:v2:square:ar-fr:plain")).toBe(true);
-    expect(keys.has("official:v2:centered:ar-fr:country")).toBe(true);
-    expect(keys.has("official:v2:wide:ar-am:country")).toBe(true);
+    expect(keys.has("official:v3:square:ar-fr:plain:e1.00")).toBe(true);
+    expect(keys.has("official:v3:centered:ar-fr:country:e1.00")).toBe(true);
+    expect(keys.has("official:v3:wide:ar-am:country:e1.00")).toBe(true);
   });
 
   it("uses the expected number of vector fragments and gold rules per layout", () => {
@@ -129,6 +129,33 @@ describe("official vector lockup composer", () => {
     }
   });
 
+  it("scales only the coat of arms when emblemScale changes", () => {
+    const base = buildOfficialLockupSvg({ shape: "wide", language: "ar-fr", showCountry: true });
+    const bigger = buildOfficialLockupSvg({
+      shape: "wide",
+      language: "ar-fr",
+      showCountry: true,
+      emblemScale: 1.15,
+    });
+    const smaller = buildOfficialLockupSvg({
+      shape: "wide",
+      language: "ar-fr",
+      showCountry: true,
+      emblemScale: 0.85,
+    });
+    expect(bigger.height).toBeGreaterThan(base.height);
+    expect(smaller.height).toBeLessThan(base.height);
+    expect(bigger.width).toBe(base.width);
+    expect(
+      getOfficialLockupKey({
+        shape: "wide",
+        language: "ar-fr",
+        showCountry: true,
+        emblemScale: 1.1,
+      }),
+    ).toContain(":e1.10");
+  });
+
   it("spreads wide lockups to the edges while centered keeps natural spacing", () => {
     const centered = buildOfficialLockupSvg({
       shape: "centered",
@@ -163,13 +190,13 @@ describe("official vector lockup composer", () => {
     expect(noCountry.height).toBeLessThan(bilingual.height);
     expect(noCountry.width).toBe(noCountry.height);
     expect(getOfficialLockupKey({ shape: "square", language: "ar-am", showCountry: true })).toBe(
-      "official:v2:square:ar-am:country",
+      "official:v3:square:ar-am:country:e1.00",
     );
     expect(getOfficialLockupKey({ shape: "centered", language: "fr", showCountry: false })).toBe(
-      "official:v2:centered:fr:plain",
+      "official:v3:centered:fr:plain:e1.00",
     );
     expect(getOfficialLockupKey({ shape: "wide", language: "fr", showCountry: false })).toBe(
-      "official:v2:wide:fr:plain",
+      "official:v3:wide:fr:plain:e1.00",
     );
   });
 

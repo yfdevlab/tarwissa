@@ -83,8 +83,9 @@ function App() {
         shape: state.mode,
         language: state.logoLanguage,
         showCountry: state.showCountry,
+        emblemScale: state.emblemScale,
       }),
-    [state.mode, state.logoLanguage, state.showCountry],
+    [state.mode, state.logoLanguage, state.showCountry, state.emblemScale],
   );
 
   const notify = useCallback((tone: ToastTone, message: string) => {
@@ -375,16 +376,15 @@ function App() {
             <span aria-hidden="true">·</span>
             <span>الهوية البصرية {MINISTRY.version}</span>
             <span aria-hidden="true">·</span>
-            <span dir="ltr">
-              Made by{" "}
+            <span>
+              صُنع بواسطة{" "}
               <a href="https://yfdevlab.com" target="_blank" rel="noreferrer noopener">
                 YF Dev Lab
               </a>{" "}
-              —{" "}
-              <a href="https://yfdevlab.com" target="_blank" rel="noreferrer noopener">
-                yfdevlab.com
-              </a>{" "}
-              · Contact us at <a href="mailto:contact@yfdevlab.com">contact@yfdevlab.com</a>
+              — تواصل معنا على{" "}
+              <a href="mailto:contact@yfdevlab.com" dir="ltr">
+                contact@yfdevlab.com
+              </a>
             </span>
           </p>
         </div>

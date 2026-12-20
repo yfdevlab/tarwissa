@@ -250,7 +250,6 @@ export function ControlPanel({
   });
 
   const board = getBoard(state);
-  const canvasSize = getCanvasSize(state);
   const logoOnly = isLogoOnly(state);
   const activePreset = getActivePreset(state);
   const languageOption = getLogoLanguage(state.logoLanguage);
@@ -656,6 +655,18 @@ export function ControlPanel({
           onChange={(showCountry) => onPatch({ showCountry })}
         />
 
+        <RangeField
+          id="emblem-scale"
+          label="حجم شعار المملكة (النشل الملكي)"
+          value={state.emblemScale * 100}
+          min={85}
+          max={115}
+          onChange={(value) => onPatch({ emblemScale: value / 100 })}
+        />
+        <p className="field-hint">
+          يكبّر أو يصغّر شعار المملكة داخل الهوية الرسمية دون تغيير حجم النصوص أو أبعاد الترويسة.
+        </p>
+
         <div className="field">
           <span className="field-label">حجم الترويسة</span>
           <div className="preset-grid" role="group" aria-label="مقاسات جاهزة">
@@ -696,10 +707,6 @@ export function ControlPanel({
           formatValue={(value) => `${Math.round(value)} px`}
           onChange={(width) => onPatch(resizeWidth(state, width))}
         />
-        <div className="dimension-readout">
-          <span>{logoOnly ? "الارتفاع (يتغيّر تلقائيًا)" : "الارتفاع"}</span>
-          <strong dir="ltr">{canvasSize.height} px</strong>
-        </div>
         <p className="field-hint">
           {logoOnly
             ? "كل السطور مخفية، لذا تُقصّ الصورة حول الشعار الرسمي فقط بنسبة شكله. أعد إظهار أي سطر من القسمين 02 أو 03 للعودة إلى مقاس الترويسة الكامل."

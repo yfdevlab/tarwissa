@@ -46,6 +46,7 @@ export interface OfficialLockupOptions {
   shape: OfficialShape;
   language: LogoLanguage;
   showCountry: boolean;
+  emblemScale?: number;
 }
 
 export interface ComposedLockup {
@@ -169,24 +170,33 @@ function placeHeaderColumn(
   });
 }
 
+function normalizeEmblemScale(value: number | undefined): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) return 1;
+  return Math.min(1.15, Math.max(0.85, value));
+}
+
 function composeWide(
   languages: readonly BrandLang[],
   showCountry: boolean,
   spread: boolean,
+  emblemScale: number,
 ): { width: number; height: number; placements: Placement[] } {
   const scale = WIDE_EMBLEM_HEIGHT / FRAGMENTS.emblem.h;
-  const emblemW = FRAGMENTS.emblem.w * scale;
-  const emblemH = WIDE_EMBLEM_HEIGHT;
+  const emblemH = WIDE_EMBLEM_HEIGHT * emblemScale;
+  const emblemW = FRAGMENTS.emblem.w * (emblemH / FRAGMENTS.emblem.h);
   const columns = languages.map((lang) => ({ lang, metrics: columnMetrics(lang, scale) }));
   const placements: Placement[] = [];
-  const height = WIDE_PAD * 2 + emblemH;
+  const maxHeader =
+    columns.length === 2
+      ? Math.max(...columns.map(({ metrics }) => headerHeight(metrics, scale, showCountry)))
+      : headerHeight(columns[0].metrics, scale, showCountry);
+  const contentHeight = Math.max(emblemH, maxHeader);
+  const height = WIDE_PAD * 2 + contentHeight;
+  const emblemY = WIDE_PAD + (contentHeight - emblemH) / 2;
 
   if (columns.length === 2) {
     const [primary, secondary] = columns;
-    const maxHeader = Math.max(
-      ...columns.map(({ metrics }) => headerHeight(metrics, scale, showCountry)),
-    );
-    const stackTop = WIDE_PAD + Math.max(0, (emblemH - maxHeader) / 2);
+    const stackTop = WIDE_PAD + (contentHeight - maxHeader) / 2;
 
     const pad = spread ? 0 : WIDE_PAD;
     const width = spread
@@ -205,7 +215,7 @@ function composeWide(
       kind: "fragment",
       key: "emblem",
       x: emblemX,
-      y: WIDE_PAD,
+      y: emblemY,
       w: emblemW,
       h: emblemH,
     });
@@ -237,7 +247,7 @@ function composeWide(
 
   const only = columns[0];
   const stackHeight = headerHeight(only.metrics, scale, showCountry);
-  const stackTop = WIDE_PAD + Math.max(0, (emblemH - stackHeight) / 2);
+  const stackTop = WIDE_PAD + (contentHeight - stackHeight) / 2;
   const rtl = only.lang === "ar";
   const gap = spread ? WIDE_GAP + WIDE_SPREAD_SINGLE_GAP : WIDE_GAP;
   const columnX = rtl ? WIDE_PAD : WIDE_PAD + emblemW + gap;
@@ -248,7 +258,7 @@ function composeWide(
     kind: "fragment",
     key: "emblem",
     x: emblemX,
-    y: WIDE_PAD,
+    y: emblemY,
     w: emblemW,
     h: emblemH,
   });
@@ -270,10 +280,11 @@ function composeWide(
 function composeSquare(
   languages: readonly BrandLang[],
   showCountry: boolean,
+  emblemScale: number,
 ): { width: number; height: number; placements: Placement[] } {
   const emblem = FRAGMENTS.emblem;
-  const emblemW = emblem.w * SQUARE_SCALE;
-  const emblemH = emblem.h * SQUARE_SCALE;
+  const emblemW = emblem.w * SQUARE_SCALE * emblemScale;
+  const emblemH = emblem.h * SQUARE_SCALE * emblemScale;
   const columns = languages.map((lang) => ({ lang, metrics: columnMetrics(lang, SQUARE_SCALE) }));
   const placements: Placement[] = [];
 
@@ -394,9 +405,10 @@ function renderSvg(width: number, height: number, placements: Placement[]): stri
 
 function composeForOptions(options: OfficialLockupOptions) {
   const languages = getLogoLanguage(options.language).languages;
+  const emblemScale = normalizeEmblemScale(options.emblemScale);
   return options.shape === "square"
-    ? composeSquare(languages, options.showCountry)
-    : composeWide(languages, options.showCountry, options.shape === "wide");
+    ? composeSquare(languages, options.showCountry, emblemScale)
+    : composeWide(languages, options.showCountry, options.shape === "wide", emblemScale);
 }
 
 const LANG_BY_FRAGMENT: Partial<Record<FragmentKey, BrandLang>> = {
@@ -484,12 +496,13 @@ function createAsset(key: string, lockup: ComposedLockup): OfficialLockupAsset {
   };
 }
 
-const LOCKUP_REVISION = 2;
+const LOCKUP_REVISION = 3;
 const lockupAssets = new Map<string, OfficialLockupAsset>();
 
 /** Stable key used to know whether the loaded image matches the selected variant. */
 export function getOfficialLockupKey(options: OfficialLockupOptions): string {
-  return `official:v${LOCKUP_REVISION}:${options.shape}:${options.language}:${options.showCountry ? "country" : "plain"}`;
+  const emblemScale = normalizeEmblemScale(options.emblemScale);
+  return `official:v${LOCKUP_REVISION}:${options.shape}:${options.language}:${options.showCountry ? "country" : "plain"}:e${emblemScale.toFixed(2)}`;
 }
 
 export function getOfficialLockupAsset(options: OfficialLockupOptions): OfficialLockupAsset {

@@ -532,7 +532,7 @@ function drawOfficial(
   const logo = images.officialLockup;
   const maxTotal = height - 28;
 
-  const gapLogoAdminBase = square ? 30 : 12;
+  const gapLogoAdminBase = square ? 30 : 4;
   const gapAdminSchoolBase = square ? 42 : 34;
   const gapNoAdminSchoolBase = square ? 32 : 26;
 
@@ -548,6 +548,7 @@ function drawOfficial(
       shape: state.mode,
       language: state.logoLanguage,
       showCountry: state.showCountry,
+      emblemScale: state.emblemScale,
     });
     const logoLeft = cx - fitted.width / 2;
     const lockupBox: AdminLockupBox | undefined = square

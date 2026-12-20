@@ -107,6 +107,7 @@ export interface HeaderState {
   textScale: number;
   width: number;
   height: number;
+  emblemScale: number;
 }
 
 export function getBoard(state: Pick<HeaderState, "mode">): BoardSpec {
@@ -135,6 +136,7 @@ export function createDefaultState(): HeaderState {
     textScale: 1,
     width: board.baseWidth,
     height: board.baseHeight,
+    emblemScale: 1,
   };
 }
 
@@ -219,6 +221,7 @@ export function sanitizeState(raw: unknown): HeaderState {
     textScale: clampScale(candidate.textScale, base.textScale, 0.7, 1.3),
     width: dimensions.width,
     height: dimensions.height,
+    emblemScale: clampScale(candidate.emblemScale, base.emblemScale, 0.85, 1.15),
   };
 }
 
@@ -341,6 +344,7 @@ export function getCanvasSize(state: HeaderState): { width: number; height: numb
     shape: state.mode,
     language: state.logoLanguage,
     showCountry: state.showCountry,
+    emblemScale: state.emblemScale,
   });
   const margin = state.width * LOGO_ONLY_MARGIN_RATIO;
   const innerWidth = Math.max(1, state.width - margin * 2);
