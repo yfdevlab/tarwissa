@@ -83,7 +83,7 @@ export const DIMENSION_LIMITS = {
   maxHeight: 1400,
 } as const;
 
-export const STORAGE_KEY = "tarwissa:header:v4";
+export const STORAGE_KEY = "tarwissa:header:v5";
 
 export interface HeaderState {
   mode: HeaderMode;
@@ -103,7 +103,6 @@ export interface HeaderState {
   showAcademy: boolean;
   showDirectorate: boolean;
   showSchool: boolean;
-  logoScale: number;
   textScale: number;
   width: number;
   height: number;
@@ -133,7 +132,6 @@ export function createDefaultState(): HeaderState {
     showAcademy: true,
     showDirectorate: true,
     showSchool: true,
-    logoScale: 1,
     textScale: 1,
     width: board.baseWidth,
     height: board.baseHeight,
@@ -219,8 +217,7 @@ export function sanitizeState(raw: unknown): HeaderState {
         ? candidate.showDirectorate
         : base.showDirectorate,
     showSchool: typeof candidate.showSchool === "boolean" ? candidate.showSchool : base.showSchool,
-    logoScale: clampScale(candidate.logoScale, base.logoScale, 0.7, 1.3),
-    textScale: clampScale(candidate.textScale, base.textScale, 0.85, 1.2),
+    textScale: clampScale(candidate.textScale, base.textScale, 0.7, 1.3),
     width: dimensions.width,
     height: dimensions.height,
     transparent:
@@ -282,6 +279,19 @@ export function switchMode(state: HeaderState, mode: HeaderMode): HeaderState {
   if (state.mode === mode) return state;
   const board = BOARDS[mode];
   return { ...state, mode, width: board.baseWidth, height: board.baseHeight };
+}
+
+export function resizeWidth(state: HeaderState, width: number): HeaderState {
+  const board = BOARDS[state.mode];
+  const nextWidth = Math.round(clamp(width, DIMENSION_LIMITS.minWidth, DIMENSION_LIMITS.maxWidth));
+  const nextHeight = Math.round(
+    clamp(
+      (nextWidth * board.baseHeight) / board.baseWidth,
+      DIMENSION_LIMITS.minHeight,
+      DIMENSION_LIMITS.maxHeight,
+    ),
+  );
+  return { ...state, width: nextWidth, height: nextHeight };
 }
 
 export function switchLogoLanguage(state: HeaderState, logoLanguage: LogoLanguage): HeaderState {

@@ -35,8 +35,10 @@ A privacy-first web app that generates administrative letterhead headers (ترو
 ### Layout, export and privacy
 
 - **Mode selector inside «الهوية البصرية والنمط»:** three illustrated radio rows — «مربّع», «في الوسط», «عريض» — each with a one-line description. All three use the official theme; typography is fixed to Cairo + Noto Sans Tifinagh, and centered vs wide differ only in horizontal spacing.
-- **Logo size controls the whole header:** «حجم الشعار» scales the official lockup and the added academy/directorate/school lines together, while «حجم النصوص» in «الخط والحجم» adjusts the added text on its own.
-- **Artboards:** square 1700 × 640, centered 1700 × 520 and wide 1700 × 520, each with A4 print (2480 px wide) and web (1200 px wide) presets, plus free width/height inputs. Anything is rendered by uniform scale + centring, so non-preset dimensions never clip.
+- **Header size and content scale are separate controls:**
+  - **حجم الترويسة** (in «الهوية البصرية والنمط») merges the three presets (standard / A4 / web) with a simple width slider; height is derived automatically from the active mode's aspect ratio and shown read-only. Changing width or preset never alters font sizes or proportions.
+  - **حجم الشعار والنصوص** (in «الخط والحجم») scales the official lockup and the added academy/directorate/school lines together; the composition fits the board uniformly if needed.
+- **Artboards:** square 1700 × 640, centered 1700 × 520 and wide 1700 × 520, each with standard, A4 print (2480 px wide) and web (1200 px wide) presets, plus a width slider (800–3200 px) whose height updates automatically. Anything is rendered by uniform scale + centring, so non-preset dimensions never clip.
 - **Exports:** PNG (white or transparent), JPG (white forced, quality 0.94), and copy-PNG-to-clipboard, all generated at exact target pixels in the browser.
 - **Arabic RTL interface**, responsive from 320 px, keyboard-focusable controls, semantic labels, reduced-motion support and a horizontally pannable preview on phones.
 - **No backend, no uploads, no analytics.** State is saved in `localStorage` with a 180 ms debounce.
@@ -59,7 +61,7 @@ Requirements: Node.js 22.18+ (24/26 supported) and pnpm 12. Vite+ manages its ow
 pnpm install
 pnpm dev        # Vite dev server with the Cloudflare plugin
 pnpm check      # Oxfmt + Oxlint (type-aware) + TypeScript
-pnpm test       # 22 unit tests
+pnpm test       # 23 unit tests
 pnpm build      # type-check + production Build Output
 pnpm preview    # serve the built site in the Workers runtime
 ```
@@ -175,7 +177,7 @@ This is an independent tool and is **not affiliated with or endorsed by** the Mi
 ## Verification
 
 - `pnpm check` — formatting, type-aware lint and TypeScript pass with zero warnings.
-- `pnpm test` — 22 unit tests covering the 12/82 dataset, Arabic/French/Tifinagh line builders, the 30-lockup variant matrix, fragment counts, state sanitising, square/centered/wide mode switching, boards, geometry and export names.
-- Playwright (Chromium) end-to-end exercised on dev and production preview: the full three-level flow (section switch → simple input → extra edit editor, including auto-close and «نص مخصص» badges), all five language sets and all three modes (square / centered / wide), country toggle, dimensions/presets, transparent PNG + white JPG downloads, clipboard copy, reload persistence and reset. No console errors.
+- `pnpm test` — 23 unit tests covering the 12/82 dataset, Arabic/French/Tifinagh line builders, the 30-lockup variant matrix, fragment counts, state sanitising, square/centered/wide mode switching, width-driven auto-height resizing, boards, geometry and export names.
+- Playwright (Chromium) end-to-end exercised on dev and production preview: the full three-level flow (section switch → simple input → extra edit editor, including auto-close and «نص مخصص» badges), all five language sets and all three modes (square / centered / wide), country toggle, width slider + auto height, presets, content scale, transparent PNG + white JPG downloads, clipboard copy, reload persistence and reset. No console errors.
 - Visual checks at 1440, 1024, 820, 390 and 320 px; all layouts keep page width and export proper margins. Stress checks with the longest Casablanca names and 120 % text scale pass.
 - `pnpm deploy:dry-run` validates 39 Build Output assets.

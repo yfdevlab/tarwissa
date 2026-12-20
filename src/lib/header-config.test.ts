@@ -26,6 +26,7 @@ import {
   sanitizeState,
   selectDirectorate,
   selectRegion,
+  resizeWidth,
   switchLogoLanguage,
   switchMode,
 } from "./header-config";
@@ -131,7 +132,6 @@ describe("header state", () => {
     expect(state.width).toBe(1700);
     expect(state.height).toBe(520);
     expect(state.transparent).toBe(false);
-    expect(state.logoScale).toBe(1);
     expect(state.textScale).toBe(1);
     expect(state.school).toBe("ثانوية علال الفاسي التأهيلية");
     expect(state.schoolFr).toBe("");
@@ -227,6 +227,24 @@ describe("header state", () => {
     expect(wide.school).toBe("مدرسة الاختبار");
   });
 
+  it("resizes width and derives height automatically from the active board ratio", () => {
+    const wide = resizeWidth(createDefaultState(), 2000);
+    expect(wide.width).toBe(2000);
+    expect(wide.height).toBe(612);
+
+    const square = resizeWidth({ ...createDefaultState(), mode: "square" }, 2000);
+    expect(square.width).toBe(2000);
+    expect(square.height).toBe(753);
+
+    const clamped = resizeWidth(createDefaultState(), 99999);
+    expect(clamped.width).toBe(DIMENSION_LIMITS.maxWidth);
+    expect(clamped.height).toBe(Math.round((3200 * 520) / 1700));
+
+    const tiny = resizeWidth(createDefaultState(), 10);
+    expect(tiny.width).toBe(DIMENSION_LIMITS.minWidth);
+    expect(tiny.height).toBe(Math.round((800 * 520) / 1700));
+  });
+
   it("sanitizes hostile or outdated localStorage payloads", () => {
     const clean = sanitizeState({
       mode: "classic",
@@ -249,8 +267,7 @@ describe("header state", () => {
     expect(clean.directorateId).toBe(DEFAULT_DIRECTORATE_ID);
     expect(clean.width).toBe(DIMENSION_LIMITS.maxWidth);
     expect(clean.height).toBe(DIMENSION_LIMITS.minHeight);
-    expect(clean.textScale).toBe(1.2);
-    expect(clean.logoScale).toBe(1);
+    expect(clean.textScale).toBe(1.3);
     expect(clean.showAcademy).toBe(true);
     expect(clean.showDirectorate).toBe(true);
     expect(clean.showSchool).toBe(true);
@@ -266,7 +283,6 @@ describe("header state", () => {
       directorateId: "ifrane",
       width: 2000,
       height: 700,
-      logoScale: 1.2,
       textScale: 1.1,
       schoolFr: "Lycée Ifrane",
       showAcademy: false,

@@ -347,7 +347,6 @@ function buildOfficialAdminLayout(
 ): OfficialAdminLayout {
   const languages = getLogoLanguage(state.logoLanguage).languages;
   const gap = 9 * layoutScale;
-  const textScale = state.textScale * layoutScale;
 
   const twoLanguages = languages.length === 2;
   const stackForLanguage = (
@@ -377,7 +376,7 @@ function buildOfficialAdminLayout(
           maxWidth,
           maxLines,
         },
-        textScale,
+        layoutScale,
       );
       if (academy) {
         items.push({ ...academy, top: cursor });
@@ -400,7 +399,7 @@ function buildOfficialAdminLayout(
           maxWidth,
           maxLines,
         },
-        textScale,
+        layoutScale,
       );
       if (directorate) {
         items.push({ ...directorate, top: cursor });
@@ -471,7 +470,6 @@ function buildOfficialSchoolLayout(
 
   const items: LaidOutText[] = [];
   let cursor = 0;
-  const textScale = state.textScale * layoutScale;
 
   lines.forEach((line, index) => {
     const isPrimary = index === 0;
@@ -491,7 +489,7 @@ function buildOfficialSchoolLayout(
         lineHeight: 1.28,
         minScale: 0.42,
       },
-      textScale,
+      layoutScale,
     );
     if (!fittedItem) return;
     items.push({ ...fittedItem, top: cursor });
@@ -552,9 +550,9 @@ function drawOfficial(
     };
   };
 
-  let layout = measure(state.logoScale);
+  let layout = measure(state.textScale);
   for (let attempt = 0; attempt < 4 && layout.total > maxTotal; attempt += 1) {
-    const fittedScale = state.logoScale * (maxTotal / layout.total) ** (attempt + 1);
+    const fittedScale = state.textScale * (maxTotal / layout.total) ** (attempt + 1);
     layout = measure(fittedScale);
   }
   if (layout.total > maxTotal && layout.logoH > 120) {

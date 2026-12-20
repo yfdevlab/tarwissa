@@ -9,13 +9,14 @@ import { REGIONS, getDirectorate, linesFor, type Region } from "../data/educatio
 import {
   DIMENSION_LIMITS,
   MODE_ORDER,
-  clamp,
   getActivePreset,
   getBoard,
+  resizeWidth,
   type HeaderMode,
   type HeaderState,
 } from "../lib/header-config";
 import {
+  BackgroundIcon,
   BuildingIcon,
   CheckIcon,
   ChevronIcon,
@@ -23,7 +24,6 @@ import {
   PaletteIcon,
   PencilIcon,
   RotateIcon,
-  RulerIcon,
   SchoolIcon,
 } from "./Icons";
 
@@ -129,6 +129,7 @@ function RangeField({
   min,
   max,
   step = 1,
+  formatValue = (current) => `${Math.round(current)}%`,
   onChange,
 }: {
   id: string;
@@ -137,6 +138,7 @@ function RangeField({
   min: number;
   max: number;
   step?: number;
+  formatValue?: (value: number) => string;
   onChange: (value: number) => void;
 }) {
   const percent = Math.round(((value - min) / (max - min)) * 100);
@@ -145,7 +147,7 @@ function RangeField({
       <div className="range-head">
         <label htmlFor={id}>{label}</label>
         <output htmlFor={id} className="range-value" dir="ltr">
-          {Math.round(value)}%
+          {formatValue(value)}
         </output>
       </div>
       <input
@@ -159,61 +161,6 @@ function RangeField({
         style={{ "--range-progress": `${percent}%` } as CSSProperties}
         onChange={(event) => onChange(Number(event.target.value))}
       />
-    </div>
-  );
-}
-
-function DimensionField({
-  id,
-  label,
-  value,
-  min,
-  max,
-  onCommit,
-}: {
-  id: string;
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  onCommit: (value: number) => void;
-}) {
-  const [draft, setDraft] = useState(String(value));
-
-  const commit = () => {
-    const parsed = Number(draft);
-    if (draft.trim() === "" || !Number.isFinite(parsed)) {
-      setDraft(String(value));
-      return;
-    }
-    const next = Math.round(clamp(parsed, min, max));
-    setDraft(String(next));
-    if (next !== value) onCommit(next);
-  };
-
-  return (
-    <div className="field dimension-field">
-      <label className="field-label" htmlFor={id}>
-        {label}
-      </label>
-      <div className="input-unit">
-        <input
-          id={id}
-          className="input input-number"
-          type="number"
-          inputMode="numeric"
-          dir="ltr"
-          min={min}
-          max={max}
-          value={draft}
-          onChange={(event) => setDraft(event.target.value)}
-          onBlur={commit}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") event.currentTarget.blur();
-          }}
-        />
-        <span aria-hidden="true">px</span>
-      </div>
     </div>
   );
 }
@@ -794,18 +741,47 @@ export function ControlPanel({
           onChange={(showCountry) => onPatch({ showCountry })}
         />
 
+        <div className="field">
+          <span className="field-label">حجم الترويسة</span>
+          <div className="preset-grid" role="group" aria-label="مقاسات جاهزة">
+            {board.presets.map((preset) => {
+              const selected = activePreset?.id === preset.id;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  className={`preset-btn ${selected ? "is-selected" : ""}`}
+                  aria-pressed={selected}
+                  onClick={() => onPatch({ width: preset.width, height: preset.height })}
+                >
+                  <strong>{preset.label}</strong>
+                  <span dir="ltr">
+                    {preset.width} × {preset.height}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         <RangeField
-          id="logo-scale"
-          label="حجم الشعار"
-          value={state.logoScale * 100}
-          min={70}
-          max={130}
-          onChange={(value) => onPatch({ logoScale: value / 100 })}
+          id="width-slider"
+          label="عرض الترويسة"
+          value={state.width}
+          min={DIMENSION_LIMITS.minWidth}
+          max={DIMENSION_LIMITS.maxWidth}
+          step={10}
+          formatValue={(value) => `${Math.round(value)} px`}
+          onChange={(width) => onPatch(resizeWidth(state, width))}
         />
+        <div className="dimension-readout">
+          <span>الارتفاع (يتغيّر تلقائيًا)</span>
+          <strong dir="ltr">{state.height} px</strong>
+        </div>
         <p className="field-hint">
-          يضبط هذا المؤشر حجم الشعار وسطور الجهة والمؤسسة معًا. لضبط النصوص وحدها استعمل مؤشر «حجم
-          النصوص» في قسم «الخط والحجم». الشعار الرسمي مبني من مسارات SVG أصلية، لذلك يبقى حادًا في كل
-          المقاسات؛ أبقه كما هو دون إعادة تلوين أو تشويه.
+          اسحب مؤشر العرض أو اختر مقاسًا جاهزًا؛ يُحسب الارتفاع تلقائيًا للحفاظ على نسبة الترويسة. الشعار
+          الرسمي مبني من مسارات SVG أصلية، لذلك يبقى حادًا في كل المقاسات؛ أبقه كما هو دون إعادة
+          تلوين أو تشويه.
         </p>
       </SectionCard>
 
@@ -819,64 +795,25 @@ export function ControlPanel({
             <p>
               تُكتب سطور الجهة والمديرية والمؤسسة دائمًا بخط <bdi lang="en">Cairo</bdi> (الأقرب لخط
               الشعار الرسمي) وبتيفيناغ <bdi lang="en">Noto Sans Tifinagh</bdi>، بنفس الأسود والذهب
-              المستعملين في الشعار. يتغيّر حجم الخط فقط حسب النمط أو من المؤشر أدناه.
+              المستعملين في الشعار. يضبط المؤشر أدناه حجم الشعار الرسمي والسطور المضافة معًا.
             </p>
           </div>
         </div>
 
         <RangeField
           id="text-scale"
-          label="حجم النصوص"
+          label="حجم الشعار والنصوص"
           value={state.textScale * 100}
-          min={85}
-          max={120}
+          min={70}
+          max={130}
           onChange={(value) => onPatch({ textScale: value / 100 })}
         />
+        <p className="field-hint">
+          يضبط حجم الشعار الرسمي وسطور الجهة والمؤسسة معًا، ولا يتأثر بأبعاد الترويسة.
+        </p>
       </SectionCard>
 
-      <SectionCard step="05" title="المقاس والخلفية" icon={<RulerIcon size={18} />}>
-        <div className="preset-grid" role="group" aria-label="مقاسات جاهزة">
-          {board.presets.map((preset) => {
-            const selected = activePreset?.id === preset.id;
-            return (
-              <button
-                key={preset.id}
-                type="button"
-                className={`preset-btn ${selected ? "is-selected" : ""}`}
-                aria-pressed={selected}
-                onClick={() => onPatch({ width: preset.width, height: preset.height })}
-              >
-                <strong>{preset.label}</strong>
-                <span dir="ltr">
-                  {preset.width} × {preset.height}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <div className="field-grid field-grid--dims">
-          <DimensionField
-            key={`width-${state.width}`}
-            id="width-input"
-            label="العرض"
-            value={state.width}
-            min={DIMENSION_LIMITS.minWidth}
-            max={DIMENSION_LIMITS.maxWidth}
-            onCommit={(width) => onPatch({ width })}
-          />
-          <DimensionField
-            key={`height-${state.height}`}
-            id="height-input"
-            label="الارتفاع"
-            value={state.height}
-            min={DIMENSION_LIMITS.minHeight}
-            max={DIMENSION_LIMITS.maxHeight}
-            onCommit={(height) => onPatch({ height })}
-          />
-        </div>
-        <p className="field-hint">
-          إذا غيّرت النسبة، يبقى التصميم موحّدًا ويتوسّط تلقائيًا داخل المقاس المطلوب.
-        </p>
+      <SectionCard step="05" title="الخلفية" icon={<BackgroundIcon size={18} />}>
         <SwitchRow
           title="خلفية شفافة"
           description="مناسبة لـ Word والعروض. تُستبدل بخلفية بيضاء تلقائيًا عند تنزيل JPG."
