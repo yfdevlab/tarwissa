@@ -212,4 +212,4 @@ This is an independent tool and is **not affiliated with or endorsed by** the Mi
 
 ---
 
-Made by [YF Dev Lab](https://yfdevlab.com) — [yfdevlab.com](https://yfdevlab.com).
+Made by [YF Dev Lab](https://yfdevlab.com) — [yfdevlab.com](https://yfdevlab.com) · Contact us at [contact@yfdevlab.com](mailto:contact@yfdevlab.com).

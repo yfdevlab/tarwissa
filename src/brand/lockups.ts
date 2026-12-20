@@ -399,6 +399,57 @@ function composeForOptions(options: OfficialLockupOptions) {
     : composeWide(languages, options.showCountry, options.shape === "wide");
 }
 
+const LANG_BY_FRAGMENT: Partial<Record<FragmentKey, BrandLang>> = {
+  countryAr: "ar",
+  ministryAr: "ar",
+  countryFr: "fr",
+  ministryFr: "fr",
+  countryAm: "am",
+  ministryAm: "am",
+};
+
+export interface LockupColumnBox {
+  lang: BrandLang;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface OfficialLockupLayout {
+  width: number;
+  height: number;
+  columns: LockupColumnBox[];
+}
+
+/** Bounding boxes of each language column inside the composed lockup. */
+export function getOfficialLockupLayout(options: OfficialLockupOptions): OfficialLockupLayout {
+  const composed = composeForOptions(options);
+  const boxes = new Map<BrandLang, { minX: number; minY: number; maxX: number; maxY: number }>();
+  for (const placement of composed.placements) {
+    if (placement.kind !== "fragment") continue;
+    const lang = LANG_BY_FRAGMENT[placement.key];
+    if (!lang) continue;
+    const current = boxes.get(lang);
+    const minX = Math.min(current?.minX ?? Infinity, placement.x);
+    const minY = Math.min(current?.minY ?? Infinity, placement.y);
+    const maxX = Math.max(current?.maxX ?? -Infinity, placement.x + placement.w);
+    const maxY = Math.max(current?.maxY ?? -Infinity, placement.y + placement.h);
+    boxes.set(lang, { minX, minY, maxX, maxY });
+  }
+  return {
+    width: round(composed.width),
+    height: round(composed.height),
+    columns: [...boxes.entries()].map(([lang, box]) => ({
+      lang,
+      x: box.minX,
+      y: box.minY,
+      width: box.maxX - box.minX,
+      height: box.maxY - box.minY,
+    })),
+  };
+}
+
 export function getOfficialLockupDimensions(options: OfficialLockupOptions): {
   width: number;
   height: number;

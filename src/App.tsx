@@ -375,15 +375,16 @@ function App() {
             <span aria-hidden="true">·</span>
             <span>الهوية البصرية {MINISTRY.version}</span>
             <span aria-hidden="true">·</span>
-            <span>
-              صُنعت بعناية من طرف{" "}
+            <span dir="ltr">
+              Made by{" "}
               <a href="https://yfdevlab.com" target="_blank" rel="noreferrer noopener">
                 YF Dev Lab
               </a>{" "}
               —{" "}
-              <a href="https://yfdevlab.com" target="_blank" rel="noreferrer noopener" dir="ltr">
+              <a href="https://yfdevlab.com" target="_blank" rel="noreferrer noopener">
                 yfdevlab.com
-              </a>
+              </a>{" "}
+              · Contact us at <a href="mailto:contact@yfdevlab.com">contact@yfdevlab.com</a>
             </span>
           </p>
         </div>

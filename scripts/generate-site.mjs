@@ -10,6 +10,7 @@ const MEDIA = path.join(PUBLIC, "media");
 const SITE_URL = (process.env.SITE_URL || "https://tarwissa.workers.dev").replace(/\/+$/, "");
 const WIDTH = 1200;
 const FORCE = process.argv.includes("--force");
+const FORCE_REGIONS = FORCE || process.argv.includes("--force-regions");
 const SKIP_ASSETS = process.argv.includes("--skip-assets");
 const MANIFEST_PATH = path.join(MEDIA, "manifest.json");
 
@@ -88,6 +89,12 @@ const AUTHOR_ORG = {
   "@type": "Organization",
   name: "YF Dev Lab",
   url: "https://yfdevlab.com",
+  email: "contact@yfdevlab.com",
+  contactPoint: {
+    "@type": "ContactPoint",
+    email: "contact@yfdevlab.com",
+    contactType: "customer support",
+  },
 };
 
 const COMMON_KEYWORDS = [
@@ -248,7 +255,7 @@ function siteFooter() {
           <a href="/regions/">جميع الجهات والمديريات</a>
           <a href="/customize/">صانع الترويسة</a>
         </div>
-        <p class="footer-credit">صُنع بعناية من طرف <a href="https://yfdevlab.com" target="_blank" rel="noopener noreferrer">YF Dev Lab</a> — <a href="https://yfdevlab.com" target="_blank" rel="noopener noreferrer" dir="ltr">yfdevlab.com</a></p>
+        <p class="footer-credit">Made by <a href="https://yfdevlab.com" target="_blank" rel="noopener noreferrer">YF Dev Lab</a> — <a href="https://yfdevlab.com" target="_blank" rel="noopener noreferrer" dir="ltr">yfdevlab.com</a> · Contact us at <a href="mailto:contact@yfdevlab.com" dir="ltr">contact@yfdevlab.com</a></p>
         <p class="footer-keywords">كلمات مفتاحية: ترويسة، ترويسة مدرسية، ترويسة إدارية، ورق ممهر، رأس صفحة، شعار وزارة التربية الوطنية، أكاديمية جهوية، مديرية إقليمية، المغرب — En-tête administratif, papier à en-tête, en-tête scolaire, logo ministère de l'éducation nationale Maroc — School letterhead, official document header, Morocco ministry of education logo, Word header, PNG header, JPG header.</p>
       </div>
     </footer>`;
@@ -432,14 +439,14 @@ async function main() {
     siteData = await page.evaluate(() => window.__tarwissa.siteData());
   }
 
-  async function generateAsset(key, spec, baseDir, baseName) {
+  async function generateAsset(key, spec, baseDir, baseName, force = FORCE) {
     const dir = path.join(PUBLIC, baseDir);
     const pngPath = path.join(dir, `${baseName}.png`);
     const jpgPath = path.join(dir, `${baseName}.jpg`);
     const docxPath = path.join(dir, `${baseName}.docx`);
     const existing = manifest.variants[key];
     if (
-      !FORCE &&
+      !force &&
       existing &&
       fsSync.existsSync(pngPath) &&
       fsSync.existsSync(jpgPath) &&
@@ -506,6 +513,7 @@ async function main() {
           },
           `media/regions/${region.id}/${directorate.id}`,
           `${directorate.id}-${mode.id}-${lang.id}`,
+          FORCE_REGIONS,
         );
       }
     }

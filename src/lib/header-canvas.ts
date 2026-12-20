@@ -1,4 +1,5 @@
 import { getLogoLanguage, type BrandLang } from "../brand/languages";
+import { getOfficialLockupLayout } from "../brand/lockups";
 import { OFFICIAL_FONT, TIFINAGH_FONT } from "../data/ministry";
 import { BOARDS, getCanvasSize, isLogoOnly, type HeaderState } from "./header-config";
 
@@ -309,25 +310,25 @@ function regionalStyle(lang: BrandLang, square: boolean): RegionalStyle {
   const boost = square ? 1.07 : 1;
   if (lang === "ar") {
     return {
-      academySize: 30 * boost,
-      directorateSize: 25.5 * boost,
+      academySize: 28 * boost,
+      directorateSize: 23.5 * boost,
       stack: OFFICIAL_FONT.stack,
       direction: "rtl",
-      weights: [700, 600],
+      weights: [700, 500],
     };
   }
   if (lang === "fr") {
     return {
-      academySize: 28.5 * boost,
-      directorateSize: 24 * boost,
+      academySize: 26.5 * boost,
+      directorateSize: 22 * boost,
       stack: OFFICIAL_FONT.stack,
       direction: "ltr",
-      weights: [700, 600],
+      weights: [700, 500],
     };
   }
   return {
-    academySize: 26.5 * boost,
-    directorateSize: 23.5 * boost,
+    academySize: 25.5 * boost,
+    directorateSize: 22.5 * boost,
     stack: TIFINAGH_FONT.stack,
     direction: "ltr",
     weights: [400, 400],
@@ -339,11 +340,17 @@ interface OfficialAdminLayout {
   height: number;
 }
 
+interface AdminLockupBox {
+  width: number;
+  columns: { lang: BrandLang; x: number; width: number }[];
+}
+
 function buildOfficialAdminLayout(
   ctx: CanvasRenderingContext2D,
   state: HeaderState,
   square: boolean,
   layoutScale: number,
+  lockup?: AdminLockupBox,
 ): OfficialAdminLayout {
   const languages = getLogoLanguage(state.logoLanguage).languages;
   const gap = 9 * layoutScale;
@@ -412,13 +419,27 @@ function buildOfficialAdminLayout(
 
   if (twoLanguages) {
     const [primary, secondary] = languages;
+    const primaryBox = lockup?.columns.find((column) => column.lang === primary);
+    const secondaryBox = lockup?.columns.find((column) => column.lang === secondary);
+    if (primaryBox && secondaryBox) {
+      const right = stackForLanguage(
+        primary,
+        primaryBox.x + primaryBox.width,
+        primaryBox.width,
+        "right",
+      );
+      const left = stackForLanguage(secondary, secondaryBox.x, secondaryBox.width, "left");
+      const height = Math.max(right.height, left.height);
+      return { items: [...right.items, ...left.items], height };
+    }
     const right = stackForLanguage(primary, 1630, 740, "right");
     const left = stackForLanguage(secondary, 70, 740, "left");
     const height = Math.max(right.height, left.height);
     return { items: [...right.items, ...left.items], height };
   }
 
-  return stackForLanguage(languages[0], CANVAS_WIDTH / 2, 1540, "center");
+  const maxWidth = lockup ? Math.min(1540, lockup.width) : 1540;
+  return stackForLanguage(languages[0], CANVAS_WIDTH / 2, maxWidth, "center");
 }
 
 interface SchoolLine {
@@ -511,7 +532,7 @@ function drawOfficial(
   const logo = images.officialLockup;
   const maxTotal = height - 28;
 
-  const gapLogoAdminBase = square ? 30 : 22;
+  const gapLogoAdminBase = square ? 30 : 12;
   const gapAdminSchoolBase = square ? 42 : 34;
   const gapNoAdminSchoolBase = square ? 32 : 26;
 
@@ -523,7 +544,23 @@ function drawOfficial(
         : Math.min(1160 * scale, 1400);
     const maxH = square ? Math.min(400 * scale, 420) : Math.min(252 * scale, 280);
     const fitted = containSize(logo.naturalWidth, logo.naturalHeight, maxW, maxH);
-    const admin = buildOfficialAdminLayout(ctx, state, square, scale);
+    const lockupLayout = getOfficialLockupLayout({
+      shape: state.mode,
+      language: state.logoLanguage,
+      showCountry: state.showCountry,
+    });
+    const logoLeft = cx - fitted.width / 2;
+    const lockupBox: AdminLockupBox | undefined = square
+      ? undefined
+      : {
+          width: fitted.width,
+          columns: lockupLayout.columns.map((column) => ({
+            lang: column.lang,
+            x: logoLeft + (column.x / lockupLayout.width) * fitted.width,
+            width: (column.width / lockupLayout.width) * fitted.width,
+          })),
+        };
+    const admin = buildOfficialAdminLayout(ctx, state, square, scale, lockupBox);
     const school = buildOfficialSchoolLayout(ctx, state, square, scale);
     const hasAdmin = admin.items.length > 0;
     const hasSchool = school.items.length > 0;
