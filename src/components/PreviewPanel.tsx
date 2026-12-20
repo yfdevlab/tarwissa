@@ -1,0 +1,192 @@
+import { useEffect, useRef, useState } from "react";
+import type { Region } from "../data/education";
+import { LAYOUTS, type HeaderState } from "../lib/header-config";
+import { drawHeader, ensureHeaderFonts, type BrandImages } from "../lib/header-canvas";
+import { AlertIcon, CopyIcon, DownloadIcon, RotateIcon, ShieldIcon, SpinnerIcon } from "./Icons";
+
+export type ExportKind = "png" | "jpg" | "copy";
+
+interface PreviewPanelProps {
+  state: HeaderState;
+  region: Region;
+  images: BrandImages | null;
+  brandError: boolean;
+  logoBusy: boolean;
+  busy: ExportKind | null;
+  onExport: (format: "png" | "jpg") => void;
+  onCopy: () => void;
+  onRetryBrand: () => void;
+}
+
+export function PreviewPanel({
+  state,
+  region,
+  images,
+  brandError,
+  logoBusy,
+  busy,
+  onExport,
+  onCopy,
+  onRetryBrand,
+}: PreviewPanelProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [drawError, setDrawError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const scroller = scrollRef.current;
+    if (!scroller) return;
+    const center = () => {
+      const overflow = scroller.scrollWidth - scroller.clientWidth;
+      scroller.scrollLeft = overflow > 0 ? overflow / 2 : 0;
+    };
+    center();
+    const observer = new ResizeObserver(center);
+    observer.observe(scroller);
+    return () => observer.disconnect();
+  }, [state.width, state.height, state.layout]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !images) return;
+    let cancelled = false;
+
+    const paint = async () => {
+      try {
+        await ensureHeaderFonts(state.fontKey);
+        if (cancelled) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("متصفحك لا يدعم الرسم بالـ Canvas.");
+        if (canvas.width !== state.width) canvas.width = state.width;
+        if (canvas.height !== state.height) canvas.height = state.height;
+        drawHeader(ctx, state, images);
+        if (!cancelled) setDrawError(null);
+      } catch (error) {
+        if (!cancelled) {
+          setDrawError(error instanceof Error ? error.message : "تعذّر رسم المعاينة.");
+        }
+      }
+    };
+
+    void paint();
+    return () => {
+      cancelled = true;
+    };
+  }, [state, images]);
+
+  const exporting = busy !== null;
+  const controlsDisabled = exporting || logoBusy || !images || brandError || Boolean(drawError);
+  const overlayMessage = brandError
+    ? "تعذّر تحميل الهوية البصرية."
+    : drawError
+      ? drawError
+      : !images
+        ? "جارٍ تحميل الهوية البصرية…"
+        : logoBusy
+          ? "جارٍ تحميل الشعار…"
+          : null;
+
+  return (
+    <section className="preview-panel" aria-label="معاينة الترويسة والتصدير">
+      <div className="preview-head">
+        <div>
+          <h2 className="preview-title">
+            <span className="live-dot" aria-hidden="true" />
+            المعاينة المباشرة
+          </h2>
+          <p className="preview-sub">تتحدّث تلقائيًا مع كل تعديل.</p>
+        </div>
+        <div className="preview-meta" aria-label="معلومات الملف">
+          <span className="meta-chip" dir="ltr">
+            {state.width} × {state.height} px
+          </span>
+          <span className="meta-chip meta-chip--accent">{LAYOUTS[state.layout].label}</span>
+        </div>
+      </div>
+
+      <div className={`canvas-stage ${state.transparent ? "is-transparent" : ""}`}>
+        <div className="canvas-scroll" ref={scrollRef}>
+          <div className="canvas-paper" style={{ aspectRatio: `${state.width} / ${state.height}` }}>
+            <canvas
+              ref={canvasRef}
+              width={state.width}
+              height={state.height}
+              role="img"
+              aria-label={`معاينة ترويسة ${state.school.trim() || `جهة ${region.nameAr}`}`}
+            />
+          </div>
+        </div>
+
+        {overlayMessage ? (
+          <div className="canvas-overlay" role="status">
+            {brandError || drawError ? (
+              <>
+                <AlertIcon size={22} />
+                <span>{overlayMessage}</span>
+                {brandError ? (
+                  <button type="button" className="btn btn-soft btn-small" onClick={onRetryBrand}>
+                    <RotateIcon size={15} />
+                    إعادة المحاولة
+                  </button>
+                ) : null}
+              </>
+            ) : (
+              <>
+                <SpinnerIcon size={20} />
+                <span>{overlayMessage}</span>
+              </>
+            )}
+          </div>
+        ) : null}
+      </div>
+
+      <p className="mobile-pan-hint">
+        <span aria-hidden="true">↔</span>
+        اسحب المعاينة أفقيًا لرؤية التفاصيل عن قرب.
+      </p>
+
+      <div className="export-bar" aria-busy={exporting}>
+        <button
+          type="button"
+          className="btn btn-primary export-primary"
+          onClick={() => onExport("png")}
+          disabled={controlsDisabled}
+        >
+          {busy === "png" ? <SpinnerIcon size={19} /> : <DownloadIcon size={19} />}
+          {busy === "png" ? "جارٍ تجهيز PNG…" : "تنزيل PNG"}
+          <span className="btn-tag" dir="ltr">
+            {state.transparent ? "شفاف" : "أبيض"}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={() => onExport("jpg")}
+          disabled={controlsDisabled}
+        >
+          {busy === "jpg" ? <SpinnerIcon size={18} /> : <DownloadIcon size={18} />}
+          {busy === "jpg" ? "جارٍ التجهيز…" : "تنزيل JPG"}
+        </button>
+
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={onCopy}
+          disabled={controlsDisabled}
+          title="نسخ الصورة بصيغة PNG إلى الحافظة"
+        >
+          {busy === "copy" ? <SpinnerIcon size={18} /> : <CopyIcon size={18} />}
+          {busy === "copy" ? "جارٍ النسخ…" : "نسخ الصورة"}
+        </button>
+      </div>
+
+      <p className="preview-footnote">
+        <ShieldIcon size={16} />
+        <span>
+          تُرسم الترويسة وتُصدَّر داخل متصفحك مباشرة؛ لا يُرفع شعارك ولا بيانات مؤسستك إلى أي خادم.
+        </span>
+      </p>
+    </section>
+  );
+}
