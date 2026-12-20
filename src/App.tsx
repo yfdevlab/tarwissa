@@ -18,6 +18,7 @@ import { MINISTRY } from "./data/ministry";
 import {
   buildExportFilename,
   createDefaultState,
+  getCanvasSize,
   loadState,
   saveState,
   selectDirectorate,
@@ -27,6 +28,7 @@ import {
   type HeaderMode,
   type HeaderState,
 } from "./lib/header-config";
+import { createDocxBlob } from "./lib/docx";
 import {
   canCopyImageToClipboard,
   copyPngToClipboard,
@@ -178,6 +180,26 @@ function App() {
     }
   };
 
+  const handleExportDocx = async () => {
+    if (busy) return;
+    setBusy("docx");
+    try {
+      const pngBlob = await renderHeaderBlob(state, readyImages(), "png");
+      const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
+      const { width, height } = getCanvasSize(state);
+      const blob = createDocxBlob(pngBytes, width, height, {
+        inWordHeader: state.wordInHeader,
+        rtlBody: true,
+      });
+      downloadBlob(blob, buildExportFilename(state, region, "docx"));
+      notify("success", "تم تنزيل ملف Word (.docx) مع الترويسة.");
+    } catch (error) {
+      notify("error", errorMessage(error));
+    } finally {
+      setBusy(null);
+    }
+  };
+
   const handleCopy = async () => {
     if (busy) return;
     setBusy("copy");
@@ -287,6 +309,9 @@ function App() {
             }}
             onCopy={() => {
               void handleCopy();
+            }}
+            onExportDocx={() => {
+              void handleExportDocx();
             }}
             onRetry={() => {
               setAssetError(null);

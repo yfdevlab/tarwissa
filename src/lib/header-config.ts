@@ -108,6 +108,7 @@ export interface HeaderState {
   width: number;
   height: number;
   transparent: boolean;
+  wordInHeader: boolean;
 }
 
 export function getBoard(state: Pick<HeaderState, "mode">): BoardSpec {
@@ -137,6 +138,7 @@ export function createDefaultState(): HeaderState {
     width: board.baseWidth,
     height: board.baseHeight,
     transparent: false,
+    wordInHeader: false,
   };
 }
 
@@ -223,6 +225,8 @@ export function sanitizeState(raw: unknown): HeaderState {
     height: dimensions.height,
     transparent:
       typeof candidate.transparent === "boolean" ? candidate.transparent : base.transparent,
+    wordInHeader:
+      typeof candidate.wordInHeader === "boolean" ? candidate.wordInHeader : base.wordInHeader,
   };
 }
 
@@ -366,7 +370,7 @@ function sanitizeFilenamePart(input: string): string {
 export function buildExportFilename(
   state: HeaderState,
   region: Region,
-  extension: "png" | "jpg",
+  extension: "png" | "jpg" | "docx",
 ): string {
   const schoolName =
     state.logoLanguage === "fr"

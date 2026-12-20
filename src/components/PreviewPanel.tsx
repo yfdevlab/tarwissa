@@ -2,9 +2,17 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Region } from "../data/education";
 import { getBoard, getCanvasSize, type HeaderState } from "../lib/header-config";
 import { drawHeader, ensureHeaderFonts, type BrandImages } from "../lib/header-canvas";
-import { AlertIcon, CopyIcon, DownloadIcon, RotateIcon, ShieldIcon, SpinnerIcon } from "./Icons";
+import {
+  AlertIcon,
+  CopyIcon,
+  DownloadIcon,
+  FileTextIcon,
+  RotateIcon,
+  ShieldIcon,
+  SpinnerIcon,
+} from "./Icons";
 
-export type ExportKind = "png" | "jpg" | "copy";
+export type ExportKind = "png" | "jpg" | "copy" | "docx";
 
 interface PreviewPanelProps {
   state: HeaderState;
@@ -15,6 +23,7 @@ interface PreviewPanelProps {
   busy: ExportKind | null;
   onExport: (format: "png" | "jpg") => void;
   onCopy: () => void;
+  onExportDocx: () => void;
   onRetry: () => void;
 }
 
@@ -27,6 +36,7 @@ export function PreviewPanel({
   busy,
   onExport,
   onCopy,
+  onExportDocx,
   onRetry,
 }: PreviewPanelProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -111,22 +121,35 @@ export function PreviewPanel({
 
       <div className={`canvas-stage ${state.transparent ? "is-transparent" : ""}`}>
         <div className="canvas-scroll" ref={scrollRef}>
-          <div
-            className={`canvas-paper ${previewRatio >= 1.5 ? "is-wide" : "is-tall"}`}
-            style={
-              {
-                aspectRatio: `${canvasSize.width} / ${canvasSize.height}`,
-                "--preview-ratio": previewRatio,
-              } as CSSProperties
-            }
-          >
-            <canvas
-              ref={canvasRef}
-              width={canvasSize.width}
-              height={canvasSize.height}
-              role="img"
-              aria-label={`معاينة ترويسة ${state.school.trim() || `جهة ${region.nameAr}`}`}
-            />
+          <div className="document-sheet">
+            <div
+              className={`canvas-paper ${previewRatio >= 1.5 ? "is-wide" : "is-tall"}`}
+              style={
+                {
+                  aspectRatio: `${canvasSize.width} / ${canvasSize.height}`,
+                  "--preview-ratio": previewRatio,
+                } as CSSProperties
+              }
+            >
+              <canvas
+                ref={canvasRef}
+                width={canvasSize.width}
+                height={canvasSize.height}
+                role="img"
+                aria-label={`معاينة ترويسة ${state.school.trim() || `جهة ${region.nameAr}`}`}
+              />
+            </div>
+            <div className="mock-doc-body" aria-hidden="true">
+              <div className="mock-meta-row">
+                <span className="mock-bar" />
+                <span className="mock-bar" />
+              </div>
+              <div className="mock-title-bar" />
+              <div className="mock-line" />
+              <div className="mock-line" />
+              <div className="mock-line med" />
+              <div className="mock-line short-mid" />
+            </div>
           </div>
         </div>
 
@@ -191,6 +214,20 @@ export function PreviewPanel({
         >
           {busy === "copy" ? <SpinnerIcon size={18} /> : <CopyIcon size={18} />}
           {busy === "copy" ? "جارٍ النسخ…" : "نسخ الصورة"}
+        </button>
+
+        <button
+          type="button"
+          className="btn btn-word export-word"
+          onClick={onExportDocx}
+          disabled={controlsDisabled}
+          title="تنزيل مستند Word جاهزًا للكتابة"
+        >
+          {busy === "docx" ? <SpinnerIcon size={18} /> : <FileTextIcon size={18} />}
+          {busy === "docx" ? "جارٍ تجهيز Word…" : "تنزيل Word"}
+          <span className="btn-tag" dir="ltr">
+            .docx
+          </span>
         </button>
       </div>
 

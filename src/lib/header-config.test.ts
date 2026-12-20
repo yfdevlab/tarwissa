@@ -135,6 +135,7 @@ describe("header state", () => {
     expect(state.width).toBe(1700);
     expect(state.height).toBe(520);
     expect(state.transparent).toBe(false);
+    expect(state.wordInHeader).toBe(false);
     expect(state.textScale).toBe(1);
     expect(state.school).toBe("ثانوية علال الفاسي التأهيلية");
     expect(state.schoolFr).toBe("");
@@ -308,6 +309,7 @@ describe("header state", () => {
     expect(clean.width).toBe(DIMENSION_LIMITS.maxWidth);
     expect(clean.height).toBe(DIMENSION_LIMITS.minHeight);
     expect(clean.textScale).toBe(1.3);
+    expect(clean.wordInHeader).toBe(false);
     expect(clean.showAcademy).toBe(true);
     expect(clean.showDirectorate).toBe(true);
     expect(clean.showSchool).toBe(true);
@@ -428,6 +430,9 @@ describe("canvas geometry and export names", () => {
       "png",
     );
     expect(french).toBe("ترويسة-Lycée-Al-Fassi-2480x759.png");
+
+    const word = buildExportFilename(base, getRegion("souss-massa"), "docx");
+    expect(word).toBe("ترويسة-ثانوية-علال-الفاسي-التأهيلية-2480x759.docx");
 
     const amazigh = buildExportFilename(
       { ...base, logoLanguage: "am", school: "ثانوية", schoolTif: "  ⵜⴰⵏⴰⵡⴰⵢⵜ  " },

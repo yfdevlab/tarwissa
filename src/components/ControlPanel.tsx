@@ -829,12 +829,18 @@ export function ControlPanel({
         </p>
       </SectionCard>
 
-      <SectionCard step="05" title="الخلفية" icon={<BackgroundIcon size={18} />}>
+      <SectionCard step="05" title="الخلفية والتصدير" icon={<BackgroundIcon size={18} />}>
         <SwitchRow
           title="خلفية شفافة"
           description="مناسبة لـ Word والعروض. تُستبدل بخلفية بيضاء تلقائيًا عند تنزيل JPG."
           checked={state.transparent}
           onChange={(transparent) => onPatch({ transparent })}
+        />
+        <SwitchRow
+          title="وضع الترويسة داخل رأس صفحة Word"
+          description="عند التفعيل تُدرج الصورة في رأس الصفحة (Header) داخل ملف Word بدل أعلى المستند."
+          checked={state.wordInHeader}
+          onChange={(wordInHeader) => onPatch({ wordInHeader })}
         />
       </SectionCard>
     </aside>
