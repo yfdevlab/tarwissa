@@ -209,3 +209,7 @@ This is an independent tool and is **not affiliated with or endorsed by** the Mi
 - Playwright (Chromium) end-to-end exercised on dev and production preview: the full three-level flow (section switch → simple input → extra edit editor, including auto-close and «نص مخصص» badges), all five language sets and all three modes (square / centered / wide), country toggle, width slider + auto height, presets, logo-only square crop, content scale, white PNG/JPG downloads, Word (.docx) download, clipboard copy, reload persistence and reset. The static SEO site is also tested: landing, `/logos/` (9 variants), `/regions/` (82 links), a regional page (5 variants: wide AR+FR/AR+AM, centered AR/FR/AM only), all images loading, PNG/JPG/DOCX downloads, canonical/keywords/JSON-LD, and `/customize/` app + school example chips. No console errors.
 - Visual checks at 1440, 1024, 820, 390 and 320 px; all layouts keep page width and export proper margins. Stress checks with the longest Casablanca names and 120 % text scale pass.
 - `pnpm deploy:dry-run` validates 39 Build Output assets.
+
+---
+
+Made by [YF Dev Lab](https://yfdevlab.com) — [yfdevlab.com](https://yfdevlab.com).

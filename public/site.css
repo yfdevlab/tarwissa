@@ -835,6 +835,19 @@ main {
   font-size: 12px;
 }
 
+.footer-credit {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.footer-credit a {
+  color: var(--green-deep);
+  font-weight: 600;
+}
+
 .footer-keywords {
   grid-column: 1 / -1;
   padding-top: 14px;

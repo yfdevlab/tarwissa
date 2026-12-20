@@ -84,6 +84,12 @@ const REGIONAL_VARIANTS = [
   { mode: MODES.find((mode) => mode.id === "centered"), lang: AM_ONLY_LANG },
 ];
 
+const AUTHOR_ORG = {
+  "@type": "Organization",
+  name: "YF Dev Lab",
+  url: "https://yfdevlab.com",
+};
+
 const COMMON_KEYWORDS = [
   "ترويسة",
   "ترويسة إدارية",
@@ -242,6 +248,7 @@ function siteFooter() {
           <a href="/regions/">جميع الجهات والمديريات</a>
           <a href="/customize/">صانع الترويسة</a>
         </div>
+        <p class="footer-credit">صُنع بعناية من طرف <a href="https://yfdevlab.com" target="_blank" rel="noopener noreferrer">YF Dev Lab</a> — <a href="https://yfdevlab.com" target="_blank" rel="noopener noreferrer" dir="ltr">yfdevlab.com</a></p>
         <p class="footer-keywords">كلمات مفتاحية: ترويسة، ترويسة مدرسية، ترويسة إدارية، ورق ممهر، رأس صفحة، شعار وزارة التربية الوطنية، أكاديمية جهوية، مديرية إقليمية، المغرب — En-tête administratif, papier à en-tête, en-tête scolaire, logo ministère de l'éducation nationale Maroc — School letterhead, official document header, Morocco ministry of education logo, Word header, PNG header, JPG header.</p>
       </div>
     </footer>`;
@@ -574,6 +581,8 @@ async function main() {
           "@type": "WebPage",
           name: "شعارات وترويسات الوزارة الرسمية جاهزة للتحميل",
           url: siteUrl("/logos/"),
+          creator: AUTHOR_ORG,
+          publisher: AUTHOR_ORG,
           inLanguage: "ar",
           description:
             "صفحة تحميل شعار وزارة التربية الوطنية المغربية الرسمي وترويسات الوزارة بصيغ PNG و JPG و Word.",
@@ -841,6 +850,8 @@ async function main() {
           "@type": "CollectionPage",
           name: "جميع ترويسات الجهات والمديريات بالمغرب",
           url: siteUrl("/regions/"),
+          creator: AUTHOR_ORG,
+          publisher: AUTHOR_ORG,
           inLanguage: "ar",
           description:
             "دليل ترويسات الجهات والمديريات الإقليمية بالمغرب مع روابط التحميل بصيغ PNG و JPG و Word.",
@@ -971,6 +982,8 @@ async function main() {
         name: "ترويسة — Tarwissa",
         url: siteUrl("/"),
         inLanguage: ["ar", "fr", "en"],
+        creator: AUTHOR_ORG,
+        publisher: AUTHOR_ORG,
         description: landingDescription,
         keywords: uniqueKeywords(COMMON_KEYWORDS).join(", "),
       },
@@ -978,6 +991,8 @@ async function main() {
         "@type": "WebPage",
         name: landingTitle,
         url: siteUrl("/"),
+        creator: AUTHOR_ORG,
+        publisher: AUTHOR_ORG,
         inLanguage: "ar",
         description: landingDescription,
         primaryImageOfPage: {
