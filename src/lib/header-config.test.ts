@@ -29,6 +29,7 @@ import {
   selectDirectorate,
   selectRegion,
   resizeWidth,
+  setTextScale,
   switchLogoLanguage,
   switchMode,
 } from "./header-config";
@@ -251,22 +252,37 @@ describe("header state", () => {
     expect(withSchool).toEqual({ width: 1700, height: 640 });
   });
 
-  it("resizes width and derives height automatically from the active board ratio", () => {
+  it("resizes width without touching height", () => {
     const wide = resizeWidth(createDefaultState(), 2000);
     expect(wide.width).toBe(2000);
-    expect(wide.height).toBe(612);
+    expect(wide.height).toBe(520);
 
-    const square = resizeWidth({ ...createDefaultState(), mode: "square" }, 2000);
+    const squareState = switchMode(createDefaultState(), "square");
+    const square = resizeWidth(squareState, 2000);
     expect(square.width).toBe(2000);
-    expect(square.height).toBe(753);
+    expect(square.height).toBe(640);
 
     const clamped = resizeWidth(createDefaultState(), 99999);
     expect(clamped.width).toBe(DIMENSION_LIMITS.maxWidth);
-    expect(clamped.height).toBe(Math.round((3200 * 520) / 1700));
+    expect(clamped.height).toBe(520);
 
     const tiny = resizeWidth(createDefaultState(), 10);
     expect(tiny.width).toBe(DIMENSION_LIMITS.minWidth);
-    expect(tiny.height).toBe(Math.round((800 * 520) / 1700));
+    expect(tiny.height).toBe(520);
+  });
+
+  it("scales height with the content/font scale, clamped to limits", () => {
+    const larger = setTextScale(createDefaultState(), 1.3);
+    expect(larger.textScale).toBe(1.3);
+    expect(larger.height).toBe(676);
+
+    const smaller = setTextScale(createDefaultState(), 0.7);
+    expect(smaller.textScale).toBe(0.7);
+    expect(smaller.height).toBe(364);
+
+    const clamped = setTextScale(createDefaultState(), 99);
+    expect(clamped.textScale).toBe(1.3);
+    expect(clamped.height).toBe(676);
   });
 
   it("sanitizes hostile or outdated localStorage payloads", () => {

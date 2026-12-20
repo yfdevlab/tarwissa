@@ -1,12 +1,6 @@
 import { getLogoLanguage, type BrandLang } from "../brand/languages";
 import { OFFICIAL_FONT, TIFINAGH_FONT } from "../data/ministry";
-import {
-  BOARDS,
-  computeGeometry,
-  getCanvasSize,
-  isLogoOnly,
-  type HeaderState,
-} from "./header-config";
+import { BOARDS, getCanvasSize, isLogoOnly, type HeaderState } from "./header-config";
 
 const GREEN_DEEP = "#0b3d29";
 const GOLD = "#ad854d";
@@ -650,10 +644,14 @@ export function drawHeader(
     return;
   }
 
-  const geometry = computeGeometry(width, height, state.mode);
+  const board = BOARDS[state.mode];
+  const referenceHeight = height / state.textScale;
+  const scale = Math.min(width / board.baseWidth, referenceHeight / board.baseHeight);
+  const offsetX = (width - board.baseWidth * scale) / 2;
+  const offsetY = (height - board.baseHeight * scale) / 2;
   ctx.save();
-  ctx.translate(geometry.offsetX, geometry.offsetY);
-  ctx.scale(geometry.scale, geometry.scale);
+  ctx.translate(offsetX, offsetY);
+  ctx.scale(scale, scale);
   drawOfficial(ctx, state, images);
   ctx.restore();
 }

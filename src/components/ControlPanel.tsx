@@ -14,6 +14,7 @@ import {
   getCanvasSize,
   isLogoOnly,
   resizeWidth,
+  setTextScale,
   type HeaderMode,
   type HeaderState,
 } from "../lib/header-config";
@@ -697,13 +698,13 @@ export function ControlPanel({
           onChange={(width) => onPatch(resizeWidth(state, width))}
         />
         <div className="dimension-readout">
-          <span>الارتفاع (يتغيّر تلقائيًا)</span>
+          <span>{logoOnly ? "الارتفاع (يتغيّر تلقائيًا)" : "الارتفاع"}</span>
           <strong dir="ltr">{canvasSize.height} px</strong>
         </div>
         <p className="field-hint">
           {logoOnly
             ? "كل السطور مخفية، لذا تُقصّ الصورة حول الشعار الرسمي فقط بنسبة شكله. أعد إظهار أي سطر من القسمين 02 أو 03 للعودة إلى مقاس الترويسة الكامل."
-            : "اسحب مؤشر العرض أو اختر مقاسًا جاهزًا؛ يُحسب الارتفاع تلقائيًا للحفاظ على نسبة الترويسة."}{" "}
+            : "اسحب مؤشر العرض أو اختر مقاسًا جاهزًا؛ تغيير العرض لا يغيّر الارتفاع. يتغيّر الارتفاع مع حجم الشعار والنصوص."}{" "}
           الشعار الرسمي مبني من مسارات SVG أصلية، لذلك يبقى حادًا في كل المقاسات؛ أبقه كما هو دون
           إعادة تلوين أو تشويه.
         </p>
@@ -820,10 +821,11 @@ export function ControlPanel({
           value={state.textScale * 100}
           min={70}
           max={130}
-          onChange={(value) => onPatch({ textScale: value / 100 })}
+          onChange={(value) => onPatch(setTextScale(state, value / 100))}
         />
         <p className="field-hint">
-          يضبط حجم الشعار الرسمي وسطور الجهة والمؤسسة معًا، ولا يتأثر بأبعاد الترويسة.
+          يضبط حجم الشعار الرسمي وسطور الجهة والمؤسسة معًا؛ يتغيّر ارتفاع الصورة معه، بينما يبقى العرض
+          كما هو.
         </p>
       </SectionCard>
 

@@ -283,16 +283,19 @@ export function switchMode(state: HeaderState, mode: HeaderMode): HeaderState {
 }
 
 export function resizeWidth(state: HeaderState, width: number): HeaderState {
-  const board = BOARDS[state.mode];
-  const nextWidth = Math.round(clamp(width, DIMENSION_LIMITS.minWidth, DIMENSION_LIMITS.maxWidth));
+  return {
+    ...state,
+    width: Math.round(clamp(width, DIMENSION_LIMITS.minWidth, DIMENSION_LIMITS.maxWidth)),
+  };
+}
+
+export function setTextScale(state: HeaderState, textScale: number): HeaderState {
+  const nextScale = clamp(textScale, 0.7, 1.3);
+  const ratio = nextScale / state.textScale;
   const nextHeight = Math.round(
-    clamp(
-      (nextWidth * board.baseHeight) / board.baseWidth,
-      DIMENSION_LIMITS.minHeight,
-      DIMENSION_LIMITS.maxHeight,
-    ),
+    clamp(state.height * ratio, DIMENSION_LIMITS.minHeight, DIMENSION_LIMITS.maxHeight),
   );
-  return { ...state, width: nextWidth, height: nextHeight };
+  return { ...state, textScale: nextScale, height: nextHeight };
 }
 
 export function switchLogoLanguage(state: HeaderState, logoLanguage: LogoLanguage): HeaderState {
