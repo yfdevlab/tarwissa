@@ -34,7 +34,7 @@ A privacy-first web app that generates administrative letterhead headers (ترو
 
 ### Layout, export and privacy
 
-- **Mode selector inside «الهوية البصرية والنمط»:** three illustrated radio rows — «مربّع», «في الوسط», «عريض» — each with a one-line description. All three use the official theme; typography is fixed to Cairo + Noto Sans Tifinagh, and centered vs wide differ only in horizontal spacing.
+- **Mode selector inside «الهوية البصرية والنمط»:** three illustrated option cards — «مربّع», «في الوسط», «عريض» — side by side on large screens and stacked one per line on phones, each with a one-line description. All three use the official theme; typography is fixed to Cairo + Noto Sans Tifinagh, and centered vs wide differ only in horizontal spacing. The Amazigh language badge uses the Tifinagh yaz ⵣ.
 - **Header size and content scale are separate controls:**
   - **حجم الترويسة** (in «الهوية البصرية والنمط») merges the three presets (standard / A4 / web) with a simple width slider; height is derived automatically from the active mode's aspect ratio and shown read-only. Changing width or preset never alters font sizes or proportions.
   - **حجم الشعار والنصوص** (in «الخط والحجم») scales the official lockup and the added academy/directorate/school lines together; the composition fits the board uniformly if needed.

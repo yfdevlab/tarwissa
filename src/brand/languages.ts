@@ -15,7 +15,7 @@ export const LOGO_LANGUAGE_OPTIONS: readonly LogoLanguageOption[] = [
   {
     id: "ar-am",
     label: "عربية + أمازيغية",
-    badge: "ع · ⵜ",
+    badge: "ع · ⵣ",
     description: "العربية والأمازيغية (تيفيناغ) — التركيبة الرسمية للمحتويات العربية والأمازيغية.",
     languages: ["ar", "am"],
   },
@@ -43,7 +43,7 @@ export const LOGO_LANGUAGE_OPTIONS: readonly LogoLanguageOption[] = [
   {
     id: "am",
     label: "أمازيغية فقط",
-    badge: "ⵜ",
+    badge: "ⵣ",
     description: "الأمازيغية (تيفيناغ) فقط — للوثائق المحررة بالأمازيغية حصريًا.",
     languages: ["am"],
   },

@@ -1108,21 +1108,23 @@ main {
 }
 
 .layout-options {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
 .layout-option {
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 9px 8px 10px;
   border: 1.5px solid var(--line);
   border-radius: 13px;
   background: var(--surface-soft);
   color: var(--ink);
-  text-align: right;
+  text-align: center;
   cursor: pointer;
   transition:
     border-color 0.16s ease,
@@ -1145,9 +1147,9 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 86px;
-  height: 46px;
-  padding: 2px 6px;
+  width: 100%;
+  height: 40px;
+  padding: 2px 4px;
   border: 1px solid rgba(208, 194, 172, 0.56);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.78);
@@ -1156,37 +1158,40 @@ main {
 
 .layout-glyph svg {
   width: 100%;
-  max-width: 82px;
-  height: 40px;
+  max-width: 100%;
+  height: 34px;
 }
 
 .layout-copy {
   display: flex;
-  flex: 1 1 auto;
   flex-direction: column;
+  align-items: center;
+  gap: 1px;
   min-width: 0;
 }
 
 .layout-copy strong {
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.45;
 }
 
 .layout-copy small {
   color: var(--muted);
-  font-size: 10.8px;
-  line-height: 1.5;
+  font-size: 10px;
+  line-height: 1.45;
 }
 
 .radio-dot {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 7px;
   display: grid;
   place-items: center;
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   border: 1.5px solid var(--line-strong);
   border-radius: 50%;
   background: #ffffff;
@@ -1713,6 +1718,48 @@ main {
 }
 
 @media (max-width: 720px) {
+  .layout-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .layout-option {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    text-align: right;
+  }
+
+  .layout-glyph {
+    flex: 0 0 86px;
+    width: 86px;
+    height: 46px;
+    padding: 2px 6px;
+  }
+
+  .layout-glyph svg {
+    max-width: 82px;
+    height: 40px;
+  }
+
+  .layout-copy {
+    flex: 1 1 auto;
+    align-items: flex-start;
+  }
+
+  .layout-copy strong {
+    font-size: 15px;
+  }
+
+  .layout-copy small {
+    font-size: 10.8px;
+    line-height: 1.5;
+  }
+
+  .radio-dot {
+    position: static;
+  }
+
   .topbar-inner {
     min-height: 64px;
     padding: 9px 16px;
